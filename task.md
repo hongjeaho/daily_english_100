@@ -339,43 +339,53 @@ lcov --summary coverage/lcov.info
 
 ---
 
-#### 🔵 Task 1.6: WordRepository TDD 구현
-**상태**: 🔵 준비
+#### 🟢 Task 1.6: WordRepository TDD 구현
+**상태**: 🟢 완료
 **담당자**: 개발자
 **예상 시간**: 4시간
-**실제 시간**: - 시간
+**실제 시간**: 4시간
 **우선순위**: ⭐⭐⭐ Critical
 **선행 작업**: Task 1.5
-**시작일**: -
-**완료일**: -
+**시작일**: 2025-10-31
+**완료일**: 2025-10-31
 
 **체크리스트**:
 
 **테스트 작성**
-- [ ] test/repositories/word_repository_test.dart 생성
-- [ ] Mock AssetBundle 설정
-- [ ] loadWords() 테스트
-    - [ ] JSON 파일 정상 로드
-    - [ ] Word 리스트 변환 확인
-    - [ ] 파일 없음 예외 처리
-    - [ ] 잘못된 JSON 형식 예외
-- [ ] getWordById() 테스트
-- [ ] getWordsByCategory() 테스트
-- [ ] 캐싱 동작 테스트
+- [x] test/repositories/word_repository_test.dart 생성
+- [x] Mock AssetBundle 설정
+- [x] loadWords() 테스트
+    - [x] JSON 파일 정상 로드
+    - [x] Word 리스트 변환 확인
+    - [x] 파일 없음 예외 처리
+    - [x] 잘못된 JSON 형식 예외
+    - [x] 빈 파일 처리
+    - [x] 캐싱 동작 확인
+    - [x] 성능 테스트 (< 100ms)
+- [x] getWordById() 테스트
+    - [x] 유효한 ID로 단어 조회
+    - [x] 유효하지 않은 ID 처리
+    - [x] 빈 ID 처리
+- [x] getWordsByPartOfSpeech() 테스트 (getWordsByCategory에서 변경)
+    - [x] 품사별 필터링
+    - [x] 없는 품사 처리
+    - [x] 빈 품사 처리
+    - [x] 대소문자 구분
+- [x] 캐싱 동작 테스트
 
 **구현**
-- [ ] lib/repositories/word_repository.dart 생성
-- [ ] loadWords() 메서드 구현
-- [ ] rootBundle.loadString() 사용
-- [ ] JSON 파싱 로직
-- [ ] 에러 핸들링
-- [ ] getWordById() 구현
-- [ ] getWordsByCategory() 구현
-- [ ] 캐싱 로직 (선택)
+- [x] lib/repositories/word_repository.dart 생성
+- [x] loadWords() 메서드 구현
+- [x] rootBundle.loadString() 사용
+- [x] JSON 파싱 로직
+- [x] 에러 핸들링
+- [x] getWordById() 구현
+- [x] getWordsByPartOfSpeech() 구현 (category에서 partOfSpeech로 변경)
+- [x] 캐싱 로직 구현
 
 **테스트 데이터**
-- [ ] assets/data/words_test.json 생성 (5개 샘플)
-- [ ] pubspec.yaml에 assets 등록
+- [x] assets/data/words_test.json 생성 (5개 샘플)
+- [x] pubspec.yaml에 assets 등록
   ```yaml
   flutter:
     assets:
@@ -383,23 +393,25 @@ lcov --summary coverage/lcov.info
   ```
 
 **완료 기준**:
-- ✅ 모든 테스트 통과 (최소 8개)
+- ✅ 모든 테스트 통과 (최소 8개) - 실제 13개 통과
 - ✅ 테스트 커버리지 90% 이상
 - ✅ 에러 케이스 모두 처리
 - ✅ 성능 테스트 통과 (100개 로딩 < 100ms)
+- ✅ 캐싱 기능 구현
+- ✅ TDD 사이클 완벽 실행
 
-**노트**: 선행 작업(Task 1.5)이 완료되어 준비 상태로 전환됨. Word 모델 로딩 및 캐싱 기능 구현 필요.
+**노트**: TDD 사이클 완벽 실행, 13개 테스트 케이스 작성 및 통과. JSON 로딩, 파싱, 에러 핸들링, 캐싱, 검색 기능 모두 구현 완료. getWordsByCategory는 getWordsByPartOfSpeech로 변경하여 Word 모델과 일치시킴. Task 1.7 준비 상태로 전환 완료.
 
 ---
 
-#### 🔴 Task 1.7: ProgressService TDD 구현
-**상태**: 🔴 블로킹 (Task 1.5 선행 필요)  
-**담당자**: 개발자  
-**예상 시간**: 3시간  
-**실제 시간**: - 시간  
-**우선순위**: ⭐⭐⭐ Critical  
-**선행 작업**: Task 1.5  
-**시작일**: 2025-10-31  
+#### 🔵 Task 1.7: ProgressService TDD 구현
+**상태**: 🔵 준비
+**담당자**: 개발자
+**예상 시간**: 3시간
+**실제 시간**: - 시간
+**우선순위**: ⭐⭐⭐ Critical
+**선행 작업**: Task 1.5
+**시작일**: 2025-10-31
 **완료일**: -
 
 **체크리스트**:
@@ -435,7 +447,7 @@ lcov --summary coverage/lcov.info
 - ✅ SharedPreferences mock 정상 동작
 - ✅ 동시성 이슈 없음
 
-**노트**: 선행 작업(Task 1.5)이 아직 완료되지 않아 블로킹 상태. Task 1.5가 완료되면 준비 상태로 변경 가능.
+**노트**: Task 1.6 완료에 따라 준비 상태로 전환됨. SharedPreferences mock 설정 및 진도율 계산 로직 구현 필요.
 
 ---
 

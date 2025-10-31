@@ -1,0 +1,87 @@
+[
+  {
+    "id": 1,
+    "english": "hello",
+    "pronunciation": "/həˈloʊ/",
+    "meanings": ["안녕하세요"],
+    "partOfSpeech": "interjection",
+    "examples": [
+      {
+        "id": "ex001",
+        "english": "Hello, how are you?",
+        "korean": "안녕하세요, 어떻게 지내세요?",
+        "difficulty": 1
+      }
+    ],
+    "synonyms": ["hi", "hey"],
+    "antonyms": ["goodbye"]
+  },
+  {
+    "id": 2,
+    "english": "book",
+    "pronunciation": "/bʊk/",
+    "meanings": ["책", "예약하다"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex002",
+        "english": "I'm reading a book.",
+        "korean": "저는 책을 읽고 있습니다.",
+        "difficulty": 1
+      }
+    ],
+    "synonyms": ["volume", "tome"],
+    "antonyms": []
+  },
+  {
+    "id": 3,
+    "english": "goodbye",
+    "pronunciation": "/ˌɡʊdˈbaɪ/",
+    "meanings": ["안녕히 계세요", "작별"],
+    "partOfSpeech": "interjection",
+    "examples": [
+      {
+        "id": "ex003",
+        "english": "Goodbye, see you tomorrow.",
+        "korean": "안녕히 계세요, 내일 봬요.",
+        "difficulty": 1
+      }
+    ],
+    "synonyms": ["farewell", "bye"],
+    "antonyms": ["hello"]
+  },
+  {
+    "id": 4,
+    "english": "important",
+    "pronunciation": "/ɪmˈpɔːrtnt/",
+    "meanings": ["중요한", "현저한"],
+    "partOfSpeech": "adjective",
+    "examples": [
+      {
+        "id": "ex004",
+        "english": "This is very important.",
+        "korean": "이것은 매우 중요합니다.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["significant", "crucial"],
+    "antonyms": ["unimportant", "trivial"]
+  },
+  {
+    "id": 5,
+    "english": "learn",
+    "pronunciation": "/lɜːrn/",
+    "meanings": ["배우다", "학습하다"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex005",
+        "english": "I want to learn English.",
+        "korean": "저는 영어를 배우고 싶어요.",
+        "difficulty": 1
+      }
+    ],
+    "synonyms": ["study", "acquire"],
+    "antonyms": ["forget", "ignore"]
+  }
+]
