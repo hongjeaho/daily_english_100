@@ -155,18 +155,33 @@ test/
      - Check all checklist items
      - Add completion notes
 
-   - **Find all dependent tasks** (search for "Task X.X 선행 필요"):
-     - If they only depend on the completed task → Change to 🔵 준비
-     - If they depend on multiple tasks → Keep 🔴 블로킹 until all are complete
+   - **Find and update ALL dependent tasks**:
+     - Search for "Task X.X 선행 필요" in task.md
+     - For each dependent task, check ALL conditions:
+       - **Condition 1**: 모든 선행 작업이 완료되었는지 확인
+       - **Condition 2**: **이전 시퀀스 번호의 모든 작업이 완료되었는지 확인**
+     - If BOTH conditions are met → Change to 🔵 준비
+     - If any condition fails → Keep 🔴 블로킹
 
    - Commit changes with descriptive message
 
 2. **Task State Transitions**:
-   - 🔴 블로킹 → 🔵 준비: When all prerequisite tasks are complete
+   - 🔴 블로킹 → 🔵 준비: **다음 두 조건이 모두 충족될 때**
+     - 모든 선행 작업이 완료됨
+     - **이전 시퀀스 번호의 모든 작업이 완료됨**
    - 🔵 준비 → 🟡 작업중: When starting the task
    - 🟡 작업중 → 🟢 완료: When all DoD criteria are met
 
-3. **Verification**: Always check `task.md` for dependent tasks before marking a task as complete
+3. **Sequential Completion Rule**:
+   - **Task X.Y는 Task X.(Y-1)이 완료되어야만 준비 상태가 될 수 있음**
+   - **Task 2.1은 Task 1.1-1.10이 모두 완료되어야 준비 상태가 될 수 있음**
+   - **Phase 2 작업들은 Phase 1의 모든 작업이 완료되어야 준비 상태가 될 수 있음**
+
+4. **Verification**: Always check `task.md` for:
+   - Dependent tasks (explicit prerequisites)
+   - Previous sequence numbers (implicit prerequisites)
+   - Phase completion requirements
+   Before marking any task as complete
 
 ### Testing Strategy
 - **Unit Tests**: Test all business logic, models, services
