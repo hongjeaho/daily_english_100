@@ -10,53 +10,57 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Development Commands
 
-### Essential Flutter Commands
+## 🛠️ FVM (Flutter Version Management)
+
+이 프로젝트는 FVM으로 Flutter 버전을 관리합니다. 모든 Flutter 명령어는 `fvm flutter ...` 형식으로 실행하세요.
+
+### Essential Flutter Commands (FVM 사용)
 ```bash
 # Install dependencies
-flutter pub get
+fvm flutter pub get
 
 # Run the app in development
-flutter run
+fvm flutter run
 
 # Run on specific device
-flutter run -d chrome
-flutter run -d android
-flutter run -d ios
+fvm flutter run -d chrome
+fvm flutter run -d android
+fvm flutter run -d ios
 
 # Build for production
-flutter build apk
-flutter build ios
+fvm flutter build apk
+fvm flutter build ios
 
 # Run tests
-flutter test
+fvm flutter test
 
 # Run tests with coverage
-flutter test --coverage
+fvm flutter test --coverage
 
 # Generate code (for JSON serialization, mocks)
-flutter pub run build_runner build
-flutter pub run build_runner watch
+fvm flutter pub run build_runner build
+fvm flutter pub run build_runner watch
 
 # Analyze code
-flutter analyze
+fvm flutter analyze
 
 # Clean build artifacts
-flutter clean
+fvm flutter clean
 ```
 
 ### Testing Commands
 ```bash
 # Run all tests
-flutter test
+fvm flutter test
 
 # Run specific test file
-flutter test test/models/word_test.dart
+fvm flutter test test/models/word_test.dart
 
 # Run integration tests
-flutter test integration_test/
+fvm flutter test integration_test/
 
 # Generate coverage report
-flutter test --coverage
+fvm flutter test --coverage
 genhtml coverage/lcov.info -o coverage/html
 ```
 
