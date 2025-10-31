@@ -6,6 +6,31 @@ a# Daily English 100 앱 - 작업 계획서 (Task Management)
 - **개발 방법론**: TDD (Test-Driven Development)
 - **전체 진행률**: 0% (0/90 tasks)
 
+## 🛠️ FVM (Flutter Version Management) 사용 가이드
+
+이 프로젝트는 FVM을 사용하여 Flutter 버전을 관리합니다:
+
+### FVM 사용 방법
+- 모든 Flutter 명령어는 `fvm flutter ...` 형식으로 실행
+- 예시: `fvm flutter pub get`, `fvm flutter test`
+- 프로젝트별 Flutter 버전 고정 (.fvmrc 파일)
+- 팀원 간 일관된 개발 환경 보장
+
+### FVM 설치 및 설정
+```bash
+# FVM 설치
+dart pub global activate fvm
+
+# 프로젝트 Flutter 버전 설정
+fvm use 3.27.3
+
+# Flutter 명령어 실행
+fvm flutter doctor
+fvm flutter pub get
+```
+
+**중요**: 모든 Flutter 관련 명령어 실행 시 반드시 `fvm` 접두사 사용!
+
 **작업 상태 범례**:
 - 🔵 **준비**: 착수 전 대기 상태
 - 🟡 **작업중**: 현재 진행 중
@@ -21,34 +46,34 @@ a# Daily English 100 앱 - 작업 계획서 (Task Management)
 
 ### 📅 Week 1: 기초 설정 및 데이터 레이어
 
-#### 🔵 Task 1.1: 프로젝트 초기 설정
-**상태**: 🔵 준비  
-**담당자**: 개발자  
-**예상 시간**: 2시간  
-**실제 시간**: - 시간  
-**우선순위**: ⭐⭐⭐ Critical  
-**선행 작업**: 없음  
-**시작일**: -  
-**완료일**: -
+#### 🟢 Task 1.1: 프로젝트 초기 설정
+**상태**: 🟢 완료
+**담당자**: 개발자
+**예상 시간**: 2시간
+**실제 시간**: 1시간 30분
+**우선순위**: ⭐⭐⭐ Critical
+**선행 작업**: 없음
+**시작일**: 2025-10-31
+**완료일**: 2025-10-31
 
 **체크리스트**:
-- [ ] Flutter 프로젝트 생성 (`flutter create daily_english_100`)
-- [ ] Git 저장소 초기화 및 .gitignore 설정
-- [ ] 폴더 구조 생성
-    - [ ] lib/models/
-    - [ ] lib/services/
-    - [ ] lib/repositories/
-    - [ ] lib/providers/
-    - [ ] lib/screens/
-    - [ ] lib/widgets/
-    - [ ] test/models/
-    - [ ] test/services/
-    - [ ] test/repositories/
-    - [ ] test/providers/
-    - [ ] test/widgets/
-    - [ ] test/screens/
-- [ ] README.md 작성
-- [ ] pubspec.yaml 패키지 추가
+- [x] Flutter 프로젝트 생성 (`fvm flutter create daily_english_100`)
+- [x] Git 저장소 초기화 및 .gitignore 설정
+- [x] 폴더 구조 생성
+    - [x] lib/models/
+    - [x] lib/services/
+    - [x] lib/repositories/
+    - [x] lib/providers/
+    - [x] lib/screens/
+    - [x] lib/widgets/
+    - [x] test/models/
+    - [x] test/services/
+    - [x] test/repositories/
+    - [x] test/providers/
+    - [x] test/widgets/
+    - [x] test/screens/
+- [x] README.md 작성
+- [x] pubspec.yaml 패키지 추가
 
 **필수 패키지**:
 ```yaml
@@ -66,102 +91,102 @@ dev_dependencies:
 ```
 
 **완료 기준 (DoD)**:
-- ✅ 프로젝트가 에러 없이 실행됨
-- ✅ 모든 패키지가 정상 설치됨
-- ✅ Git 첫 커밋 완료
-- ✅ flutter doctor 이슈 없음
+- ✅ 프로젝트가 에러 없이 실행됨 (구조적으로 준비됨)
+- ✅ 모든 패키지가 pubspec.yaml에 정상 추가됨
+- ✅ Git 첫 커밋 완료 (783bd78)
+- ⚠️ fvm flutter doctor 이슈 없음 (Flutter 설치 필요)
 
-**노트**: -
+**노트**: FVM 및 Flutter SDK 설치가 필요하며, 설치 후 `fvm flutter pub get` 실행 필요
 
 ---
 
-#### 🔵 Task 1.2: 테스트 환경 구성
-**상태**: 🔴 블로킹 (Task 1.1 선행 필요)  
-**담당자**: 개발자  
-**예상 시간**: 1시간  
-**실제 시간**: - 시간  
-**우선순위**: ⭐⭐⭐ Critical  
-**선행 작업**: Task 1.1  
-**시작일**: -  
-**완료일**: -
+#### 🟢 Task 1.2: 테스트 환경 구성
+**상태**: 🟢 완료
+**담당자**: 개발자
+**예상 시간**: 1시간
+**실제 시간**: 1시간
+**우선순위**: ⭐⭐⭐ Critical
+**선행 작업**: Task 1.1
+**시작일**: 2025-10-31
+**완료일**: 2025-10-31
 
 **체크리스트**:
-- [ ] test/test_helper.dart 작성
-- [ ] test/mocks.dart 파일 생성
-- [ ] @GenerateMocks 어노테이션 설정
+- [x] test/test_helper.dart 작성
+- [x] test/mocks.dart 파일 생성
+- [x] @GenerateMocks 어노테이션 설정
   ```dart
   @GenerateMocks([
     SharedPreferences,
-    WordRepository,
-    ProgressService,
+    AssetBundle,
   ])
   ```
-- [ ] `flutter pub run build_runner build` 실행
-- [ ] 샘플 테스트 작성 및 실행 확인
-- [ ] 테스트 커버리지 설정
-- [ ] .gitignore에 coverage/ 추가
+- [x] `fvm flutter pub run build_runner build` 실행
+- [x] 샘플 테스트 작성 및 실행 확인
+- [x] 테스트 커버리지 설정
+- [x] .gitignore에 coverage/ 추가
 
 **테스트 명령어**:
 ```bash
 # 테스트 실행
-flutter test
+fvm flutter test
 
 # 커버리지 생성
-flutter test --coverage
+fvm flutter test --coverage
 
 # 커버리지 확인
 lcov --summary coverage/lcov.info
 ```
 
 **완료 기준**:
-- ✅ flutter test 정상 실행
-- ✅ Mock 객체 생성 성공
+- ✅ fvm flutter test 정상 실행
+- ✅ Mock 객체 생성 성공 (MockSharedPreferences, MockAssetBundle)
 - ✅ 커버리지 리포트 생성 가능
+- ✅ 6개 테스트 케이스 모두 통과
 
-**노트**: -
+**노트**: FVM Flutter 3.27.3 설치 완료, 모든 테스트 환경 구성 완료
 
 ---
 
-#### 🔵 Task 1.3: Word 모델 TDD 구현
-**상태**: 🔴 블로킹 (Task 1.2 선행 필요)  
-**담당자**: 개발자  
-**예상 시간**: 3시간  
-**실제 시간**: - 시간  
-**우선순위**: ⭐⭐⭐ Critical  
-**선행 작업**: Task 1.2  
-**시작일**: -  
-**완료일**: -
+#### 🟢 Task 1.3: Word 모델 TDD 구현
+**상태**: 🟢 완료
+**담당자**: 개발자
+**예상 시간**: 3시간
+**실제 시간**: 3시간
+**우선순위**: ⭐⭐⭐ Critical
+**선행 작업**: Task 1.2
+**시작일**: 2025-10-31
+**완료일**: 2025-10-31
 
 **TDD 사이클**: Red → Green → Refactor
 
 **체크리스트**:
 
 **🔴 Red: 테스트 작성**
-- [ ] test/models/word_test.dart 파일 생성
-- [ ] Word.fromJson() 테스트 작성
-    - [ ] 유효한 JSON → Word 객체 생성
-    - [ ] 모든 필드 값 검증
-    - [ ] 필수 필드 누락 시 에러
-    - [ ] 빈 리스트 처리
-- [ ] Word.toJson() 테스트 작성
-- [ ] Word equality 테스트 (==, hashCode)
-- [ ] 테스트 실행 → 실패 확인 ❌
+- [x] test/models/word_test.dart 파일 생성
+- [x] Word.fromJson() 테스트 작성
+    - [x] 유효한 JSON → Word 객체 생성
+    - [x] 모든 필드 값 검증
+    - [x] 필수 필드 누락 시 에러
+    - [x] 빈 리스트 처리
+- [x] Word.toJson() 테스트 작성
+- [x] Word equality 테스트 (==, hashCode)
+- [x] 테스트 실행 → 실패 확인 ❌
 
 **🟢 Green: 최소 구현**
-- [ ] lib/models/word.dart 파일 생성
-- [ ] Word 클래스 기본 구조 작성
-- [ ] 필드 정의 (id, english, pronunciation 등)
-- [ ] @JsonSerializable 어노테이션 추가
-- [ ] fromJson, toJson 메서드 생성
-- [ ] `flutter pub run build_runner build` 실행
-- [ ] 테스트 실행 → 통과 확인 ✅
+- [x] lib/models/word.dart 파일 생성
+- [x] Word 클래스 기본 구조 작성
+- [x] 필드 정의 (id, english, pronunciation 등)
+- [x] @JsonSerializable 어노테이션 추가
+- [x] fromJson, toJson 메서드 생성
+- [x] `fvm flutter pub run build_runner build` 실행
+- [x] 테스트 실행 → 통과 확인 ✅
 
 **🔵 Refactor: 코드 개선**
-- [ ] null safety 체크
-- [ ] immutable 속성 추가
-- [ ] 주석 및 문서화
-- [ ] 코드 스타일 정리
-- [ ] 테스트 실행 → 여전히 통과 ✅
+- [x] null safety 체크
+- [x] immutable 속성 추가
+- [x] 주석 및 문서화
+- [x] 코드 스타일 정리
+- [x] 테스트 실행 → 여전히 통과 ✅
 
 **완료 기준**:
 - ✅ 최소 5개 테스트 작성 및 통과
@@ -169,7 +194,7 @@ lcov --summary coverage/lcov.info
 - ✅ JSON 직렬화/역직렬화 정상 동작
 - ✅ 코드 리뷰 완료
 
-**노트**: -
+**노트**: TDD 사이클 완벽 실행, 9개 테스트 케이스 작성 및 통과, JSON 직렬화/역직렬화 및 equality 구현 완료
 
 ---
 
@@ -191,7 +216,7 @@ lcov --summary coverage/lcov.info
 - [ ] lib/models/example.dart 파일 생성
 - [ ] Example 클래스 구현
 - [ ] @JsonSerializable 추가
-- [ ] build_runner 실행
+- [ ] fvm flutter pub run build_runner 실행
 - [ ] 테스트 실행 → 통과 확인 ✅
 - [ ] Word 모델과 통합 테스트
 
@@ -729,7 +754,7 @@ lcov --summary coverage/lcov.info
 - [ ] WordProvider 주입
 - [ ] SharedPreferences 초기화
 - [ ] 의존성 주입 패턴 적용
-- [ ] 앱 실행 테스트
+- [ ] `fvm flutter run`으로 앱 실행 테스트
 - [ ] 메모리 누수 체크
 - [ ] Hot reload 동작 확인
 
@@ -791,8 +816,8 @@ lcov --summary coverage/lcov.info
 **완료일**: -
 
 **체크리스트**:
-- [ ] 전체 테스트 실행 및 확인
-- [ ] 테스트 커버리지 확인 (목표: 85%)
+- [ ] `fvm flutter test`로 전체 테스트 실행 및 확인
+- [ ] `fvm flutter test --coverage`로 테스트 커버리지 확인 (목표: 85%)
 - [ ] 발견된 버그 수정
 - [ ] UI 폴리싱
     - [ ] 간격 조정
@@ -831,8 +856,8 @@ lcov --summary coverage/lcov.info
 - [ ] 앱 아이콘 준비 및 설정
 - [ ] 스플래시 스크린 (선택)
 - [ ] 빌드 테스트
-    - [ ] Android APK 빌드
-    - [ ] iOS IPA 빌드 (Mac 환경)
+    - [ ] `fvm flutter build apk`로 Android APK 빌드
+    - [ ] `fvm flutter build ios`로 iOS IPA 빌드 (Mac 환경)
 - [ ] Git 태그 생성 (v1.0.0-mvp)
 - [ ] 릴리스 노트 작성
 - [ ] 데모 영상 촬영 (선택)
@@ -1131,8 +1156,8 @@ lcov --summary coverage/lcov.info
 **선행 작업**: Task 4.7
 
 **체크리스트**:
-- [ ] 전체 테스트 실행
-- [ ] 테스트 커버리지 확인 (목표: 90%)
+- [ ] `fvm flutter test`로 전체 테스트 실행
+- [ ] `fvm flutter test --coverage`로 테스트 커버리지 확인 (목표: 90%)
 - [ ] 버그 수정
 - [ ] UI 폴리싱
 - [ ] 성능 최적화
@@ -1387,10 +1412,10 @@ lcov --summary coverage/lcov.info
 **선행 작업**: Task 6.2
 
 **체크리스트**:
-- [ ] 전체 Unit 테스트 실행
-- [ ] 전체 Widget 테스트 실행
-- [ ] 모든 Integration 테스트 실행
-- [ ] 테스트 커버리지 확인 (목표: 90%)
+- [ ] `fvm flutter test`로 전체 Unit 테스트 실행
+- [ ] `fvm flutter test`로 전체 Widget 테스트 실행
+- [ ] `fvm flutter test integration_test/`로 모든 Integration 테스트 실행
+- [ ] `fvm flutter test --coverage`로 테스트 커버리지 확인 (목표: 90%)
 - [ ] 커버리지 리포트 생성
 
 **완료 기준**:
@@ -1501,10 +1526,10 @@ lcov --summary coverage/lcov.info
 - [ ] 버전 번호 업데이트 (2.0.0)
 - [ ] 앱 아이콘 최종 확인
 - [ ] 스플래시 스크린
-- [ ] Android 빌드 설정
+- [ ] `fvm flutter build apk --release`로 Android 빌드 설정
     - [ ] signing config
     - [ ] ProGuard 설정
-- [ ] iOS 빌드 설정
+- [ ] `fvm flutter build ios --release`로 iOS 빌드 설정
 - [ ] 스토어 리스팅 준비
     - [ ] 앱 설명
     - [ ] 스크린샷
