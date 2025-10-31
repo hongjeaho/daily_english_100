@@ -145,6 +145,29 @@ test/
 4. **Refactor and improve** while keeping tests green
 5. **Run full test suite** to ensure no regressions
 
+### Task Status Management Rules
+**IMPORTANT**: After completing any task, you MUST update dependent tasks:
+
+1. **When a task is completed** (status changed to 🟢 완료):
+   - Update the completed task in `task.md` with:
+     - Change status to 🟢 완료
+     - Set actual time and completion date
+     - Check all checklist items
+     - Add completion notes
+
+   - **Find all dependent tasks** (search for "Task X.X 선행 필요"):
+     - If they only depend on the completed task → Change to 🔵 준비
+     - If they depend on multiple tasks → Keep 🔴 블로킹 until all are complete
+
+   - Commit changes with descriptive message
+
+2. **Task State Transitions**:
+   - 🔴 블로킹 → 🔵 준비: When all prerequisite tasks are complete
+   - 🔵 준비 → 🟡 작업중: When starting the task
+   - 🟡 작업중 → 🟢 완료: When all DoD criteria are met
+
+3. **Verification**: Always check `task.md` for dependent tasks before marking a task as complete
+
 ### Testing Strategy
 - **Unit Tests**: Test all business logic, models, services
 - **Widget Tests**: Test UI components and interactions
