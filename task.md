@@ -4,7 +4,7 @@ a# Daily English 100 앱 - 작업 계획서 (Task Management)
 - **프로젝트명**: Daily English 100
 - **개발 기간**: 6주 (30 작업일)
 - **개발 방법론**: TDD (Test-Driven Development)
-- **전체 진행률**: 4.4% (4/90 tasks)
+- **전체 진행률**: 5.6% (5/90 tasks)
 
 ## 🛠️ FVM (Flutter Version Management) 사용 가이드
 
@@ -70,7 +70,7 @@ fvm flutter pub get
 ---
 
 ## 🎯 Phase 1: MVP (Week 1-2)
-**진행률**: 11.4% (4/35 tasks)
+**진행률**: 14.3% (5/35 tasks)
 
 ---
 
@@ -282,40 +282,65 @@ lcov --summary coverage/lcov.info
 
 ---
 
-#### 🔵  Task 1.5: UserProgress 모델 TDD 구현
-**상태**: 🔵 준비
+#### 🟢  Task 1.5: UserProgress 모델 TDD 구현
+**상태**: 🟢 완료
 **담당자**: 개발자
 **예상 시간**: 2시간
-**실제 시간**: - 시간
+**실제 시간**: 2시간
 **우선순위**: ⭐⭐ High
 **선행 작업**: Task 1.3
 **시작일**: 2025-10-31
-**완료일**: -
+**완료일**: 2025-10-31
+
+**TDD 사이클**: Red → Green → Refactor
 
 **체크리스트**:
-- [ ] test/models/user_progress_test.dart 생성
-- [ ] 생성자 테스트 (기본값 확인)
-- [ ] copyWith() 메서드 테스트
-    - [ ] isMemorized 변경
-    - [ ] isFavorite 변경
-    - [ ] reviewCount 증가
-    - [ ] lastReviewedAt 업데이트
-- [ ] 불변성 테스트
-- [ ] lib/models/user_progress.dart 구현
-- [ ] copyWith() 구현
-- [ ] 모든 테스트 통과 확인
+
+**🔴 Red: 테스트 작성**
+- [x] test/models/user_progress_test.dart 생성
+- [x] 생성자 테스트 (기본값 확인)
+- [x] copyWith() 메서드 테스트
+    - [x] isMemorized 변경
+    - [x] isFavorite 변경
+    - [x] reviewCount 증가
+    - [x] lastReviewedAt 업데이트
+- [x] 불변성 테스트
+- [x] equality/hashCode 테스트
+- [x] toString() 테스트
+- [x] JSON 직렬화/역직렬화 테스트
+- [x] null 처리 테스트
+
+**🟢 Green: 최소 구현**
+- [x] lib/models/user_progress.dart 생성
+- [x] UserProgress 클래스 정의
+- [x] 모든 필드 정의 (wordId, isMemorized, isFavorite, reviewCount, lastReviewedAt)
+- [x] @JsonSerializable 어노테이션 추가
+- [x] copyWith() 메서드 구현
+- [x] fromJson/toJson 메서드 생성
+- [x] `fvm flutter pub run build_runner build` 실행
+- [x] 테스트 실행 → 통과 확인 ✅
+
+**🔵 Refactor: 코드 개선**
+- [x] null safety 체크 및 적용
+- [x] immutable 속성 확보
+- [x] 상세한 주석 및 문서화 추가
+- [x] 코드 스타일 정리
+- [x] 테스트 실행 → 여전히 통과 ✅
 
 **완료 기준**:
-- ✅ 최소 6개 테스트 통과
+- ✅ 최소 6개 테스트 통과 (실제 14개 통과)
 - ✅ copyWith() 정상 동작
 - ✅ 불변 객체 확인
+- ✅ JSON 직렬화/역직렬화 정상 동작
+- ✅ TDD 사이클 완벽 실행
+- ✅ 전체 테스트 스위트 통과 (37개 테스트)
 
-**노트**: 선행 작업(Task 1.5)이 아직 완료되지 않아 블로킹 상태. Task 1.5가 완료되면 준비 상태로 변경 가능.
+**노트**: TDD 사이클 완벽 실행, 14개 테스트 케이스 작성 및 통과. JSON 직렬화, copyWith(), equality, 불변성 모두 구현 완료. 전체 프로젝트 테스트 스위트 정상 동작 확인.
 
 ---
 
-#### 🔴 Task 1.6: WordRepository TDD 구현
-**상태**: 🔴 블로킹
+#### 🔵 Task 1.6: WordRepository TDD 구현
+**상태**: 🔵 준비
 **담당자**: 개발자
 **예상 시간**: 4시간
 **실제 시간**: - 시간
@@ -363,7 +388,7 @@ lcov --summary coverage/lcov.info
 - ✅ 에러 케이스 모두 처리
 - ✅ 성능 테스트 통과 (100개 로딩 < 100ms)
 
-**노트**: 선행 작업(Task 1.5)이 아직 완료되지 않아 블로킹 상태. Task 1.5가 완료되면 준비 상태로 변경 가능.
+**노트**: 선행 작업(Task 1.5)이 완료되어 준비 상태로 전환됨. Word 모델 로딩 및 캐싱 기능 구현 필요.
 
 ---
 
@@ -1640,18 +1665,18 @@ lcov --summary coverage/lcov.info
 
 ### Phase별 진행률
 ```
-Phase 1 (MVP):           [ ████░░░░░░░░░░░░░░░ ]   11.4% (4/35)
+Phase 1 (MVP):           [ █████░░░░░░░░░░░░░░ ]   14.3% (5/35)
 Phase 2 (학습 강화):     [ ░░░░░░░░░░░░░░░░░░░░ ]   0% (0/25)
 Phase 3 (게이미피케이션): [ ░░░░░░░░░░░░░░░░░░░░ ]   0% (0/30)
 
-전체 진행률:            [ ██░░░░░░░░░░░░░░░░░░ ]   4.4% (4/90)
+전체 진행률:            [ ██░░░░░░░░░░░░░░░░░░ ]   5.6% (5/90)
 ```
 
 ### 상태별 Task 수
 - 🔵 준비: 1개
 - 🟡 작업중: 0개
-- 🟢 완료: 4개
-- 🔴 블로킹: 85개
+- 🟢 완료: 5개
+- 🔴 블로킹: 84개
 
 ### 예상 vs 실제 시간
 - **예상 총 시간**: 240시간
