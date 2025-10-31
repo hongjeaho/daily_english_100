@@ -49,3 +49,16 @@ coverage/
 
 # FVM Version Cache
 .fvm/
+
+# CocoaPods
+ios/Pods/
+ios/Podfile.lock
+
+# Xcode
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.xcuserstate
+xcuserdata/
+ios/Runner.xcodeproj/project.xcworkspace/
