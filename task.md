@@ -229,8 +229,8 @@ lcov --summary coverage/lcov.info
 
 ---
 
-#### 🔵 Task 1.5: UserProgress 모델 TDD 구현
-**상태**: 🔵 준비
+#### 🔴  Task 1.5: UserProgress 모델 TDD 구현
+**상태**: 🔴 블로킹
 **담당자**: 개발자
 **예상 시간**: 2시간
 **실제 시간**: - 시간
@@ -361,8 +361,8 @@ lcov --summary coverage/lcov.info
 
 ---
 
-#### 🔵 Task 1.8: SearchService TDD 구현
-**상태**: 🔵 준비
+#### 🔴Task 1.8: SearchService TDD 구현
+**상태**: 🔴 블로킹
 **담당자**: 개발자
 **예상 시간**: 2시간
 **실제 시간**: - 시간
