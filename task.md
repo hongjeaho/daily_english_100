@@ -878,7 +878,7 @@ lcov --summary coverage/lcov.info
 ### 📅 Week 3: 카테고리 및 즐겨찾기
 
 #### 🔵 Task 3.1: 카테고리 필터링 Service TDD
-**상태**: 🔵 준비  
+**상태**: 🔴 블로킹  
 **담당자**: 개발자  
 **예상 시간**: 2시간  
 **우선순위**: ⭐⭐ High  
@@ -1001,7 +1001,7 @@ lcov --summary coverage/lcov.info
 ### 📅 Week 4: 플래시카드 모드
 
 #### 🔵 Task 4.1: 플래시카드 Service TDD
-**상태**: 🔵 준비  
+**상태**: 🔴 블로킹   
 **담당자**: 개발자  
 **예상 시간**: 2.5시간  
 **우선순위**: ⭐⭐ High  
@@ -1175,7 +1175,7 @@ lcov --summary coverage/lcov.info
 ### 📅 Week 5: 퀴즈 모드
 
 #### 🔵 Task 5.1: QuizService TDD 구현
-**상태**: 🔵 준비  
+**상태**: 🔴 블로킹  
 **담당자**: 개발자  
 **예상 시간**: 4시간  
 **우선순위**: ⭐⭐⭐ Critical  
@@ -1360,7 +1360,7 @@ lcov --summary coverage/lcov.info
 ### 📅 Week 6: 학습 통계 및 최종 마무리
 
 #### 🔵 Task 6.1: StatisticsService TDD
-**상태**: 🔵 준비  
+**상태**: 🔴 블로킹  
 **담당자**: 개발자  
 **예상 시간**: 3시간  
 **우선순위**: ⭐⭐ High  
