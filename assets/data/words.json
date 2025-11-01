@@ -1,0 +1,2302 @@
+[
+  {
+    "id": 1,
+    "english": "hello",
+    "pronunciation": "/həˈloʊ/",
+    "meanings": ["안녕하세요", "여보세요"],
+    "partOfSpeech": "interjection",
+    "examples": [
+      {
+        "id": "ex001",
+        "english": "Hello, how are you?",
+        "korean": "안녕하세요, 어떻게 지내세요?",
+        "difficulty": 1
+      },
+      {
+        "id": "ex002",
+        "english": "Hello! My name is John.",
+        "korean": "안녕하세요! 제 이름은 존이에요.",
+        "difficulty": 1
+      }
+    ],
+    "synonyms": ["hi", "hey"],
+    "antonyms": ["goodbye", "farewell"]
+  },
+  {
+    "id": 2,
+    "english": "goodbye",
+    "pronunciation": "/ˌɡʊdˈbaɪ/",
+    "meanings": ["안녕히 계세요", "작별 인사"],
+    "partOfSpeech": "interjection",
+    "examples": [
+      {
+        "id": "ex003",
+        "english": "Goodbye! See you tomorrow.",
+        "korean": "안녕히 계세요! 내일 봐요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex004",
+        "english": "It's time to say goodbye.",
+        "korean": "작별할 시간이에요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["farewell", "bye"],
+    "antonyms": ["hello", "welcome"]
+  },
+  {
+    "id": 3,
+    "english": "thank",
+    "pronunciation": "/θæŋk/",
+    "meanings": ["감사하다", "고맙다고 하다"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex005",
+        "english": "Thank you for your help.",
+        "korean": "도와주셔서 감사해요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex006",
+        "english": "I want to thank everyone who came.",
+        "korean": "참석해주신 모든 분께 감사하고 싶어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["appreciate", "grateful"],
+    "antonyms": ["criticize", "complain"]
+  },
+  {
+    "id": 4,
+    "english": "please",
+    "pronunciation": "/pliːz/",
+    "meanings": ["제발", "부탁합니다"],
+    "partOfSpeech": "adverb",
+    "examples": [
+      {
+        "id": "ex007",
+        "english": "Please help me with this.",
+        "korean": "이거 좀 도와주세요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex008",
+        "english": "Would you please close the window?",
+        "korean": "창문 좀 닫아주시겠어요?",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["kindly", "request"],
+    "antonyms": ["reject", "refuse"]
+  },
+  {
+    "id": 5,
+    "english": "sorry",
+    "pronunciation": "/ˈsɔːri/",
+    "meanings": ["미안하다", "죄송하다"],
+    "partOfSpeech": "adjective",
+    "examples": [
+      {
+        "id": "ex009",
+        "english": "I'm sorry for being late.",
+        "korean": "늦어서 죄송해요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex010",
+        "english": "Sorry, I didn't mean to hurt you.",
+        "korean": "미안해요, 당신을 상하게 할 의도는 아니었어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["apologetic", "regretful"],
+    "antonyms": ["unapologetic", "defiant"]
+  },
+  {
+    "id": 6,
+    "english": "yes",
+    "pronunciation": "/jes/",
+    "meanings": ["예", "네", "그래"],
+    "partOfSpeech": "adverb",
+    "examples": [
+      {
+        "id": "ex011",
+        "english": "Yes, I agree with you.",
+        "korean": "네, 당신에게 동의해요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex012",
+        "english": "Yes! We won the game.",
+        "korean": "그래요! 우리가 게임에서 이겼어요.",
+        "difficulty": 1
+      }
+    ],
+    "synonyms": ["affirmative", "yeah"],
+    "antonyms": ["no", "never"]
+  },
+  {
+    "id": 7,
+    "english": "no",
+    "pronunciation": "/noʊ/",
+    "meanings": ["아니오", "아니", "아닙니다"],
+    "partOfSpeech": "adverb",
+    "examples": [
+      {
+        "id": "ex013",
+        "english": "No, I don't want to go.",
+        "korean": "아니오, 가고 싶지 않아요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex014",
+        "english": "There is no milk in the fridge.",
+        "korean": "냉장고에 우유가 없어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["negative", "never"],
+    "antonyms": ["yes", "always"]
+  },
+  {
+    "id": 8,
+    "english": "water",
+    "pronunciation": "/ˈwɔːtər/",
+    "meanings": ["물", "물을 마시다"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex015",
+        "english": "I need a glass of water.",
+        "korean": "물 한 잔이 필요해요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex016",
+        "english": "Water is essential for life.",
+        "korean": "물은 생명에 필수적이에요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["H2O", "liquid"],
+    "antonyms": ["fire", "desert"]
+  },
+  {
+    "id": 9,
+    "english": "food",
+    "pronunciation": "/fuːd/",
+    "meanings": ["음식", "식사", "먹을것"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex017",
+        "english": "The food here is delicious.",
+        "korean": "여기 음식이 맛있어요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex018",
+        "english": "We need to buy more food.",
+        "korean": "더 많은 음식을 사야 해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["meal", "cuisine"],
+    "antonyms": ["hunger", "starvation"]
+  },
+  {
+    "id": 10,
+    "english": "house",
+    "pronunciation": "/haʊs/",
+    "meanings": ["집", "주택", "가정"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex019",
+        "english": "This is my house.",
+        "korean": "여기가 제 집이에요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex020",
+        "english": "They live in a big house.",
+        "korean": "그들은 큰 집에서 살아요.",
+        "difficulty": 1
+      }
+    ],
+    "synonyms": ["home", "residence"],
+    "antonyms": ["outside", "street"]
+  },
+  {
+    "id": 11,
+    "english": "family",
+    "pronunciation": "/ˈfæməli/",
+    "meanings": ["가족", "가정"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex021",
+        "english": "I love my family.",
+        "korean": "저는 제 가족을 사랑해요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex022",
+        "english": "We're having a family dinner tonight.",
+        "korean": "오늘 밤 가족 저녁 식사를 해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["relatives", "household"],
+    "antonyms": ["stranger", "individual"]
+  },
+  {
+    "id": 12,
+    "english": "friend",
+    "pronunciation": "/frend/",
+    "meanings": ["친구", "벗"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex023",
+        "english": "She is my best friend.",
+        "korean": "그녀는 제 최고의 친구예요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex024",
+        "english": "A friend in need is a friend indeed.",
+        "korean": "위급할 때의 친구가 진정한 친구다.",
+        "difficulty": 3
+      }
+    ],
+    "synonyms": ["companion", "buddy"],
+    "antonyms": ["enemy", "stranger"]
+  },
+  {
+    "id": 13,
+    "english": "work",
+    "pronunciation": "/wɜːrk/",
+    "meanings": ["일", "직업", "일하다"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex025",
+        "english": "I work from home.",
+        "korean": "저는 집에서 일해요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex026",
+        "english": "Hard work pays off.",
+        "korean": "노력은 보상받게 되어 있어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["job", "labor"],
+    "antonyms": ["rest", "play"]
+  },
+  {
+    "id": 14,
+    "english": "school",
+    "pronunciation": "/skuːl/",
+    "meanings": ["학교", "학업"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex027",
+        "english": "My children go to school nearby.",
+        "korean": "제 아이들은 근처 학교에 다녀요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex028",
+        "english": "School starts at 9 AM.",
+        "korean": "학교는 오전 9시에 시작해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["education", "academy"],
+    "antonyms": ["vacation", "holiday"]
+  },
+  {
+    "id": 15,
+    "english": "time",
+    "pronunciation": "/taɪm/",
+    "meanings": ["시간", "시각", "때"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex029",
+        "english": "What time is it?",
+        "korean": "몇 시예요?",
+        "difficulty": 1
+      },
+      {
+        "id": "ex030",
+        "english": "Time flies when you're having fun.",
+        "korean": "즐거울 때는 시간이 빨리 가요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["moment", "period"],
+    "antonyms": ["eternity", "timeless"]
+  },
+  {
+    "id": 16,
+    "english": "day",
+    "pronunciation": "/deɪ/",
+    "meanings": ["날", "하루", "일"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex031",
+        "english": "Have a nice day!",
+        "korean": "좋은 하루 보내세요!",
+        "difficulty": 1
+      },
+      {
+        "id": "ex032",
+        "english": "I work eight hours a day.",
+        "korean": "저는 하루에 8시간 일해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["date", "daytime"],
+    "antonyms": ["night", "darkness"]
+  },
+  {
+    "id": 17,
+    "english": "night",
+    "pronunciation": "/naɪt/",
+    "meanings": ["밤", "밤시간"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex033",
+        "english": "Good night, sleep well.",
+        "korean": "안녕히 주무세요, 잘 자요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex034",
+        "english": "The stars are beautiful at night.",
+        "korean": "밤에 별들이 아름다워요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["evening", "darkness"],
+    "antonyms": ["day", "daylight"]
+  },
+  {
+    "id": 18,
+    "english": "morning",
+    "pronunciation": "/ˈmɔːrnɪŋ/",
+    "meanings": ["아침", "오전"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex035",
+        "english": "Good morning!",
+        "korean": "좋은 아침이에요!",
+        "difficulty": 1
+      },
+      {
+        "id": "ex036",
+        "english": "I exercise every morning.",
+        "korean": "저는 매일 아침 운동해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["dawn", "sunrise"],
+    "antonyms": ["evening", "sunset"]
+  },
+  {
+    "id": 19,
+    "english": "evening",
+    "pronunciation": "/ˈiːvnɪŋ/",
+    "meanings": ["저녁", "밤"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex037",
+        "english": "Good evening, everyone.",
+        "korean": "여러분, 좋은 저녁 되세요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex038",
+        "english": "We usually watch TV in the evening.",
+        "korean": "우리는 보통 저녁에 TV를 봐요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["nighttime", "dusk"],
+    "antonyms": ["morning", "dawn"]
+  },
+  {
+    "id": 20,
+    "english": "today",
+    "pronunciation": "/təˈdeɪ/",
+    "meanings": ["오늘", "오늘날"],
+    "partOfSpeech": "adverb",
+    "examples": [
+      {
+        "id": "ex039",
+        "english": "Today is my birthday.",
+        "korean": "오늘이 제 생일이에요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex040",
+        "english": "What are you doing today?",
+        "korean": "오늘 뭐 하세요?",
+        "difficulty": 1
+      }
+    ],
+    "synonyms": ["now", "present"],
+    "antonyms": ["yesterday", "tomorrow"]
+  },
+  {
+    "id": 21,
+    "english": "meeting",
+    "pronunciation": "/ˈmiːtɪŋ/",
+    "meanings": ["회의", "미팅", "만남"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex041",
+        "english": "We have a meeting at 3 PM.",
+        "korean": "오후 3시에 회의가 있어요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex042",
+        "english": "The meeting lasted two hours.",
+        "korean": "회의가 2시간 동안 계속되었어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["conference", "assembly"],
+    "antonyms": ["break", "individual"]
+  },
+  {
+    "id": 22,
+    "english": "business",
+    "pronunciation": "/ˈbɪznəs/",
+    "meanings": ["사업", "비즈니스", "업무"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex043",
+        "english": "He runs a small business.",
+        "korean": "그는 작은 사업을 운영해요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex044",
+        "english": "Business is good this year.",
+        "korean": "올해는 사업이 잘되어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["commerce", "trade"],
+    "antonyms": ["pleasure", "hobby"]
+  },
+  {
+    "id": 23,
+    "english": "project",
+    "pronunciation": "/ˈprɑːdʒekt/",
+    "meanings": ["프로젝트", "계획", "사업"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex045",
+        "english": "We're working on a new project.",
+        "korean": "우리는 새 프로젝트를 진행 중이에요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex046",
+        "english": "The project will be finished next month.",
+        "korean": "그 프로젝트는 다음 달에 완료될 거예요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["plan", "initiative"],
+    "antonyms": ["routine", "daily"]
+  },
+  {
+    "id": 24,
+    "english": "deadline",
+    "pronunciation": "/ˈdedlaɪn/",
+    "meanings": ["마감 기한", "데드라인"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex047",
+        "english": "The deadline is Friday.",
+        "korean": "마감 기한은 금요일이에요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex048",
+        "english": "We need to meet the deadline.",
+        "korean": "마감 기한을 지켜야 해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["due date", "time limit"],
+    "antonyms": ["extension", "delay"]
+  },
+  {
+    "id": 25,
+    "english": "report",
+    "pronunciation": "/rɪˈpɔːrt/",
+    "meanings": ["보고서", "리포트", "보고하다"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex049",
+        "english": "Please submit the report by Monday.",
+        "korean": "월요일까지 보고서를 제출해 주세요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex050",
+        "english": "I need to write a monthly report.",
+        "korean": "월간 보고서를 작성해야 해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["document", "summary"],
+    "antonyms": ["draft", "informal"]
+  },
+  {
+    "id": 26,
+    "english": "email",
+    "pronunciation": "/ˈiːmeɪl/",
+    "meanings": ["이메일", "전자우편"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex051",
+        "english": "I received an email from my boss.",
+        "korean": "상사에게서 이메일을 받았어요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex052",
+        "english": "Please check your email regularly.",
+        "korean": "이메일을 정기적으로 확인해 주세요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["message", "correspondence"],
+    "antonyms": ["letter", "traditional"]
+  },
+  {
+    "id": 27,
+    "english": "phone",
+    "pronunciation": "/foʊn/",
+    "meanings": ["전화", "휴대폰", "통화"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex053",
+        "english": "My phone battery is dead.",
+        "korean": "제 휴대폰 배터리가 방전되었어요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex054",
+        "english": "Can I use your phone?",
+        "korean": "전화 좀 써도 될까요?",
+        "difficulty": 1
+      }
+    ],
+    "synonyms": ["telephone", "mobile"],
+    "antonyms": ["silence", "disconnection"]
+  },
+  {
+    "id": 28,
+    "english": "computer",
+    "pronunciation": "/kəmˈpjuːtər/",
+    "meanings": ["컴퓨터", "전산기"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex055",
+        "english": "I work on my computer all day.",
+        "korean": "저는 하루 종일 컴퓨터로 일해요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex056",
+        "english": "The computer is running slowly.",
+        "korean": "컴퓨터가 느리게 실행되고 있어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["PC", "laptop"],
+    "antonyms": ["manual", "analog"]
+  },
+  {
+    "id": 29,
+    "english": "team",
+    "pronunciation": "/tiːm/",
+    "meanings": ["팀", "팀워크", "그룹"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex057",
+        "english": "Our team won the championship.",
+        "korean": "우리 팀이 우승했어요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex058",
+        "english": "Teamwork is important for success.",
+        "korean": "팀워크는 성공에 중요해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["group", "squad"],
+    "antonyms": ["individual", "solo"]
+  },
+  {
+    "id": 30,
+    "english": "client",
+    "pronunciation": "/ˈklaɪənt/",
+    "meanings": ["고객", "클라이언트"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex059",
+        "english": "We need to satisfy our clients.",
+        "korean": "고객들을 만족시켜야 해요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex060",
+        "english": "The client is happy with our work.",
+        "korean": "고객이 우리 작업에 만족해해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["customer", "patron"],
+    "antonyms": ["provider", "supplier"]
+  },
+  {
+    "id": 31,
+    "english": "money",
+    "pronunciation": "/ˈmʌni/",
+    "meanings": ["돈", "금액", "자금"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex061",
+        "english": "I need to save more money.",
+        "korean": "더 많은 돈을 저축해야 해요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex062",
+        "english": "Time is more valuable than money.",
+        "korean": "시간이 돈보다 더 가치 있어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["cash", "currency"],
+    "antonyms": ["poverty", "broke"]
+  },
+  {
+    "id": 32,
+    "english": "pay",
+    "pronunciation": "/peɪ/",
+    "meanings": ["지불하다", "급여", "보수"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex063",
+        "english": "How much should I pay?",
+        "korean": "얼마를 지불해야 해요?",
+        "difficulty": 1
+      },
+      {
+        "id": "ex064",
+        "english": "I get paid every Friday.",
+        "korean": "저는 매주 금요일에 급여를 받아요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["salary", "compensate"],
+    "antonyms": ["receive", "collect"]
+  },
+  {
+    "id": 33,
+    "english": "price",
+    "pronunciation": "/praɪs/",
+    "meanings": ["가격", "값"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex065",
+        "english": "What's the price of this book?",
+        "korean": "이 책 가격이 얼마예요?",
+        "difficulty": 1
+      },
+      {
+        "id": "ex066",
+        "english": "The price is too high.",
+        "korean": "가격이 너무 비싸요.",
+        "difficulty": 1
+      }
+    ],
+    "synonyms": ["cost", "fee"],
+    "antonyms": ["free", "bargain"]
+  },
+  {
+    "id": 34,
+    "english": "contract",
+    "pronunciation": "/ˈkɑːntrækt/",
+    "meanings": ["계약", "계약서", "계약하다"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex067",
+        "english": "Please sign the contract.",
+        "korean": "계약서에 서명해 주세요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex068",
+        "english": "The contract is valid for one year.",
+        "korean": "그 계약은 1년간 유효해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["agreement", "deal"],
+    "antonyms": ["breach", "violation"]
+  },
+  {
+    "id": 35,
+    "english": "airport",
+    "pronunciation": "/ˈerpɔːrt/",
+    "meanings": ["공항"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex069",
+        "english": "My flight departs from Incheon Airport.",
+        "korean": "제 비행기는 인천공항에서 출발해요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex070",
+        "english": "We arrived at the airport early.",
+        "korean": "우리는 공항에 일찍 도착했어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["airfield", "terminal"],
+    "antonyms": ["ground", "local"]
+  },
+  {
+    "id": 36,
+    "english": "hotel",
+    "pronunciation": "/hoʊˈtel/",
+    "meanings": ["호텔", "여관"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex071",
+        "english": "We're staying at a five-star hotel.",
+        "korean": "우리는 5성급 호텔에 머물고 있어요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex072",
+        "english": "The hotel has a swimming pool.",
+        "korean": "그 호텔에는 수영장이 있어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["motel", "inn"],
+    "antonyms": ["home", "camping"]
+  },
+  {
+    "id": 37,
+    "english": "passport",
+    "pronunciation": "/ˈpæspɔːrt/",
+    "meanings": ["여권"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex073",
+        "english": "Don't forget your passport.",
+        "korean": "여권 잊지 마세요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex074",
+        "english": "I need to renew my passport.",
+        "korean": "여권을 갱신해야 해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["identification", "travel document"],
+    "antonyms": ["local", "domestic"]
+  },
+  {
+    "id": 38,
+    "english": "flight",
+    "pronunciation": "/flaɪt/",
+    "meanings": ["비행", "편", "항공편"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex075",
+        "english": "Our flight was delayed.",
+        "korean": "우리 항공편이 지연되었어요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex076",
+        "english": "This is flight KE123 to Seoul.",
+        "korean": "서울행 KE123편입니다.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["airplane", "journey"],
+    "antonyms": ["ground", "stay"]
+  },
+  {
+    "id": 39,
+    "english": "ticket",
+    "pronunciation": "/ˈtɪkɪt/",
+    "meanings": ["티켓", "표", "권"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex077",
+        "english": "I need a train ticket to Busan.",
+        "korean": "부산행 기차표가 필요해요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex078",
+        "english": "The movie ticket costs $15.",
+        "korean": "영화 티켓은 15달러예요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["pass", "voucher"],
+    "antonyms": ["free entry", "open access"]
+  },
+  {
+    "id": 40,
+    "english": "luggage",
+    "pronunciation": "/ˈlʌɡɪdʒ/",
+    "meanings": ["수하물", "짐"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex079",
+        "english": "Please check your luggage at the counter.",
+        "korean": "카운터에서 수하물을 부쳐주세요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex080",
+        "english": "I lost my luggage at the airport.",
+        "korean": "공항에서 짐을 잃어버렸어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["baggage", "suitcase"],
+    "antonyms": ["empty-handed", "travel light"]
+  },
+  {
+    "id": 41,
+    "english": "restaurant",
+    "pronunciation": "/ˈrestərɑːnt/",
+    "meanings": ["레스토랑", "식당"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex081",
+        "english": "Let's go to a Korean restaurant.",
+        "korean": "한식당에 가요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex082",
+        "english": "The restaurant is famous for its pasta.",
+        "korean": "그 레스토랑은 파스타로 유명해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["diner", "eatery"],
+    "antonyms": ["home cooking", "kitchen"]
+  },
+  {
+    "id": 42,
+    "english": "menu",
+    "pronunciation": "/ˈmenjuː/",
+    "meanings": ["메뉴"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex083",
+        "english": "Can I see the menu, please?",
+        "korean": "메뉴 좀 볼 수 있을까요?",
+        "difficulty": 1
+      },
+      {
+        "id": "ex084",
+        "english": "Today's special is on the menu.",
+        "korean": "오늘의 특별요리가 메뉴에 있어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["list", "choices"],
+    "antonyms": ["order", "selection"]
+  },
+  {
+    "id": 43,
+    "english": "order",
+    "pronunciation": "/ˈɔːrdər/",
+    "meanings": ["주문하다", "명령", "주문"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex085",
+        "english": "I'd like to order a pizza.",
+        "korean": "피자를 주문하고 싶어요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex086",
+        "english": "Your order will be ready in 15 minutes.",
+        "korean": "주문하신 음식이 15분 내에 준비될 거예요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["request", "command"],
+    "antonyms": ["disorder", "chaos"]
+  },
+  {
+    "id": 44,
+    "english": "delicious",
+    "pronunciation": "/dɪˈlɪʃəs/",
+    "meanings": ["맛있는", "맛좋은"],
+    "partOfSpeech": "adjective",
+    "examples": [
+      {
+        "id": "ex087",
+        "english": "This cake is delicious!",
+        "korean": "이 케이크 정말 맛있어요!",
+        "difficulty": 1
+      },
+      {
+        "id": "ex088",
+        "english": "The soup smells delicious.",
+        "korean": "스프가 맛있게 냄새가 나요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["tasty", "yummy"],
+    "antonyms": ["disgusting", "tasteless"]
+  },
+  {
+    "id": 45,
+    "english": "breakfast",
+    "pronunciation": "/ˈbrekfəst/",
+    "meanings": ["아침 식사"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex089",
+        "english": "I have breakfast at 7 AM.",
+        "korean": "저는 오전 7시에 아침 식사를 해요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex090",
+        "english": "Breakfast is the most important meal.",
+        "korean": "아침 식사가 가장 중요한 식사예요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["morning meal", "first meal"],
+    "antonyms": ["dinner", "supper"]
+  },
+  {
+    "id": 46,
+    "english": "lunch",
+    "pronunciation": "/lʌntʃ/",
+    "meanings": ["점심", "점심 식사"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex091",
+        "english": "Let's have lunch together.",
+        "korean": "점심 같이 먹어요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex092",
+        "english": "I'm hungry, it's time for lunch.",
+        "korean": "배고파요, 점심 시간이에요.",
+        "difficulty": 1
+      }
+    ],
+    "synonyms": ["midday meal", "noon meal"],
+    "antonyms": ["breakfast", "dinner"]
+  },
+  {
+    "id": 47,
+    "english": "dinner",
+    "pronunciation": "/ˈdɪnər/",
+    "meanings": ["저녁 식사", "디너"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex093",
+        "english": "We're having steak for dinner.",
+        "korean": "저녁 식사로 스테이크를 먹어요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex094",
+        "english": "Dinner is ready, come and eat.",
+        "korean": "저녁 식사 준비됐어요, 와서 드세요.",
+        "difficulty": 1
+      }
+    ],
+    "synonyms": ["evening meal", "supper"],
+    "antonyms": ["breakfast", "lunch"]
+  },
+  {
+    "id": 48,
+    "english": "shopping",
+    "pronunciation": "/ˈʃɑːpɪŋ/",
+    "meanings": ["쇼핑", "구매"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex095",
+        "english": "I go shopping every weekend.",
+        "korean": "저는 매주말 쇼핑을 가요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex096",
+        "english": "Shopping is my favorite hobby.",
+        "korean": "쇼핑은 제 좋아하는 취미예요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["buying", "purchasing"],
+    "antonyms": ["selling", "window shopping"]
+  },
+  {
+    "id": 49,
+    "english": "store",
+    "pronunciation": "/stɔːr/",
+    "meanings": ["상점", "가게", "저장하다"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex097",
+        "english": "The store closes at 9 PM.",
+        "korean": "가게는 밤 9시에 문 닫아요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex098",
+        "english": "I need to go to the grocery store.",
+        "korean": "식료품점에 가야 해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["shop", "market"],
+    "antonyms": ["online", "digital"]
+  },
+  {
+    "id": 50,
+    "english": "buy",
+    "pronunciation": "/baɪ/",
+    "meanings": ["사다", "구입하다"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex099",
+        "english": "I want to buy a new phone.",
+        "korean": "새 휴대폰을 사고 싶어요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex100",
+        "english": "Money can't buy happiness.",
+        "korean": "돈으로 행복을 살 수는 없어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["purchase", "acquire"],
+    "antonyms": ["sell", "give away"]
+  },
+  {
+    "id": 51,
+    "english": "sell",
+    "pronunciation": "/sel/",
+    "meanings": ["팔다", "판매하다"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex101",
+        "english": "They sell books online.",
+        "korean": "그들은 온라인으로 책을 팔아요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex102",
+        "english": "How much are you selling this for?",
+        "korean": "이거 얼마에 팔고 있어요?",
+        "difficulty": 1
+      }
+    ],
+    "synonyms": ["market", "trade"],
+    "antonyms": ["buy", "purchase"]
+  },
+  {
+    "id": 52,
+    "english": "happy",
+    "pronunciation": "/ˈhæpi/",
+    "meanings": ["행복한", "기쁜"],
+    "partOfSpeech": "adjective",
+    "examples": [
+      {
+        "id": "ex103",
+        "english": "I'm so happy to see you!",
+        "korean": "당신을 만나서 정말 기뻐요!",
+        "difficulty": 1
+      },
+      {
+        "id": "ex104",
+        "english": "She has a happy family.",
+        "korean": "그녀는 행복한 가정을 가졌어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["joyful", "cheerful"],
+    "antonyms": ["sad", "unhappy"]
+  },
+  {
+    "id": 53,
+    "english": "sad",
+    "pronunciation": "/sæd/",
+    "meanings": ["슬픈", "우울한"],
+    "partOfSpeech": "adjective",
+    "examples": [
+      {
+        "id": "ex105",
+        "english": "The movie made me sad.",
+        "korean": "그 영화는 저를 슬프게 했어요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex106",
+        "english": "Why are you looking so sad?",
+        "korean": "왜 그렇게 슬퍼 보여요?",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["unhappy", "depressed"],
+    "antonyms": ["happy", "joyful"]
+  },
+  {
+    "id": 54,
+    "english": "angry",
+    "pronunciation": "/ˈæŋɡri/",
+    "meanings": ["화난", "성난"],
+    "partOfSpeech": "adjective",
+    "examples": [
+      {
+        "id": "ex107",
+        "english": "Don't be angry with me.",
+        "korean": "나한테 화내지 마세요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex108",
+        "english": "He was angry about the decision.",
+        "korean": "그는 그 결정에 화가 났어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["mad", "furious"],
+    "antonyms": ["calm", "peaceful"]
+  },
+  {
+    "id": 55,
+    "english": "tired",
+    "pronunciation": "/ˈtaɪərd/",
+    "meanings": ["피곤한", "지친"],
+    "partOfSpeech": "adjective",
+    "examples": [
+      {
+        "id": "ex109",
+        "english": "I'm tired after work.",
+        "korean": "일하고 나서 피곤해요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex110",
+        "english": "You look tired, get some rest.",
+        "korean": "피곤해 보여요, 좀 쉬세요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["exhausted", "weary"],
+    "antonyms": ["energetic", "refreshed"]
+  },
+  {
+    "id": 56,
+    "english": "excited",
+    "pronunciation": "/ɪkˈsaɪtɪd/",
+    "meanings": ["신난", "흥분된"],
+    "partOfSpeech": "adjective",
+    "examples": [
+      {
+        "id": "ex111",
+        "english": "I'm excited about the trip.",
+        "korean": "여행에 대해 신나요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex112",
+        "english": "The children are excited about Christmas.",
+        "korean": "아이들이 크리스마스에 대해 신나해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["thrilled", "enthusiastic"],
+    "antonyms": ["bored", "calm"]
+  },
+  {
+    "id": 57,
+    "english": "nervous",
+    "pronunciation": "/ˈnɜːrvəs/",
+    "meanings": ["신경 쓰이는", "긴장한"],
+    "partOfSpeech": "adjective",
+    "examples": [
+      {
+        "id": "ex113",
+        "english": "I get nervous before exams.",
+        "korean": "시험 보기 전에 긴장해요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex114",
+        "english": "She has a nervous smile.",
+        "korean": "그녀는 긴장된 미소를 짓고 있어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["anxious", "worried"],
+    "antonyms": ["calm", "confident"]
+  },
+  {
+    "id": 58,
+    "english": "surprised",
+    "pronunciation": "/sərˈpraɪzd/",
+    "meanings": ["놀란", "깜짝 놀란"],
+    "partOfSpeech": "adjective",
+    "examples": [
+      {
+        "id": "ex115",
+        "english": "I was surprised by the news.",
+        "korean": "저는 그 소식에 놀랐어요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex116",
+        "english": "She looked surprised to see me.",
+        "korean": "그녀는 나를 보고 놀란 표정이었어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["amazed", "shocked"],
+    "antonyms": ["expected", "prepared"]
+  },
+  {
+    "id": 59,
+    "english": "confused",
+    "pronunciation": "/kənˈfjuːzd/",
+    "meanings": ["혼란스러운", "헷갈리는"],
+    "partOfSpeech": "adjective",
+    "examples": [
+      {
+        "id": "ex117",
+        "english": "I'm confused about the instructions.",
+        "korean": "지시 사항에 대해 헷갈려요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex118",
+        "english": "His explanation left me confused.",
+        "korean": "그의 설명은 저를 혼란스럽게 만들었어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["puzzled", "unclear"],
+    "antonyms": ["clear", "understood"]
+  },
+  {
+    "id": 60,
+    "english": "interested",
+    "pronunciation": "/ˈɪntrəstɪd/",
+    "meanings": ["관심 있는", "흥미 있는"],
+    "partOfSpeech": "adjective",
+    "examples": [
+      {
+        "id": "ex119",
+        "english": "I'm interested in learning Korean.",
+        "korean": "한국어 배우는 데 관심이 있어요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex120",
+        "english": "Are you interested in this job?",
+        "korean": "이 일에 관심 있으세요?",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["curious", "fascinated"],
+    "antonyms": ["bored", "indifferent"]
+  },
+  {
+    "id": 61,
+    "english": "love",
+    "pronunciation": "/lʌv/",
+    "meanings": ["사랑", "좋아하다"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex121",
+        "english": "I love my family.",
+        "korean": "저는 제 가족을 사랑해요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex122",
+        "english": "Love makes the world go round.",
+        "korean": "사랑이 세상을 움직여요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["adore", "cherish"],
+    "antonyms": ["hate", "dislike"]
+  },
+  {
+    "id": 62,
+    "english": "hate",
+    "pronunciation": "/heɪt/",
+    "meanings": ["미워하다", "증오하다"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex123",
+        "english": "I hate waking up early.",
+        "korean": "저는 일찍 일어나는 걸 싫어해요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex124",
+        "english": "Hate is a strong emotion.",
+        "korean": "증오는 강한 감정이에요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["dislike", "detest"],
+    "antonyms": ["love", "adore"]
+  },
+  {
+    "id": 63,
+    "english": "like",
+    "pronunciation": "/laɪk/",
+    "meanings": ["좋아하다", "같다"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex125",
+        "english": "I like reading books.",
+        "korean": "저는 책 읽는 걸 좋아해요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex126",
+        "english": "She looks like her mother.",
+        "korean": "그녀는 엄마를 닮았어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["enjoy", "prefer"],
+    "antonyms": ["hate", "dislike"]
+  },
+  {
+    "id": 64,
+    "english": "prefer",
+    "pronunciation": "/prɪˈfɜːr/",
+    "meanings": ["선호하다", "더 좋아하다"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex127",
+        "english": "I prefer coffee to tea.",
+        "korean": "저는 차보다 커피를 더 선호해요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex128",
+        "english": "Which color do you prefer?",
+        "korean": "어떤 색을 더 선호하세요?",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["choose", "favor"],
+    "antonyms": ["reject", "avoid"]
+  },
+  {
+    "id": 65,
+    "english": "hope",
+    "pronunciation": "/hoʊp/",
+    "meanings": ["희망", "바라다"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex129",
+        "english": "I hope to see you again.",
+        "korean": "다시 당신을 보기를 바라요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex130",
+        "english": "Never lose hope.",
+        "korean": "절대 희망을 잃지 마세요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["wish", "desire"],
+    "antonyms": ["despair", "hopelessness"]
+  },
+  {
+    "id": 66,
+    "english": "dream",
+    "pronunciation": "/driːm/",
+    "meanings": ["꿈", "꿈을 꾸다"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex131",
+        "english": "I had a strange dream last night.",
+        "korean": "어젯밤에 이상한 꿈을 꿨어요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex132",
+        "english": "Follow your dreams.",
+        "korean": "당신의 꿈을 따르세요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["ambition", "goal"],
+    "antonyms": ["reality", "nightmare"]
+  },
+  {
+    "id": 67,
+    "english": "believe",
+    "pronunciation": "/bɪˈliːv/",
+    "meanings": ["믿다", "신뢰하다"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex133",
+        "english": "I believe in you.",
+        "korean": "저는 당신을 믿어요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex134",
+        "english": "Believe in yourself.",
+        "korean": "자신을 믿으세요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["trust", "have faith"],
+    "antonyms": ["doubt", "disbelieve"]
+  },
+  {
+    "id": 68,
+    "english": "remember",
+    "pronunciation": "/rɪˈmembər/",
+    "meanings": ["기억하다", "기억나다"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex135",
+        "english": "I remember his name.",
+        "korean": "저는 그의 이름을 기억해요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex136",
+        "english": "Remember to lock the door.",
+        "korean": "문 잠그는 거 기억해주세요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["recall", "memorize"],
+    "antonyms": ["forget", "ignore"]
+  },
+  {
+    "id": 69,
+    "english": "forget",
+    "pronunciation": "/fərˈɡet/",
+    "meanings": ["잊어버리다"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex137",
+        "english": "Don't forget your umbrella.",
+        "korean": "우산 잊지 마세요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex138",
+        "english": "I'll never forget this day.",
+        "korean": "저는 이 날을 잊지 못 할 거예요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["ignore", "overlook"],
+    "antonyms": ["remember", "recall"]
+  },
+  {
+    "id": 70,
+    "english": "think",
+    "pronunciation": "/θɪŋk/",
+    "meanings": ["생각하다", "생각"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex139",
+        "english": "I think it will rain today.",
+        "korean": "오늘 비가 올 것 같아요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex140",
+        "english": "Think before you speak.",
+        "korean": "말하기 전에 생각하세요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["consider", "believe"],
+    "antonyms": ["ignore", "act without thought"]
+  },
+  {
+    "id": 71,
+    "english": "know",
+    "pronunciation": "/noʊ/",
+    "meanings": ["알다", "지식"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex141",
+        "english": "I know the answer.",
+        "korean": "저는 답을 알아요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex142",
+        "english": "Knowledge is power.",
+        "korean": "지식은 힘이다.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["understand", "information"],
+    "antonyms": ["ignore", "ignorance"]
+  },
+  {
+    "id": 72,
+    "english": "understand",
+    "pronunciation": "/ˌʌndərˈstænd/",
+    "meanings": ["이해하다", "알다"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex143",
+        "english": "Do you understand me?",
+        "korean": "저를 이해하세요?",
+        "difficulty": 1
+      },
+      {
+        "id": "ex144",
+        "english": "I understand your situation.",
+        "korean": "저는 당신의 상황을 이해해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["comprehend", "grasp"],
+    "antonyms": ["confuse", "misunderstand"]
+  },
+  {
+    "id": 73,
+    "english": "learn",
+    "pronunciation": "/lɜːrn/",
+    "meanings": ["배우다", "학습하다"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex145",
+        "english": "I want to learn English.",
+        "korean": "저는 영어를 배우고 싶어요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex146",
+        "english": "We learn from our mistakes.",
+        "korean": "우리는 실수로부터 배워요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["study", "acquire"],
+    "antonyms": ["teach", "forget"]
+  },
+  {
+    "id": 74,
+    "english": "teach",
+    "pronunciation": "/tiːtʃ/",
+    "meanings": ["가르치다", "교육하다"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex147",
+        "english": "She teaches English at school.",
+        "korean": "그녀는 학교에서 영어를 가르쳐요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex148",
+        "english": "Experience teaches us many lessons.",
+        "korean": "경험은 우리에게 많은 교훈을 가르쳐요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["educate", "instruct"],
+    "antonyms": ["learn", "study"]
+  },
+  {
+    "id": 75,
+    "english": "study",
+    "pronunciation": "/ˈstʌdi/",
+    "meanings": ["공부하다", "연구하다"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex149",
+        "english": "I need to study for the exam.",
+        "korean": "시험 공부를 해야 해요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex150",
+        "english": "She studies Korean every day.",
+        "korean": "그녀는 매일 한국어를 공부해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["learn", "research"],
+    "antonyms": ["play", "relax"]
+  },
+  {
+    "id": 76,
+    "english": "practice",
+    "pronunciation": "/ˈpræktɪs/",
+    "meanings": ["연습하다", "실습", "연습"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex151",
+        "english": "Practice makes perfect.",
+        "korean": "연습이 완벽을 만든다.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex152",
+        "english": "I practice piano every day.",
+        "korean": "저는 매일 피아노를 연습해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["training", "exercise"],
+    "antonyms": ["theory", "neglect"]
+  },
+  {
+    "id": 77,
+    "english": "improve",
+    "pronunciation": "/ɪmˈpruːv/",
+    "meanings": ["향상시키다", "개선하다"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex153",
+        "english": "I want to improve my English.",
+        "korean": "영어 실력을 향상시키고 싶어요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex154",
+        "english": "Your skills are improving.",
+        "korean": "당신의 실력이 향상되고 있어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["enhance", "upgrade"],
+    "antonyms": ["worsen", "decline"]
+  },
+  {
+    "id": 78,
+    "english": "success",
+    "pronunciation": "/səkˈses/",
+    "meanings": ["성공", "성공하다"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex155",
+        "english": "Hard work brings success.",
+        "korean": "노력은 성공을 가져온다.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex156",
+        "english": "The project was a great success.",
+        "korean": "그 프로젝트는 큰 성공이었어요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["achievement", "victory"],
+    "antonyms": ["failure", "defeat"]
+  },
+  {
+    "id": 79,
+    "english": "failure",
+    "pronunciation": "/ˈfeɪljər/",
+    "meanings": ["실패", "실패하다"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex157",
+        "english": "Failure is the mother of success.",
+        "korean": "실패는 성공의 어머니다.",
+        "difficulty": 3
+      },
+      {
+        "id": "ex158",
+        "english": "Don't be afraid of failure.",
+        "korean": "실패를 두려워하지 마세요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["defeat", "mistake"],
+    "antonyms": ["success", "achievement"]
+  },
+  {
+    "id": 80,
+    "english": "important",
+    "pronunciation": "/ɪmˈpɔːrtnt/",
+    "meanings": ["중요한", "필수적인"],
+    "partOfSpeech": "adjective",
+    "examples": [
+      {
+        "id": "ex159",
+        "english": "This is very important.",
+        "korean": "이것은 매우 중요해요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex160",
+        "english": "Health is more important than money.",
+        "korean": "건강이 돈보다 더 중요해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["significant", "essential"],
+    "antonyms": ["unimportant", "trivial"]
+  },
+  {
+    "id": 81,
+    "english": "easy",
+    "pronunciation": "/ˈiːzi/",
+    "meanings": ["쉬운", "쉽다"],
+    "partOfSpeech": "adjective",
+    "examples": [
+      {
+        "id": "ex161",
+        "english": "This book is easy to read.",
+        "korean": "이 책은 읽기 쉬워요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex162",
+        "english": "Nothing easy is worthwhile.",
+        "korean": "쉬운 것 중에 가치 있는 것은 없다.",
+        "difficulty": 3
+      }
+    ],
+    "synonyms": ["simple", "effortless"],
+    "antonyms": ["difficult", "hard"]
+  },
+  {
+    "id": 82,
+    "english": "difficult",
+    "pronunciation": "/ˈdɪfɪkəlt/",
+    "meanings": ["어려운", "힘든"],
+    "partOfSpeech": "adjective",
+    "examples": [
+      {
+        "id": "ex163",
+        "english": "The exam was very difficult.",
+        "korean": "시험이 매우 어려웠어요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex164",
+        "english": "Life is sometimes difficult.",
+        "korean": "인생은 때때로 어렵다.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["hard", "challenging"],
+    "antonyms": ["easy", "simple"]
+  },
+  {
+    "id": 83,
+    "english": "help",
+    "pronunciation": "/help/",
+    "meanings": ["돕다", "도움"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex165",
+        "english": "Can you help me?",
+        "korean": "저를 도와줄 수 있어요?",
+        "difficulty": 1
+      },
+      {
+        "id": "ex166",
+        "english": "Thank you for your help.",
+        "korean": "도와주셔서 감사해요.",
+        "difficulty": 1
+      }
+    ],
+    "synonyms": ["assist", "support"],
+    "antonyms": ["hinder", "obstruct"]
+  },
+  {
+    "id": 84,
+    "english": "problem",
+    "pronunciation": "/ˈprɑːbləm/",
+    "meanings": ["문제", "곤란"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex167",
+        "english": "We have a problem to solve.",
+        "korean": "우리는 해결해야 할 문제가 있어요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex168",
+        "english": "Every problem has a solution.",
+        "korean": "모든 문제는 해결책이 있다.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["issue", "challenge"],
+    "antonyms": ["solution", "answer"]
+  },
+  {
+    "id": 85,
+    "english": "solution",
+    "pronunciation": "/səˈluːʃn/",
+    "meanings": ["해결책", "해결"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex169",
+        "english": "We need to find a solution.",
+        "korean": "해결책을 찾아야 해요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex170",
+        "english": "This is the best solution.",
+        "korean": "이것이 최고의 해결책이에요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["answer", "resolution"],
+    "antonyms": ["problem", "issue"]
+  },
+  {
+    "id": 86,
+    "english": "change",
+    "pronunciation": "/tʃeɪndʒ/",
+    "meanings": ["변화", "변경하다"],
+    "partOfSpeech": "verb",
+    "examples": [
+      {
+        "id": "ex171",
+        "english": "People change over time.",
+        "korean": "사람은 시간이 지나면서 변해요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex172",
+        "english": "Change is the only constant.",
+        "korean": "변화만이 유일한 불변의 진리다.",
+        "difficulty": 3
+      }
+    ],
+    "synonyms": ["transform", "modify"],
+    "antonyms": ["stay same", "remain"]
+  },
+  {
+    "id": 87,
+    "english": "weather",
+    "pronunciation": "/ˈweðər/",
+    "meanings": ["날씨", "기후"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex173",
+        "english": "The weather is nice today.",
+        "korean": "오늘 날씨가 좋아요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex174",
+        "english": "What's the weather like?",
+        "korean": "날씨가 어때요?",
+        "difficulty": 1
+      }
+    ],
+    "synonyms": ["climate", "conditions"],
+    "antonyms": ["indoors", "shelter"]
+  },
+  {
+    "id": 88,
+    "english": "sunny",
+    "pronunciation": "/ˈsʌni/",
+    "meanings": ["햇살 좋은", "화창한"],
+    "partOfSpeech": "adjective",
+    "examples": [
+      {
+        "id": "ex175",
+        "english": "It's a sunny day.",
+        "korean": "햇살 좋은 날이에요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex176",
+        "english": "I love sunny weather.",
+        "korean": "저는 햇살 좋은 날씨를 좋아해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["bright", "clear"],
+    "antonyms": ["cloudy", "rainy"]
+  },
+  {
+    "id": 89,
+    "english": "rainy",
+    "pronunciation": "/ˈreɪni/",
+    "meanings": ["비 오는", "우기"],
+    "partOfSpeech": "adjective",
+    "examples": [
+      {
+        "id": "ex177",
+        "english": "It's a rainy day.",
+        "korean": "비 오는 날이에요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex178",
+        "english": "Don't forget your umbrella on rainy days.",
+        "korean": "비 오는 날 우산 잊지 마세요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["wet", "showery"],
+    "antonyms": ["sunny", "dry"]
+  },
+  {
+    "id": 90,
+    "english": "cold",
+    "pronunciation": "/koʊld/",
+    "meanings": ["추운", "감기", "차가운"],
+    "partOfSpeech": "adjective",
+    "examples": [
+      {
+        "id": "ex179",
+        "english": "It's cold outside.",
+        "korean": "밖이 추워요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex180",
+        "english": "I have a cold.",
+        "korean": "저는 감기에 걸렸어요.",
+        "difficulty": 1
+      }
+    ],
+    "synonyms": ["chilly", "cool"],
+    "antonyms": ["hot", "warm"]
+  },
+  {
+    "id": 91,
+    "english": "hot",
+    "pronunciation": "/hɑːt/",
+    "meanings": ["뜨거운", "덥다", "매운"],
+    "partOfSpeech": "adjective",
+    "examples": [
+      {
+        "id": "ex181",
+        "english": "The coffee is too hot.",
+        "korean": "커피가 너무 뜨거워요.",
+        "difficulty": 1
+      },
+      {
+        "id": "ex182",
+        "english": "It's hot in summer.",
+        "korean": "여름에는 덥다.",
+        "difficulty": 1
+      }
+    ],
+    "synonyms": ["warm", "spicy"],
+    "antonyms": ["cold", "cool"]
+  },
+  {
+    "id": 92,
+    "english": "season",
+    "pronunciation": "/ˈsiːzn/",
+    "meanings": ["계절", "시즌"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex183",
+        "english": "Spring is my favorite season.",
+        "korean": "봄이 제 좋아하는 계절이에요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex184",
+        "english": "There are four seasons in a year.",
+        "korean": "일 년에는 네 계절이 있어요.",
+        "difficulty": 1
+      }
+    ],
+    "synonyms": ["time", "period"],
+    "antonyms": ["timeless", "eternal"]
+  },
+  {
+    "id": 93,
+    "english": "spring",
+    "pronunciation": "/sprɪŋ/",
+    "meanings": ["봄", "용수철"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex185",
+        "english": "Flowers bloom in spring.",
+        "korean": "꽃들이 봄에 핀다.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex186",
+        "english": "I love spring weather.",
+        "korean": "저는 봄 날씨를 좋아해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["season", "bounce"],
+    "antonyms": ["autumn", "fall"]
+  },
+  {
+    "id": 94,
+    "english": "summer",
+    "pronunciation": "/ˈsʌmər/",
+    "meanings": ["여름"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex187",
+        "english": "Summer is the hottest season.",
+        "korean": "여름은 가장 더운 계절이에요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex188",
+        "english": "We go to the beach in summer.",
+        "korean": "여름에 해변에 가요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["vacation", "hot season"],
+    "antonyms": ["winter", "cold"]
+  },
+  {
+    "id": 95,
+    "english": "autumn",
+    "pronunciation": "/ˈɔːtəm/",
+    "meanings": ["가을"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex189",
+        "english": "Leaves change color in autumn.",
+        "korean": "나뭇잎이 가을에 색을 바꾼다.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex190",
+        "english": "Autumn is a beautiful season.",
+        "korean": "가을은 아름다운 계절이에요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["fall", "harvest"],
+    "antonyms": ["spring", "growth"]
+  },
+  {
+    "id": 96,
+    "english": "winter",
+    "pronunciation": "/ˈwɪntər/",
+    "meanings": ["겨울"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex191",
+        "english": "It snows in winter.",
+        "korean": "겨울에 눈이 온다.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex192",
+        "english": "Winter is the coldest season.",
+        "korean": "겨울은 가장 추운 계절이에요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["cold season", "chill"],
+    "antonyms": ["summer", "heat"]
+  },
+  {
+    "id": 97,
+    "english": "health",
+    "pronunciation": "/helθ/",
+    "meanings": ["건강"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex193",
+        "english": "Health is more important than wealth.",
+        "korean": "건강이 재물보다 중요하다.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex194",
+        "english": "I try to maintain good health.",
+        "korean": "저는 좋은 건강을 유지하려고 노력해요.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["wellness", "fitness"],
+    "antonyms": ["sickness", "illness"]
+  },
+  {
+    "id": 98,
+    "english": "exercise",
+    "pronunciation": "/ˈeksərsaɪz/",
+    "meanings": ["운동", "운동하다", "연습"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex195",
+        "english": "I exercise every morning.",
+        "korean": "저는 매일 아침 운동해요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex196",
+        "english": "Regular exercise is good for health.",
+        "korean": "규칙적인 운동은 건강에 좋다.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["workout", "training"],
+    "antonyms": ["laziness", "inactivity"]
+  },
+  {
+    "id": 99,
+    "english": "sleep",
+    "pronunciation": "/sliːp/",
+    "meanings": ["잠", "자다", "수면"],
+    "partOfSpeech": "noun",
+    "examples": [
+      {
+        "id": "ex197",
+        "english": "I need 8 hours of sleep.",
+        "korean": "저는 8시간의 수면이 필요해요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex198",
+        "english": "Sleep is essential for health.",
+        "korean": "수면은 건강에 필수적이다.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["rest", "slumber"],
+    "antonyms": ["awake", "insomnia"]
+  },
+  {
+    "id": 100,
+    "english": "always",
+    "pronunciation": "/ˈɔːlweɪz/",
+    "meanings": ["항상", "언제나"],
+    "partOfSpeech": "adverb",
+    "examples": [
+      {
+        "id": "ex199",
+        "english": "I always brush my teeth before bed.",
+        "korean": "저는 잠자리에 들기 전에 항상 양치해요.",
+        "difficulty": 2
+      },
+      {
+        "id": "ex200",
+        "english": "Friends are always there for you.",
+        "korean": "친구는 언제나 당신을 위해 있어준다.",
+        "difficulty": 2
+      }
+    ],
+    "synonyms": ["forever", "constantly"],
+    "antonyms": ["never", "sometimes"]
+  }
+]
