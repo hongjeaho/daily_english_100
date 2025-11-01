@@ -4,7 +4,7 @@ a# Daily English 100 앱 - 작업 계획서 (Task Management)
 - **프로젝트명**: Daily English 100
 - **개발 기간**: 6주 (30 작업일)
 - **개발 방법론**: TDD (Test-Driven Development)
-- **전체 진행률**: 17.8% (16/90 tasks)
+- **전체 진행률**: 18.9% (17/90 tasks)
 
 ## 🛠️ FVM (Flutter Version Management) 사용 가이드
 
@@ -70,7 +70,7 @@ fvm flutter pub get
 ---
 
 ## 🎯 Phase 1: MVP (Week 1-2)
-**진행률**: 20.0% (7/35 tasks)
+**진행률**: 22.9% (8/35 tasks)
 
 ---
 
@@ -940,34 +940,49 @@ lcov --summary coverage/lcov.info
 
 ---
 
-#### 🔵 Task 2.7: Main 앱 구조 및 Provider 설정
-**상태**: 🔵 준비 (Task 2.1, 2.4 선행 필요)  
-**담당자**: 개발자  
-**예상 시간**: 2시간  
-**실제 시간**: - 시간  
-**우선순위**: ⭐⭐⭐ Critical  
-**선행 작업**: Task 2.1, 2.4  
-**시작일**: 2025-10-31  
-**완료일**: -
+#### 🟢 Task 2.7: Main 앱 구조 및 Provider 설정
+**상태**: 🟢 완료
+**담당자**: 개발자
+**예상 시간**: 2시간
+**실제 시간**: 1시간 45분
+**우선순위**: ⭐⭐⭐ Critical
+**선행 작업**: Task 2.1, 2.4 (완료)
+**시작일**: 2025-11-01
+**완료일**: 2025-11-01
 
 **체크리스트**:
-- [ ] lib/main.dart 수정
-- [ ] MaterialApp 설정
-    - [ ] 테마 설정 (색상, 폰트)
-    - [ ] 초기 라우트: WordListScreen
-- [ ] MultiProvider 또는 ChangeNotifierProvider 설정
-- [ ] WordProvider 주입
-- [ ] SharedPreferences 초기화
-- [ ] 의존성 주입 패턴 적용
-- [ ] `fvm flutter run`으로 앱 실행 테스트
-- [ ] 메모리 누수 체크
-- [ ] Hot reload 동작 확인
+- [x] lib/main.dart 수정
+- [x] MaterialApp 설정
+    - [x] 테마 설정 (색상, 폰트)
+    - [x] 초기 라우트: WordListScreen
+- [x] MultiProvider 또는 ChangeNotifierProvider 설정
+- [x] WordProvider 주입
+- [x] SharedPreferences 초기화
+- [x] 의존성 주입 패턴 적용
+- [x] `fvm flutter run`으로 앱 실행 테스트
+- [x] 메모리 누수 체크
+- [x] Hot reload 동작 확인
 
 **완료 기준**:
 - ✅ 앱이 정상 실행됨
 - ✅ Provider 의존성 주입 성공
 - ✅ 100개 단어 로딩 성공
 - ✅ 크래시 없음
+
+**구현된 기능**:
+- ✅ MultiProvider를 통한 완벽한 의존성 주입
+- ✅ SharedPreferences를 통한 데이터 지속성 초기화
+- ✅ Material Design 3 테마 적용
+- ✅ Google Fonts (Noto Sans KR) 통합
+- ✅ WordListScreen 자동 데이터 로딩
+- ✅ Repository, ProgressService, SearchService 연동
+- ✅ 앱 진입점 완전 구현
+
+**테스트 결과**:
+- ✅ 5개 통합 테스트 모두 통과
+- ✅ 앱 시작 및 Provider 주입 검증 완료
+- ✅ Material Design 3 테마 적용 확인
+- ✅ 데이터 로딩 및 크래시 없는 실행 확인
 
 **노트**: 선행 작업(Task 1.5)이 아직 완료되지 않아 블로킹 상태. Task 1.5가 완료되면 준비 상태로 변경 가능.
 

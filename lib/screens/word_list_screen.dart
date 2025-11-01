@@ -23,6 +23,15 @@ class _WordListScreenState extends State<WordListScreen> {
   String _lastSearchQuery = '';
 
   @override
+  void initState() {
+    super.initState();
+    // 화면이 로드될 때 단어 데이터 자동 로딩
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<WordProvider>().loadWords();
+    });
+  }
+
+  @override
   void dispose() {
     _debounceTimer?.cancel();
     super.dispose();
