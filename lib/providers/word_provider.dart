@@ -39,6 +39,7 @@ class WordProvider extends ChangeNotifier {
   String? get selectedCategory => _selectedCategory;
   int get memorizedCount => _memorizedIds.length;
   double get progressPercentage => _progressPercentage;
+  Set<String> get memorizedWords => Set.unmodifiable(_memorizedIds);
 
   /// 단어 목록을 로드합니다.
   ///
