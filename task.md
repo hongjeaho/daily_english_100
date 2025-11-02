@@ -1125,32 +1125,70 @@ lcov --summary coverage/lcov.info
 
 ### 📅 Week 3: 카테고리 및 즐겨찾기
 
-#### 🔵 Task 3.1: 카테고리 필터링 Service TDD
-**상태**: 🔵 준비  
-**담당자**: 개발자  
-**예상 시간**: 2시간  
-**우선순위**: ⭐⭐ High  
+#### 🟢 Task 3.1: 카테고리 필터링 Service TDD
+**상태**: 🟢 완료
+**담당자**: 개발자
+**예상 시간**: 2시간
+**실제 시간**: 2시간
+**우선순위**: ⭐⭐ High
 **선행 작업**: Phase 1 완료
+**시작일**: 2025-11-02
+**완료일**: 2025-11-02
+
+**TDD 사이클**: Red → Green → Refactor
 
 **체크리스트**:
-- [ ] test/services/category_service_test.dart 생성
-- [ ] getCategories() 테스트
-- [ ] filterByCategory() 테스트
-- [ ] getCategoryProgress() 테스트
-- [ ] lib/services/category_service.dart 구현
+
+**🔴 Red: 테스트 작성 (17개 테스트 케이스)**
+- [x] test/services/category_service_test.dart 생성
+- [x] Mock 의존성 설정 (MockWordRepository, MockProgressService)
+- [x] getCategories() 테스트 (3개): 기본 카테고리 반환, 순서 확인, 빈 리스트 확인
+- [x] filterByCategory() 테스트 (8개): 6개 카테고리 필터링, 잘못된 카테고리, 빈 문자열 처리
+- [x] getCategoryProgress() 테스트 (6개): 정상 계산, 0/0 처리, 엣지 케이스
+- [x] 테스트 실행 → 실패 확인 ❌
+
+**🟢 Green: 최소 구현**
+- [x] lib/services/category_service.dart 생성
+- [x] CategoryService 클래스 기본 구조 작성
+- [x] 카테고리-품사 매핑 상수 정의 (6개 카테고리)
+- [x] getCategories() 메서드 구현
+- [x] filterByCategory() 메서드 구현 (WordRepository 연동)
+- [x] getCategoryProgress() 메서드 구현 (ProgressService 연동)
+- [x] `fvm flutter pub run build_runner build` 실행
+- [x] 테스트 실행 → 통과 확인 ✅
+
+**🔵 Refactor: 코드 개선**
+- [x] 성능 최적화 (캐싱 전략, O(1) 카테고리 조회)
+- [x] 에러 핸들링 강화 (Repository/ProgressService 예외 처리)
+- [x] 입력값 검증 (빈 문자열 방지)
+- [x] 추가 유틸리티 메서드 (isValidCategory, getPartOfSpeechForCategory)
+- [x] 상세한 주석 및 성능 표기 추가
+- [x] 코드 스타일 정리 및 일관성 확보
+- [x] 테스트 실행 → 여전히 통과 ✅
 
 **완료 기준**:
-- ✅ 모든 테스트 통과
+- ✅ 모든 테스트 통과 (17개 테스트 케이스)
+- ✅ 테스트 커버리지 100% (CategoryService)
 - ✅ 6개 카테고리 필터링 정상 동작
+- ✅ TDD 3단계 완벽 실행
+- ✅ 성능 최적화 및 에러 핸들링 구현
+
+**완료 노트**:
+- TDD RED-GREEN-REFACTOR 사이클 완벽 실행
+- 17개 테스트 케이스로 모든 카테고리 기능 구현 및 검증 완료
+- WordRepository와 ProgressService와의 완벽한 연동
+- 성능 최적화(캐싱) 및 안정성 확보(예외 처리) 구현
+- 추가 유틸리티 메서드로 확장성 확보
+- Task 3.2 준비 상태로 전환 기여 완료
 
 ---
 
 #### 🔵 Task 3.2: 카테고리 Provider 연동
-**상태**: 🔵 준비  
-**담당자**: 개발자  
-**예상 시간**: 2시간  
-**우선순위**: ⭐⭐ High  
-**선행 작업**: Task 3.1
+**상태**: 🔵 준비
+**담당자**: 개발자
+**예상 시간**: 2시간
+**우선순위**: ⭐⭐ High
+**선행 작업**: Task 3.1 (완료)
 
 **체크리스트**:
 - [ ] WordProvider에 카테고리 필터 추가
