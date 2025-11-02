@@ -24,6 +24,7 @@ class WordProvider extends ChangeNotifier {
   String? _selectedCategory;
   Set<String> _memorizedIds = {};
   double _progressPercentage = 0.0;
+  bool _disposed = false;
 
   WordProvider({
     required this.repository,
@@ -78,6 +79,7 @@ class WordProvider extends ChangeNotifier {
   /// 암기 상태 변경 후 진도율을 다시 계산하고 리스너에게 알립니다.
   Future<void> toggleMemorized(String wordId) async {
     if (wordId.trim().isEmpty) return;
+    if (_disposed) return; // disposed 상태에서는 동작하지 않음
 
     try {
       if (_memorizedIds.contains(wordId)) {
@@ -88,7 +90,9 @@ class WordProvider extends ChangeNotifier {
         _memorizedIds.add(wordId);
       }
       _progressPercentage = await progressService.calculatePercentage(_words.length);
-      notifyListeners();
+      if (!_disposed) {
+        notifyListeners();
+      }
     } catch (e) {
       // ProgressService 오류 발생 시에도 UI consistency 유지
       debugPrint('Error toggling memorized status for word $wordId: $e');
@@ -103,6 +107,8 @@ class WordProvider extends ChangeNotifier {
   /// 검색어를 설정하고 필터를 재적용합니다.
   /// 빈 검색어인 경우 전체 목록을 표시합니다.
   Future<void> searchWords(String query) async {
+    if (_disposed) return; // disposed 상태에서는 동작하지 않음
+
     _searchQuery = query;
     await _applyCurrentFilters();
   }
@@ -114,6 +120,7 @@ class WordProvider extends ChangeNotifier {
   ///
   /// 품사 필터를 설정하고 필터를 재적용합니다.
   void filterByPartOfSpeech(String? partOfSpeech) {
+    if (_disposed) return; // disposed 상태에서는 동작하지 않음
     if (_selectedCategory == partOfSpeech) return; // 동일한 값이면 무시
     _selectedCategory = partOfSpeech;
     _applyCurrentFilters();
@@ -124,6 +131,8 @@ class WordProvider extends ChangeNotifier {
   /// 검색어와 카테고리 필터를 조합하여 필터링된 결과를 계산합니다.
   /// 결과가 변경된 경우에만 리스너에게 알립니다.
   Future<void> _applyCurrentFilters() async {
+    if (_disposed) return; // disposed 상태에서는 동작하지 않음
+
     List<Word> result;
 
     // 검색 필터링
@@ -155,9 +164,17 @@ class WordProvider extends ChangeNotifier {
   }
 
   void _setLoading(bool loading) {
+    if (_disposed) return; // disposed 상태에서는 동작하지 않음
+
     _isLoading = loading;
     if (!loading) {
       notifyListeners();
     }
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 }

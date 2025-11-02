@@ -10,6 +10,25 @@ import 'package:daily_english_100/widgets/progress_indicator_widget.dart';
 
 void main() {
   group('Daily English 100 App Integration Tests', () {
+    setUpAll(() {
+      // 테스트 그룹 시작 전 한 번만 실행
+    });
+
+    setUp(() async {
+      // 각 테스트 시작 전에 실행
+      // 충분한 시간을 두어 이전 테스트의 비동기 작업이 완료되도록 함
+      await Future.delayed(Duration(milliseconds: 100));
+    });
+
+    tearDown(() async {
+      // 각 테스트 완료 후 리소스 정리
+      await Future.delayed(Duration(milliseconds: 100));
+    });
+
+    tearDownAll(() async {
+      // 테스트 그룹 완료 후 최종 정리
+      await Future.delayed(Duration(milliseconds: 200));
+    });
     testWidgets('앱이 정상적으로 시작되고 WordListScreen을 표시', (WidgetTester tester) async {
       // Act
       app.main();
@@ -26,10 +45,14 @@ void main() {
       app.main();
       await tester.pumpAndSettle();
 
-      // Assert
-      final wordProvider = Provider.of<WordProvider>(tester.element(find.byType(MaterialApp)), listen: false);
-      expect(wordProvider, isNotNull);
-      expect(wordProvider.words.isNotEmpty, true);
+      // Assert - 더 안전한 방식으로 Provider 접근
+      await tester.runAsync(() async {
+        final context = tester.element(find.byType(WordListScreen));
+        final wordProvider = context.read<WordProvider>();
+
+        expect(wordProvider, isNotNull);
+        expect(wordProvider.words.isNotEmpty, true);
+      });
     });
 
     testWidgets('앱 테마가 Material Design 3로 적용', (WidgetTester tester) async {
