@@ -3,6 +3,7 @@ import 'package:daily_english_100/models/word.dart';
 import 'package:daily_english_100/repositories/word_repository.dart';
 import 'package:daily_english_100/services/progress_service.dart';
 import 'package:daily_english_100/services/search_service.dart';
+import 'package:daily_english_100/services/category_service.dart';
 
 /// 단어 목록과 상태를 관리하는 Provider 클래스
 ///
@@ -15,6 +16,7 @@ class WordProvider extends ChangeNotifier {
   final WordRepository repository;
   final ProgressService progressService;
   final SearchService searchService;
+  final CategoryService categoryService;
 
   // 상태 변수들
   List<Word> _words = [];
@@ -30,6 +32,7 @@ class WordProvider extends ChangeNotifier {
     required this.repository,
     required this.progressService,
     required this.searchService,
+    required this.categoryService,
   });
 
   // Getters
@@ -129,6 +132,7 @@ class WordProvider extends ChangeNotifier {
   /// 현재 필터 조건을 적용합니다.
   ///
   /// 검색어와 카테고리 필터를 조합하여 필터링된 결과를 계산합니다.
+  /// 카테고리 필터링 시 CategoryService를 활용합니다.
   /// 결과가 변경된 경우에만 리스너에게 알립니다.
   Future<void> _applyCurrentFilters() async {
     if (_disposed) return; // disposed 상태에서는 동작하지 않음
@@ -142,9 +146,20 @@ class WordProvider extends ChangeNotifier {
       result = List.from(_words);
     }
 
-    // 카테고리 필터링
-    if (_selectedCategory != null) {
-      result = result.where((word) => word.partOfSpeech == _selectedCategory).toList();
+    // 카테고리 필터링 (CategoryService와 연동)
+    if (_selectedCategory != null && _selectedCategory!.isNotEmpty) {
+      try {
+        // CategoryService를 통한 카테고리 필터링
+        final categoryWords = await categoryService.filterByCategory(_selectedCategory!);
+
+        // 검색 결과와 카테고리 결과의 교집합
+        final categoryIds = categoryWords.map((word) => word.id).toSet();
+        result = result.where((word) => categoryIds.contains(word.id)).toList();
+      } catch (e) {
+        debugPrint('Error applying category filter: $e');
+        // CategoryService 오류 시 빈 리스트 반환
+        result = <Word>[];
+      }
     }
 
     // 변경된 경우에만 업데이트 (불필요한 리렌더링 방지)
@@ -170,6 +185,75 @@ class WordProvider extends ChangeNotifier {
     if (!loading) {
       notifyListeners();
     }
+  }
+
+  /// 카테고리를 설정하고 필터링을 적용합니다.
+  ///
+  /// [category] 설정할 카테고리 이름
+  ///
+  /// CategoryService와 연동하여 카테고리별 필터링을 수행합니다.
+  /// 빈 문자열이나 null인 경우 카테고리 필터를 해제합니다.
+  /// 동일한 카테고리 재선택 시 CategoryService 호출을 방지하여 성능 최적화합니다.
+  ///
+  /// 예시:
+  /// ```dart
+  /// await provider.setCategory('일상생활');
+  /// print(provider.selectedCategory); // '일상생활'
+  /// ```
+  Future<void> setCategory(String? category) async {
+    if (_disposed) return; // disposed 상태에서는 동작하지 않음
+
+    // 카테고리가 실제로 변경된 경우에만 처리
+    final newCategory = (category?.trim().isEmpty ?? true) ? null : category;
+    if (_selectedCategory == newCategory) return; // 동일한 카테고리면 무시
+
+    _selectedCategory = newCategory;
+    await _applyCurrentFilters();
+  }
+
+  /// 사용 가능한 카테고리 목록을 반환합니다.
+  ///
+  /// CategoryService.getCategories()를 통해 6개 학습 카테고리를 반환합니다.
+  ///
+  /// 반환값: 카테고리 이름 리스트
+  Future<List<String>> getAvailableCategories() async {
+    if (_disposed) return <String>[];
+
+    try {
+      return await categoryService.getCategories();
+    } catch (e) {
+      debugPrint('Error getting available categories: $e');
+      return <String>[];
+    }
+  }
+
+  /// 지정된 카테고리의 학습 진도율을 계산합니다.
+  ///
+  /// [category] 진도율을 계산할 카테고리 이름
+  ///
+  /// 반환값: 카테고리별 학습 진도율 (0.0 ~ 100.0)
+  ///
+  /// CategoryService.getCategoryProgress()를 통해 진도율을 계산합니다.
+  Future<double> getCategoryProgress(String category) async {
+    if (_disposed) return 0.0;
+    if (category.trim().isEmpty) return 0.0;
+
+    try {
+      return await categoryService.getCategoryProgress(category);
+    } catch (e) {
+      debugPrint('Error calculating category progress for $category: $e');
+      return 0.0;
+    }
+  }
+
+  /// 카테고리가 유효한지 확인합니다.
+  ///
+  /// [category] 확인할 카테고리 이름
+  ///
+  /// 반환값: 유효한 카테고리면 true, 아니면 false
+  bool isValidCategory(String category) {
+    if (_disposed) return false;
+    return categoryService.isValidCategory(category);
   }
 
   @override

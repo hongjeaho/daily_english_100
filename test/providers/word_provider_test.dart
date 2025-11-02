@@ -7,26 +7,30 @@ import 'package:daily_english_100/models/word.dart';
 import 'package:daily_english_100/repositories/word_repository.dart';
 import 'package:daily_english_100/services/progress_service.dart';
 import 'package:daily_english_100/services/search_service.dart';
+import 'package:daily_english_100/services/category_service.dart';
 
 import 'word_provider_test.mocks.dart';
 
-@GenerateMocks([WordRepository, ProgressService, SearchService])
+@GenerateMocks([WordRepository, ProgressService, SearchService, CategoryService])
 void main() {
   group('WordProvider', () {
     late WordProvider provider;
     late MockWordRepository mockRepository;
     late MockProgressService mockProgressService;
     late MockSearchService mockSearchService;
+    late MockCategoryService mockCategoryService;
 
     setUp(() {
       mockRepository = MockWordRepository();
       mockProgressService = MockProgressService();
       mockSearchService = MockSearchService();
+      mockCategoryService = MockCategoryService();
 
       provider = WordProvider(
         repository: mockRepository,
         progressService: mockProgressService,
         searchService: mockSearchService,
+        categoryService: mockCategoryService,
       );
     });
 
@@ -239,6 +243,7 @@ void main() {
           repository: mockRepository,
           progressService: mockProgressService,
           searchService: mockSearchService,
+          categoryService: mockCategoryService,
         );
 
         final sampleWords = [Word(
@@ -553,6 +558,243 @@ void main() {
         // Assert
         expect(provider.selectedCategory, isA<String?>());
         expect(provider.selectedCategory, isNull);
+      });
+    });
+
+    group('카테고리 필터링', () {
+      // 샘플 단어 데이터 정의
+      final sampleWord1 = Word(
+        id: 1,
+        english: 'hello',
+        pronunciation: '/həˈloʊ/',
+        meanings: ['안녕하세요'],
+        partOfSpeech: 'noun',
+        examples: [
+          {
+            'english': 'Hello, how are you?',
+            'korean': '안녕하세요, 어떻게 지내세요?'
+          }
+        ],
+        synonyms: ['hi'],
+        antonyms: ['goodbye'],
+      );
+
+      final sampleWord2 = Word(
+        id: 2,
+        english: 'business',
+        pronunciation: '/ˈbɪznəs/',
+        meanings: ['비즈니스', '업무'],
+        partOfSpeech: 'business',
+        examples: [
+          {
+            'english': 'He runs a small business.',
+            'korean': '그는 작은 사업을 운영합니다.'
+          }
+        ],
+        synonyms: ['commerce'],
+        antonyms: [],
+      );
+
+      setUp(() {
+        // 이미 provider에 mockCategoryService가 주입되어 있음
+      });
+
+      test('setCategory() 메서드로 카테고리 설정', () async {
+        // arrange
+        final categories = ['일상생활', '비즈니스/업무', '여행/관광'];
+        when(mockCategoryService.getCategories()).thenReturn(categories);
+        when(mockCategoryService.filterByCategory('일상생활'))
+            .thenAnswer((_) async => [sampleWord1]);
+        when(mockCategoryService.getCategoryProgress('일상생활'))
+            .thenAnswer((_) async => 50.0);
+
+        when(mockRepository.loadWords()).thenAnswer((_) async => [sampleWord1, sampleWord2]);
+        when(mockProgressService.getMemorizedWordIds())
+            .thenAnswer((_) async => <String>[]);
+        when(mockProgressService.calculatePercentage(any))
+            .thenAnswer((_) async => 0.0);
+
+        // act
+        await provider.loadWords();
+        await provider.setCategory('일상생활');
+
+        // assert
+        expect(provider.selectedCategory, '일상생활');
+        verify(mockCategoryService.filterByCategory('일상생활')).called(1);
+      });
+
+      test('getAvailableCategories()로 카테고리 목록 조회', () async {
+        // arrange
+        final categories = ['일상생활', '비즈니스/업무', '여행/관광'];
+        when(mockCategoryService.getCategories()).thenReturn(categories);
+
+        // act
+        final result = await provider.getAvailableCategories();
+
+        // assert
+        expect(result, equals(categories));
+        verify(mockCategoryService.getCategories()).called(1);
+      });
+
+      test('getCategoryProgress()로 진도율 계산', () async {
+        // arrange
+        when(mockCategoryService.getCategoryProgress('일상생활'))
+            .thenAnswer((_) async => 75.0);
+
+        // act
+        final progress = await provider.getCategoryProgress('일상생활');
+
+        // assert
+        expect(progress, 75.0);
+        verify(mockCategoryService.getCategoryProgress('일상생활')).called(1);
+      });
+
+      test('카테고리 설정 후 filteredWords 업데이트 확인', () async {
+        // arrange
+        final dailyWords = [sampleWord1, sampleWord2];
+        when(mockCategoryService.filterByCategory('일상생활'))
+            .thenAnswer((_) async => dailyWords);
+
+        when(mockRepository.loadWords()).thenAnswer((_) async => dailyWords);
+        when(mockProgressService.getMemorizedWordIds())
+            .thenAnswer((_) async => <String>[]);
+        when(mockProgressService.calculatePercentage(any))
+            .thenAnswer((_) async => 0.0);
+
+        // act
+        await provider.loadWords();
+        await provider.setCategory('일상생활');
+
+        // assert
+        expect(provider.filteredWords.length, 2); // 일상생활 카테고리 단어 모두 포함
+        expect(provider.selectedCategory, '일상생활');
+      });
+
+      test('잘못된 카테고리 입력 처리', () async {
+        // arrange
+        when(mockCategoryService.filterByCategory('잘못된 카테고리'))
+            .thenAnswer((_) async => <Word>[]);
+
+        when(mockRepository.loadWords()).thenAnswer((_) async => [sampleWord1, sampleWord2]);
+        when(mockProgressService.getMemorizedWordIds())
+            .thenAnswer((_) async => <String>[]);
+        when(mockProgressService.calculatePercentage(any))
+            .thenAnswer((_) async => 0.0);
+
+        // act
+        await provider.loadWords();
+        await provider.setCategory('잘못된 카테고리');
+
+        // assert
+        expect(provider.filteredWords, isEmpty);
+        expect(provider.selectedCategory, '잘못된 카테고리');
+      });
+
+      test('빈 문자열 카테고리 처리', () async {
+        // arrange
+        when(mockRepository.loadWords()).thenAnswer((_) async => [sampleWord1, sampleWord2]);
+        when(mockProgressService.getMemorizedWordIds())
+            .thenAnswer((_) async => <String>[]);
+        when(mockProgressService.calculatePercentage(any))
+            .thenAnswer((_) async => 0.0);
+
+        // act
+        await provider.loadWords();
+        await provider.setCategory('');
+
+        // assert
+        expect(provider.selectedCategory, isNull);
+        expect(provider.filteredWords.length, 2); // 전체 목록
+      });
+
+      test('카테고리와 검색어 조합 필터링', () async {
+        // arrange
+        final allWords = [sampleWord1, sampleWord2];
+        final searchResults = [sampleWord1];
+        final categoryResults = [sampleWord1];
+
+        when(mockCategoryService.filterByCategory('일상생활'))
+            .thenAnswer((_) async => categoryResults);
+        when(mockSearchService.searchWords('hello'))
+            .thenAnswer((_) async => searchResults);
+
+        when(mockRepository.loadWords()).thenAnswer((_) async => allWords);
+        when(mockProgressService.getMemorizedWordIds())
+            .thenAnswer((_) async => <String>[]);
+        when(mockProgressService.calculatePercentage(any))
+            .thenAnswer((_) async => 0.0);
+
+        // act
+        await provider.loadWords();
+        await provider.setCategory('일상생활');
+        await provider.searchWords('hello');
+
+        // assert
+        expect(provider.filteredWords.length, 1);
+        expect(provider.filteredWords[0].english, 'hello');
+        verify(mockCategoryService.filterByCategory('일상생활')).called(2); // searchWords에서도 호출
+        verify(mockSearchService.searchWords('hello')).called(1);
+      });
+
+      test('동일 카테고리 재선택 시 불필요한 호출 방지', () async {
+        // arrange
+        when(mockCategoryService.filterByCategory('일상생활'))
+            .thenAnswer((_) async => [sampleWord1]);
+
+        when(mockRepository.loadWords()).thenAnswer((_) async => [sampleWord1]);
+        when(mockProgressService.getMemorizedWordIds())
+            .thenAnswer((_) async => <String>[]);
+        when(mockProgressService.calculatePercentage(any))
+            .thenAnswer((_) async => 0.0);
+
+        // act
+        await provider.loadWords();
+        await provider.setCategory('일상생활');
+        await provider.setCategory('일상생활'); // 동일 카테고리 재선택
+
+        // assert
+        verify(mockCategoryService.filterByCategory('일상생활')).called(1); // 한 번만 호출됨 (최적화)
+        expect(provider.selectedCategory, '일상생활');
+      });
+
+      test('CategoryService 예외 발생 시 안정성 확보', () async {
+        // arrange
+        when(mockCategoryService.filterByCategory('일상생활'))
+            .thenThrow(Exception('CategoryService error'));
+
+        when(mockRepository.loadWords()).thenAnswer((_) async => [sampleWord1, sampleWord2]);
+        when(mockProgressService.getMemorizedWordIds())
+            .thenAnswer((_) async => <String>[]);
+        when(mockProgressService.calculatePercentage(any))
+            .thenAnswer((_) async => 0.0);
+
+        // act
+        await provider.loadWords();
+        await provider.setCategory('일상생활');
+
+        // assert
+        expect(provider.filteredWords.length, 0); // CategoryService 에러 시 빈 리스트
+        expect(provider.selectedCategory, '일상생활');
+      });
+
+      test('Backward compatibility - filterByPartOfSpeech 호환성', () async {
+        // arrange
+        final allWords = [sampleWord1, sampleWord2];
+        when(mockRepository.loadWords()).thenAnswer((_) async => allWords);
+        when(mockProgressService.getMemorizedWordIds())
+            .thenAnswer((_) async => <String>[]);
+        when(mockProgressService.calculatePercentage(any))
+            .thenAnswer((_) async => 0.0);
+
+        // CategoryService mock도 추가
+        when(mockCategoryService.filterByCategory(any))
+            .thenAnswer((_) async => []);
+
+        // act & assert - 기존 메서드는 여전히 동작해야 함
+        await provider.loadWords();
+        provider.filterByPartOfSpeech('noun');
+        expect(provider.filteredWords.length, 2); // sampleWord1과 sampleWord2 모두 noun 품사
+        expect(provider.selectedCategory, 'noun');
       });
     });
   });

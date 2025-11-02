@@ -7,6 +7,7 @@ import 'dart:async' as _i4;
 
 import 'package:daily_english_100/models/word.dart' as _i5;
 import 'package:daily_english_100/repositories/word_repository.dart' as _i3;
+import 'package:daily_english_100/services/category_service.dart' as _i8;
 import 'package:daily_english_100/services/progress_service.dart' as _i6;
 import 'package:daily_english_100/services/search_service.dart' as _i7;
 import 'package:flutter/services.dart' as _i2;
@@ -190,4 +191,52 @@ class MockSearchService extends _i1.Mock implements _i7.SearchService {
             returnValue: _i4.Future<List<_i5.Word>>.value(<_i5.Word>[]),
           )
           as _i4.Future<List<_i5.Word>>);
+}
+
+/// A class which mocks [CategoryService].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockCategoryService extends _i1.Mock implements _i8.CategoryService {
+  MockCategoryService() {
+    _i1.throwOnMissingStub(this);
+  }
+
+  @override
+  List<String> getCategories() =>
+      (super.noSuchMethod(
+            Invocation.method(#getCategories, []),
+            returnValue: <String>[],
+          )
+          as List<String>);
+
+  @override
+  _i4.Future<List<_i5.Word>> filterByCategory(String? category) =>
+      (super.noSuchMethod(
+            Invocation.method(#filterByCategory, [category]),
+            returnValue: _i4.Future<List<_i5.Word>>.value(<_i5.Word>[]),
+          )
+          as _i4.Future<List<_i5.Word>>);
+
+  @override
+  _i4.Future<double> getCategoryProgress(String? category) =>
+      (super.noSuchMethod(
+            Invocation.method(#getCategoryProgress, [category]),
+            returnValue: _i4.Future<double>.value(0.0),
+          )
+          as _i4.Future<double>);
+
+  @override
+  bool isValidCategory(String? category) =>
+      (super.noSuchMethod(
+            Invocation.method(#isValidCategory, [category]),
+            returnValue: false,
+          )
+          as bool);
+
+  @override
+  String? getPartOfSpeechForCategory(String? category) =>
+      (super.noSuchMethod(
+            Invocation.method(#getPartOfSpeechForCategory, [category]),
+          )
+          as String?);
 }

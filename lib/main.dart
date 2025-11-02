@@ -5,6 +5,7 @@ import 'package:daily_english_100/providers/word_provider.dart';
 import 'package:daily_english_100/repositories/word_repository.dart';
 import 'package:daily_english_100/services/progress_service.dart';
 import 'package:daily_english_100/services/search_service.dart';
+import 'package:daily_english_100/services/category_service.dart';
 import 'package:daily_english_100/screens/word_list_screen.dart';
 import 'package:daily_english_100/app_theme.dart';
 
@@ -31,6 +32,7 @@ class DailyEnglishApp extends StatelessWidget {
             repository: repository,
             progressService: ProgressService(prefs),
             searchService: SearchService(repository: repository),
+            categoryService: CategoryService(repository, ProgressService(prefs)),
           ),
         ),
       ],
