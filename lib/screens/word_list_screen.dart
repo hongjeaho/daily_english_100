@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:daily_english_100/providers/word_provider.dart';
 import 'package:daily_english_100/widgets/progress_indicator_widget.dart';
+import 'package:daily_english_100/widgets/category_tab.dart';
 import 'package:daily_english_100/widgets/word_list_item.dart';
 import 'package:daily_english_100/models/word.dart';
 import 'package:daily_english_100/screens/word_detail_screen.dart';
@@ -56,6 +57,9 @@ class _WordListScreenState extends State<WordListScreen> {
               children: [
                 // 진도율 표시
                 const ProgressIndicatorWidget(),
+
+                // 카테고리 탭
+                const CategoryTab(),
 
                 // 검색 바
                 _buildSearchBar(context, wordProvider),
