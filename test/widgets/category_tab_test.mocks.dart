@@ -3,15 +3,17 @@
 // Do not manually edit this file.
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'dart:async' as _i5;
+import 'dart:async' as _i6;
 
-import 'package:daily_english_100/models/word.dart' as _i6;
+import 'package:daily_english_100/models/word.dart' as _i7;
 import 'package:daily_english_100/repositories/word_repository.dart' as _i3;
-import 'package:daily_english_100/services/category_service.dart' as _i4;
-import 'package:daily_english_100/services/progress_service.dart' as _i7;
-import 'package:daily_english_100/services/search_service.dart' as _i8;
+import 'package:daily_english_100/services/category_service.dart' as _i5;
+import 'package:daily_english_100/services/favorite_service.dart' as _i10;
+import 'package:daily_english_100/services/progress_service.dart' as _i8;
+import 'package:daily_english_100/services/search_service.dart' as _i9;
 import 'package:flutter/services.dart' as _i2;
 import 'package:mockito/mockito.dart' as _i1;
+import 'package:shared_preferences/shared_preferences.dart' as _i4;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -38,10 +40,16 @@ class _FakeWordRepository_1 extends _i1.SmartFake
     : super(parent, parentInvocation);
 }
 
+class _FakeSharedPreferences_2 extends _i1.SmartFake
+    implements _i4.SharedPreferences {
+  _FakeSharedPreferences_2(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
+}
+
 /// A class which mocks [CategoryService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockCategoryService extends _i1.Mock implements _i4.CategoryService {
+class MockCategoryService extends _i1.Mock implements _i5.CategoryService {
   MockCategoryService() {
     _i1.throwOnMissingStub(this);
   }
@@ -55,20 +63,20 @@ class MockCategoryService extends _i1.Mock implements _i4.CategoryService {
           as List<String>);
 
   @override
-  _i5.Future<List<_i6.Word>> filterByCategory(String? category) =>
+  _i6.Future<List<_i7.Word>> filterByCategory(String? category) =>
       (super.noSuchMethod(
             Invocation.method(#filterByCategory, [category]),
-            returnValue: _i5.Future<List<_i6.Word>>.value(<_i6.Word>[]),
+            returnValue: _i6.Future<List<_i7.Word>>.value(<_i7.Word>[]),
           )
-          as _i5.Future<List<_i6.Word>>);
+          as _i6.Future<List<_i7.Word>>);
 
   @override
-  _i5.Future<double> getCategoryProgress(String? category) =>
+  _i6.Future<double> getCategoryProgress(String? category) =>
       (super.noSuchMethod(
             Invocation.method(#getCategoryProgress, [category]),
-            returnValue: _i5.Future<double>.value(0.0),
+            returnValue: _i6.Future<double>.value(0.0),
           )
-          as _i5.Future<double>);
+          as _i6.Future<double>);
 
   @override
   bool isValidCategory(String? category) =>
@@ -89,78 +97,78 @@ class MockCategoryService extends _i1.Mock implements _i4.CategoryService {
 /// A class which mocks [ProgressService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockProgressService extends _i1.Mock implements _i7.ProgressService {
+class MockProgressService extends _i1.Mock implements _i8.ProgressService {
   MockProgressService() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i5.Future<double> calculatePercentage(int? totalWords) =>
+  _i6.Future<double> calculatePercentage(int? totalWords) =>
       (super.noSuchMethod(
             Invocation.method(#calculatePercentage, [totalWords]),
-            returnValue: _i5.Future<double>.value(0.0),
+            returnValue: _i6.Future<double>.value(0.0),
           )
-          as _i5.Future<double>);
+          as _i6.Future<double>);
 
   @override
-  _i5.Future<void> markAsMemorized(String? wordId) =>
+  _i6.Future<void> markAsMemorized(String? wordId) =>
       (super.noSuchMethod(
             Invocation.method(#markAsMemorized, [wordId]),
-            returnValue: _i5.Future<void>.value(),
-            returnValueForMissingStub: _i5.Future<void>.value(),
+            returnValue: _i6.Future<void>.value(),
+            returnValueForMissingStub: _i6.Future<void>.value(),
           )
-          as _i5.Future<void>);
+          as _i6.Future<void>);
 
   @override
-  _i5.Future<void> unmarkAsMemorized(String? wordId) =>
+  _i6.Future<void> unmarkAsMemorized(String? wordId) =>
       (super.noSuchMethod(
             Invocation.method(#unmarkAsMemorized, [wordId]),
-            returnValue: _i5.Future<void>.value(),
-            returnValueForMissingStub: _i5.Future<void>.value(),
+            returnValue: _i6.Future<void>.value(),
+            returnValueForMissingStub: _i6.Future<void>.value(),
           )
-          as _i5.Future<void>);
+          as _i6.Future<void>);
 
   @override
-  _i5.Future<void> toggleMemorized(String? wordId) =>
+  _i6.Future<void> toggleMemorized(String? wordId) =>
       (super.noSuchMethod(
             Invocation.method(#toggleMemorized, [wordId]),
-            returnValue: _i5.Future<void>.value(),
-            returnValueForMissingStub: _i5.Future<void>.value(),
+            returnValue: _i6.Future<void>.value(),
+            returnValueForMissingStub: _i6.Future<void>.value(),
           )
-          as _i5.Future<void>);
+          as _i6.Future<void>);
 
   @override
-  _i5.Future<List<String>> getMemorizedWordIds() =>
+  _i6.Future<List<String>> getMemorizedWordIds() =>
       (super.noSuchMethod(
             Invocation.method(#getMemorizedWordIds, []),
-            returnValue: _i5.Future<List<String>>.value(<String>[]),
+            returnValue: _i6.Future<List<String>>.value(<String>[]),
           )
-          as _i5.Future<List<String>>);
+          as _i6.Future<List<String>>);
 
   @override
-  _i5.Future<bool> isMemorized(String? wordId) =>
+  _i6.Future<bool> isMemorized(String? wordId) =>
       (super.noSuchMethod(
             Invocation.method(#isMemorized, [wordId]),
-            returnValue: _i5.Future<bool>.value(false),
+            returnValue: _i6.Future<bool>.value(false),
           )
-          as _i5.Future<bool>);
+          as _i6.Future<bool>);
 
   @override
-  _i5.Future<int> getMemorizedCount() =>
+  _i6.Future<int> getMemorizedCount() =>
       (super.noSuchMethod(
             Invocation.method(#getMemorizedCount, []),
-            returnValue: _i5.Future<int>.value(0),
+            returnValue: _i6.Future<int>.value(0),
           )
-          as _i5.Future<int>);
+          as _i6.Future<int>);
 
   @override
-  _i5.Future<void> clearAllProgress() =>
+  _i6.Future<void> clearAllProgress() =>
       (super.noSuchMethod(
             Invocation.method(#clearAllProgress, []),
-            returnValue: _i5.Future<void>.value(),
-            returnValueForMissingStub: _i5.Future<void>.value(),
+            returnValue: _i6.Future<void>.value(),
+            returnValueForMissingStub: _i6.Future<void>.value(),
           )
-          as _i5.Future<void>);
+          as _i6.Future<void>);
 }
 
 /// A class which mocks [WordRepository].
@@ -183,28 +191,28 @@ class MockWordRepository extends _i1.Mock implements _i3.WordRepository {
           as _i2.AssetBundle);
 
   @override
-  _i5.Future<List<_i6.Word>> loadWords() =>
+  _i6.Future<List<_i7.Word>> loadWords() =>
       (super.noSuchMethod(
             Invocation.method(#loadWords, []),
-            returnValue: _i5.Future<List<_i6.Word>>.value(<_i6.Word>[]),
+            returnValue: _i6.Future<List<_i7.Word>>.value(<_i7.Word>[]),
           )
-          as _i5.Future<List<_i6.Word>>);
+          as _i6.Future<List<_i7.Word>>);
 
   @override
-  _i5.Future<_i6.Word?> getWordById(int? id) =>
+  _i6.Future<_i7.Word?> getWordById(int? id) =>
       (super.noSuchMethod(
             Invocation.method(#getWordById, [id]),
-            returnValue: _i5.Future<_i6.Word?>.value(),
+            returnValue: _i6.Future<_i7.Word?>.value(),
           )
-          as _i5.Future<_i6.Word?>);
+          as _i6.Future<_i7.Word?>);
 
   @override
-  _i5.Future<List<_i6.Word>> getWordsByPartOfSpeech(String? partOfSpeech) =>
+  _i6.Future<List<_i7.Word>> getWordsByPartOfSpeech(String? partOfSpeech) =>
       (super.noSuchMethod(
             Invocation.method(#getWordsByPartOfSpeech, [partOfSpeech]),
-            returnValue: _i5.Future<List<_i6.Word>>.value(<_i6.Word>[]),
+            returnValue: _i6.Future<List<_i7.Word>>.value(<_i7.Word>[]),
           )
-          as _i5.Future<List<_i6.Word>>);
+          as _i6.Future<List<_i7.Word>>);
 
   @override
   void clearCache() => super.noSuchMethod(
@@ -216,7 +224,7 @@ class MockWordRepository extends _i1.Mock implements _i3.WordRepository {
 /// A class which mocks [SearchService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockSearchService extends _i1.Mock implements _i8.SearchService {
+class MockSearchService extends _i1.Mock implements _i9.SearchService {
   MockSearchService() {
     _i1.throwOnMissingStub(this);
   }
@@ -233,10 +241,71 @@ class MockSearchService extends _i1.Mock implements _i8.SearchService {
           as _i3.WordRepository);
 
   @override
-  _i5.Future<List<_i6.Word>> searchWords(String? query) =>
+  _i6.Future<List<_i7.Word>> searchWords(String? query) =>
       (super.noSuchMethod(
             Invocation.method(#searchWords, [query]),
-            returnValue: _i5.Future<List<_i6.Word>>.value(<_i6.Word>[]),
+            returnValue: _i6.Future<List<_i7.Word>>.value(<_i7.Word>[]),
           )
-          as _i5.Future<List<_i6.Word>>);
+          as _i6.Future<List<_i7.Word>>);
+}
+
+/// A class which mocks [FavoriteService].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockFavoriteService extends _i1.Mock implements _i10.FavoriteService {
+  MockFavoriteService() {
+    _i1.throwOnMissingStub(this);
+  }
+
+  @override
+  _i4.SharedPreferences get prefs =>
+      (super.noSuchMethod(
+            Invocation.getter(#prefs),
+            returnValue: _FakeSharedPreferences_2(
+              this,
+              Invocation.getter(#prefs),
+            ),
+          )
+          as _i4.SharedPreferences);
+
+  @override
+  _i6.Future<bool> toggleFavorite(String? wordId) =>
+      (super.noSuchMethod(
+            Invocation.method(#toggleFavorite, [wordId]),
+            returnValue: _i6.Future<bool>.value(false),
+          )
+          as _i6.Future<bool>);
+
+  @override
+  _i6.Future<bool> isFavorite(String? wordId) =>
+      (super.noSuchMethod(
+            Invocation.method(#isFavorite, [wordId]),
+            returnValue: _i6.Future<bool>.value(false),
+          )
+          as _i6.Future<bool>);
+
+  @override
+  _i6.Future<List<String>> getFavoriteWordIds() =>
+      (super.noSuchMethod(
+            Invocation.method(#getFavoriteWordIds, []),
+            returnValue: _i6.Future<List<String>>.value(<String>[]),
+          )
+          as _i6.Future<List<String>>);
+
+  @override
+  _i6.Future<void> clearAllFavorites() =>
+      (super.noSuchMethod(
+            Invocation.method(#clearAllFavorites, []),
+            returnValue: _i6.Future<void>.value(),
+            returnValueForMissingStub: _i6.Future<void>.value(),
+          )
+          as _i6.Future<void>);
+
+  @override
+  _i6.Future<int> getFavoritesCount() =>
+      (super.noSuchMethod(
+            Invocation.method(#getFavoritesCount, []),
+            returnValue: _i6.Future<int>.value(0),
+          )
+          as _i6.Future<int>);
 }

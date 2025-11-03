@@ -7,6 +7,7 @@ import 'package:daily_english_100/services/category_service.dart';
 import 'package:daily_english_100/services/progress_service.dart';
 import 'package:daily_english_100/repositories/word_repository.dart';
 import 'package:daily_english_100/services/search_service.dart';
+import 'package:daily_english_100/services/favorite_service.dart';
 import 'package:daily_english_100/models/word.dart';
 
 import 'package:mockito/annotations.dart';
@@ -20,6 +21,7 @@ import 'category_tab_test.mocks.dart';
   ProgressService,
   WordRepository,
   SearchService,
+  FavoriteService,
 ])
 
 // Simple mock for testing
@@ -44,7 +46,8 @@ class TestWordProvider extends ChangeNotifier implements WordProvider {
     required this.progressService,
     required this.repository,
     required this.searchService,
-  });
+    required FavoriteService favoriteService,
+  }) : favoriteService = favoriteService;
 
   @override
   String? get selectedCategory => _selectedCategory;
@@ -85,6 +88,14 @@ class TestWordProvider extends ChangeNotifier implements WordProvider {
   double get progressPercentage => 0.0;
   @override
   Set<String> get memorizedWords => {};
+  @override
+  Set<String> get favoriteWordIds => {};
+  @override
+  int get favoriteCount => 0;
+  @override
+  List<Word> get favoriteWords => [];
+  @override
+  final FavoriteService favoriteService;
 
   @override
   Future<void> loadWords() async {}
@@ -94,6 +105,16 @@ class TestWordProvider extends ChangeNotifier implements WordProvider {
   Future<void> searchWords(String query) async {}
   @override
   void filterByPartOfSpeech(String? partOfSpeech) {}
+
+  @override
+  Future<bool> toggleFavorite(String wordId) async {
+    return true;
+  }
+
+  @override
+  Future<bool> isFavorite(String wordId) async {
+    return false;
+  }
 }
 
 void main() {
@@ -103,18 +124,21 @@ void main() {
     late MockProgressService mockProgressService;
     late MockWordRepository mockWordRepository;
     late MockSearchService mockSearchService;
+    late MockFavoriteService mockFavoriteService;
 
     setUp(() {
       mockCategoryService = MockCategoryService();
       mockProgressService = MockProgressService();
       mockWordRepository = MockWordRepository();
       mockSearchService = MockSearchService();
+      mockFavoriteService = MockFavoriteService();
 
       testProvider = TestWordProvider(
         categoryService: mockCategoryService,
         progressService: mockProgressService,
         repository: mockWordRepository,
         searchService: mockSearchService,
+        favoriteService: mockFavoriteService,
       );
     });
 

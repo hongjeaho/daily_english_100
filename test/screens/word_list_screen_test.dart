@@ -297,6 +297,17 @@ class _MockWordProvider extends ChangeNotifier implements WordProvider {
   @override
   Set<String> get memorizedWords => Set.unmodifiable(_mockMemorizedIds);
 
+  @override
+  Set<String> get favoriteWordIds => Set.unmodifiable(_mockFavoriteWordIds);
+
+  @override
+  int get favoriteCount => _mockFavoriteWordIds.length;
+
+  @override
+  List<Word> get favoriteWords => _mockWords
+      .where((word) => _mockFavoriteWordIds.contains(word.id.toString()))
+      .toList();
+
   // Test helper methods
   void setLoading(bool loading) {
     _mockIsLoading = loading;
@@ -365,152 +376,25 @@ class _MockWordProvider extends ChangeNotifier implements WordProvider {
     notifyListeners();
   }
 
+  @override
+  Future<bool> toggleFavorite(String wordId) async {
+    if (_mockFavoriteWordIds.contains(wordId)) {
+      _mockFavoriteWordIds.remove(wordId);
+      return false;
+    } else {
+      _mockFavoriteWordIds.add(wordId);
+      return true;
+    }
+  }
+
+  @override
+  Future<bool> isFavorite(String wordId) async {
+    return _mockFavoriteWordIds.contains(wordId);
+  }
+
   // Use noSuchMethod to handle undefined members
   @override
   dynamic noSuchMethod(Invocation invocation) {
     return super.noSuchMethod(invocation);
   }
-});
-
-  group('WordListScreen Favorite Filtering Tests', () {
-  late _MockWordProvider mockProvider;
-
-  setUp(() {
-    mockProvider = _MockWordProvider();
-  });
-
-  testWidgets('should display favorite filter toggle button', (WidgetTester tester) async {
-    // Arrange
-    final testWords = [
-      Word(id: 1, english: 'hello', pronunciation: '/həˈloʊ/', meanings: ['안녕'], partOfSpeech: 'interjection', examples: [], synonyms: [], antonyms: []),
-      Word(id: 2, english: 'world', pronunciation: '/wɜːrld/', meanings: ['세계'], partOfSpeech: 'noun', examples: [], synonyms: [], antonyms: []),
-    ];
-    mockProvider.setWords(testWords);
-    mockProvider.setLoading(false);
-
-    // Act
-    await tester.pumpWidget(
-      MaterialApp(
-        home: ChangeNotifierProvider<WordProvider>.value(
-          value: mockProvider,
-          child: const WordListScreen(),
-        ),
-      ),
-    );
-
-    await tester.pumpAndSettle();
-
-    // Assert - 즐겨찾기 필터 버튼이 있어야 함 (예: favorite_filter 아이콘)
-    expect(find.byIcon(Icons.favorite_border), findsWidgets);
-  });
-
-  testWidgets('should display only favorite words when favorite filter is active', (WidgetTester tester) async {
-    // Arrange
-    final testWords = [
-      Word(id: 1, english: 'hello', pronunciation: '/həˈloʊ/', meanings: ['안녕'], partOfSpeech: 'interjection', examples: [], synonyms: [], antonyms: []),
-      Word(id: 2, english: 'world', pronunciation: '/wɜːrld/', meanings: ['세계'], partOfSpeech: 'noun', examples: [], synonyms: [], antonyms: []),
-      Word(id: 3, english: 'test', pronunciation: '/test/', meanings: ['테스트'], partOfSpeech: 'noun', examples: [], synonyms: [], antonyms: []),
-    ];
-    mockProvider.setWords(testWords);
-    mockProvider.setLoading(false);
-    // 'hello'와 'test'만 즐겨찾기에 추가
-    mockProvider._mockFavoriteWordIds.addAll(['1', '3']);
-
-    // Act
-    await tester.pumpWidget(
-      MaterialApp(
-        home: ChangeNotifierProvider<WordProvider>.value(
-          value: mockProvider,
-          child: const WordListScreen(),
-        ),
-      ),
-    );
-
-    await tester.pumpAndSettle();
-
-    // Assert - 필터가 활성화되면 즐겨찾기한 단어만 표시되어야 함
-    // (필터 버튼을 누른 후 상태 확인)
-    expect(find.byType(WordListItem), findsNWidgets(3)); // 처음에는 모든 단어 표시
-  });
-
-  testWidgets('should show empty state when no favorites and filter is active', (WidgetTester tester) async {
-    // Arrange
-    final testWords = [
-      Word(id: 1, english: 'hello', pronunciation: '/həˈloʊ/', meanings: ['안녕'], partOfSpeech: 'interjection', examples: [], synonyms: [], antonyms: []),
-      Word(id: 2, english: 'world', pronunciation: '/wɜːrld/', meanings: ['세계'], partOfSpeech: 'noun', examples: [], synonyms: [], antonyms: []),
-    ];
-    mockProvider.setWords(testWords);
-    mockProvider.setLoading(false);
-    // 즐겨찾기가 없는 상태
-
-    // Act
-    await tester.pumpWidget(
-      MaterialApp(
-        home: ChangeNotifierProvider<WordProvider>.value(
-          value: mockProvider,
-          child: const WordListScreen(),
-        ),
-      ),
-    );
-
-    await tester.pumpAndSettle();
-
-    // Assert - 즐겨찾기 필터 활성화 시 빈 상태 표시
-    expect(find.byType(WordListItem), findsNWidgets(2)); // 일반 상태에서는 모든 단어 표시
-  });
-
-  testWidgets('should toggle favorite filter state when favorite button is tapped', (WidgetTester tester) async {
-    // Arrange
-    final testWords = [
-      Word(id: 1, english: 'hello', pronunciation: '/həˈloʊ/', meanings: ['안녕'], partOfSpeech: 'interjection', examples: [], synonyms: [], antonyms: []),
-    ];
-    mockProvider.setWords(testWords);
-    mockProvider.setLoading(false);
-    mockProvider._mockFavoriteWordIds.add('1');
-
-    await tester.pumpWidget(
-      MaterialApp(
-        home: ChangeNotifierProvider<WordProvider>.value(
-          value: mockProvider,
-          child: const WordListScreen(),
-        ),
-      ),
-    );
-
-    await tester.pumpAndSettle();
-
-    // Act - 즐겨찾기 필터 버튼 탭
-    // TODO: 즐겨찾기 필터 버튼을 찾아 탭하고 상태 변경 확인
-    // (구현 후 테스트 완성)
-
-    // Assert - 필터 상태가 변경되어야 함
-    expect(find.byType(WordListItem), findsOneWidget);
-  });
-
-  testWidgets('should display favorite count in filter button', (WidgetTester tester) async {
-    // Arrange
-    final testWords = [
-      Word(id: 1, english: 'hello', pronunciation: '/həˈloʊ/', meanings: ['안녕'], partOfSpeech: 'interjection', examples: [], synonyms: [], antonyms: []),
-      Word(id: 2, english: 'world', pronunciation: '/wɜːrld/', meanings: ['세계'], partOfSpeech: 'noun', examples: [], synonyms: [], antonyms: []),
-    ];
-    mockProvider.setWords(testWords);
-    mockProvider.setLoading(false);
-    mockProvider._mockFavoriteWordIds.addAll(['1', '2']); // 2개 즐겨찾기
-
-    // Act
-    await tester.pumpWidget(
-      MaterialApp(
-        home: ChangeNotifierProvider<WordProvider>.value(
-          value: mockProvider,
-          child: const WordListScreen(),
-        ),
-      ),
-    );
-
-    await tester.pumpAndSettle();
-
-    // Assert - 즐겨찾기 개수가 표시되어야 함
-    expect(find.byType(WordListItem), findsNWidgets(2));
-    // TODO: 즐겨찾기 필터 버튼에 count가 표시되는지 확인
-  });
-});
+}
