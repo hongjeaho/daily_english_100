@@ -8,10 +8,11 @@ import 'package:daily_english_100/repositories/word_repository.dart';
 import 'package:daily_english_100/services/progress_service.dart';
 import 'package:daily_english_100/services/search_service.dart';
 import 'package:daily_english_100/services/category_service.dart';
+import 'package:daily_english_100/services/favorite_service.dart';
 
 import 'word_provider_test.mocks.dart';
 
-@GenerateMocks([WordRepository, ProgressService, SearchService, CategoryService])
+@GenerateMocks([WordRepository, ProgressService, SearchService, CategoryService, FavoriteService])
 void main() {
   group('WordProvider', () {
     late WordProvider provider;
@@ -19,18 +20,29 @@ void main() {
     late MockProgressService mockProgressService;
     late MockSearchService mockSearchService;
     late MockCategoryService mockCategoryService;
+    late MockFavoriteService mockFavoriteService;
 
     setUp(() {
       mockRepository = MockWordRepository();
       mockProgressService = MockProgressService();
       mockSearchService = MockSearchService();
       mockCategoryService = MockCategoryService();
+      mockFavoriteService = MockFavoriteService();
+
+      // 기본 FavoriteService mock 설정
+      when(mockFavoriteService.getFavoriteWordIds())
+          .thenAnswer((_) async => <String>[]);
+      when(mockFavoriteService.isFavorite(any))
+          .thenAnswer((_) async => false);
+      when(mockFavoriteService.toggleFavorite(any))
+          .thenAnswer((_) async => true);
 
       provider = WordProvider(
         repository: mockRepository,
         progressService: mockProgressService,
         searchService: mockSearchService,
         categoryService: mockCategoryService,
+        favoriteService: mockFavoriteService,
       );
     });
 
@@ -244,6 +256,7 @@ void main() {
           progressService: mockProgressService,
           searchService: mockSearchService,
           categoryService: mockCategoryService,
+          favoriteService: mockFavoriteService,
         );
 
         final sampleWords = [Word(
@@ -795,6 +808,128 @@ void main() {
         provider.filterByPartOfSpeech('noun');
         expect(provider.filteredWords.length, 2); // sampleWord1과 sampleWord2 모두 noun 품사
         expect(provider.selectedCategory, 'noun');
+      });
+    });
+
+    group('즐겨찾기 기능 테스트', () {
+
+      test('toggleFavorite() 메서드로 즐겨찾기 상태를 토글할 수 있어야 함', () async {
+        // arrange
+        final sampleWord = Word(
+          id: 1,
+          english: 'test',
+          pronunciation: '[test]',
+          partOfSpeech: 'noun',
+          meanings: ['테스트'],
+          examples: [],
+          synonyms: [],
+          antonyms: [],
+        );
+
+        when(mockRepository.loadWords()).thenAnswer((_) async => [sampleWord]);
+        when(mockProgressService.getMemorizedWordIds())
+            .thenAnswer((_) async => <String>[]);
+        when(mockProgressService.calculatePercentage(any))
+            .thenAnswer((_) async => 0.0);
+        when(mockFavoriteService.toggleFavorite('1'))
+            .thenAnswer((_) async => true);
+
+        // act
+        await provider.loadWords();
+        await provider.toggleFavorite('1');
+
+        // assert
+        verify(mockFavoriteService.toggleFavorite('1')).called(1);
+      });
+
+      test('isFavorite() 메서드로 즐겨찾기 상태를 확인할 수 있어야 함', () async {
+        // arrange
+        when(mockFavoriteService.isFavorite('1'))
+            .thenAnswer((_) async => true);
+
+        // act
+        final result = await provider.isFavorite('1');
+
+        // assert
+        expect(result, isTrue);
+        verify(mockFavoriteService.isFavorite('1')).called(1);
+      });
+
+      test('getFavoriteWords()로 즐겨찾기한 단어 목록을 가져올 수 있어야 함', () async {
+        // arrange
+        final favoriteWord1 = Word(
+          id: 1,
+          english: 'favorite1',
+          pronunciation: '[favorite1]',
+          partOfSpeech: 'noun',
+          meanings: ['즐겨찾기1'],
+          examples: [],
+          synonyms: [],
+          antonyms: [],
+        );
+        final favoriteWord2 = Word(
+          id: 2,
+          english: 'favorite2',
+          pronunciation: '[favorite2]',
+          partOfSpeech: 'noun',
+          meanings: ['즐겨찾기2'],
+          examples: [],
+          synonyms: [],
+          antonyms: [],
+        );
+
+        when(mockRepository.loadWords()).thenAnswer((_) async => [favoriteWord1, favoriteWord2]);
+        when(mockProgressService.getMemorizedWordIds())
+            .thenAnswer((_) async => <String>[]);
+        when(mockProgressService.calculatePercentage(any))
+            .thenAnswer((_) async => 0.0);
+        when(mockFavoriteService.getFavoriteWordIds())
+            .thenAnswer((_) async => ['1', '2']);
+
+        // act
+        await provider.loadWords();
+        final favoriteWords = provider.favoriteWords;
+
+        // assert
+        expect(favoriteWords.length, 2);
+        expect(favoriteWords[0].english, 'favorite1');
+        expect(favoriteWords[1].english, 'favorite2');
+      });
+
+      test('즐겨찾기 상태 변경 시 notifyListeners()가 호출되어야 함', () async {
+        // arrange
+        final sampleWord = Word(
+          id: 1,
+          english: 'test',
+          pronunciation: '[test]',
+          partOfSpeech: 'noun',
+          meanings: ['테스트'],
+          examples: [],
+          synonyms: [],
+          antonyms: [],
+        );
+
+        when(mockRepository.loadWords()).thenAnswer((_) async => [sampleWord]);
+        when(mockProgressService.getMemorizedWordIds())
+            .thenAnswer((_) async => <String>[]);
+        when(mockProgressService.calculatePercentage(any))
+            .thenAnswer((_) async => 0.0);
+
+        // act & assert - notifyListeners가 호출되는지 확인
+        await provider.loadWords();
+
+        // notifyListeners 호출 확인
+        var listenerCalled = false;
+        provider.addListener(() {
+          listenerCalled = true;
+        });
+
+        when(mockFavoriteService.toggleFavorite('1'))
+            .thenAnswer((_) async => true);
+
+        await provider.toggleFavorite('1');
+
+        expect(listenerCalled, isTrue);
       });
     });
   });

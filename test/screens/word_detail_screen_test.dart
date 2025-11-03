@@ -183,7 +183,7 @@ void main() {
     });
 
     testWidgets('should show favorite button and respond to taps', (WidgetTester tester) async {
-      // Arrange
+      // Arrange - Set initial favorite state to false
       await tester.pumpWidget(
         MaterialApp(
           home: ChangeNotifierProvider<WordProvider>.value(
@@ -196,15 +196,46 @@ void main() {
       // Wait for widgets to build
       await tester.pumpAndSettle();
 
-      // Assert - Check if favorite button exists
+      // Assert - Initially not favorited (favorite_border icon)
       expect(find.byIcon(Icons.favorite_border), findsOneWidget);
+      expect(find.byIcon(Icons.favorite), findsNothing);
 
       // Act - Tap favorite button
       await tester.tap(find.byIcon(Icons.favorite_border));
       await tester.pump();
 
-      // In a real implementation, this would toggle favorite status
-      // For now, we just verify the button exists and is tappable
+      // Assert - Provider toggleFavorite method was called
+      expect(mockProvider.toggleFavoriteCalled, isTrue);
+      expect(mockProvider.lastToggledFavoriteWordId, equals('1'));
+    });
+
+    testWidgets('should toggle favorite button icon state', (WidgetTester tester) async {
+      // Arrange - Set initial favorite state to true
+      mockProvider._mockFavoriteWordIds.add('1');
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: ChangeNotifierProvider<WordProvider>.value(
+            value: mockProvider,
+            child: WordDetailScreen(word: testWord),
+          ),
+        ),
+      );
+
+      // Wait for widgets to build
+      await tester.pumpAndSettle();
+
+      // Assert - Initially favorited (favorite icon)
+      expect(find.byIcon(Icons.favorite), findsOneWidget);
+      expect(find.byIcon(Icons.favorite_border), findsNothing);
+
+      // Act - Tap favorite button
+      await tester.tap(find.byIcon(Icons.favorite));
+      await tester.pump();
+
+      // Assert - Provider toggleFavorite method was called
+      expect(mockProvider.toggleFavoriteCalled, isTrue);
+      expect(mockProvider.lastToggledFavoriteWordId, equals('1'));
     });
 
     testWidgets('should navigate back when back button is pressed', (WidgetTester tester) async {
@@ -272,10 +303,13 @@ class _MockWordProvider extends ChangeNotifier implements WordProvider {
   bool _mockIsLoading = false;
   List<Word> _mockWords = [];
   Set<String> _mockMemorizedIds = {};
+  Set<String> _mockFavoriteWordIds = {};
 
   // Test tracking variables
   bool toggleMemorizedCalled = false;
   String? lastToggledWordId;
+  bool toggleFavoriteCalled = false;
+  String? lastToggledFavoriteWordId;
 
   // Override getters
   @override
@@ -301,6 +335,17 @@ class _MockWordProvider extends ChangeNotifier implements WordProvider {
 
   @override
   Set<String> get memorizedWords => Set.unmodifiable(_mockMemorizedIds);
+
+  @override
+  Set<String> get favoriteWordIds => Set.unmodifiable(_mockFavoriteWordIds);
+
+  @override
+  int get favoriteCount => _mockFavoriteWordIds.length;
+
+  @override
+  List<Word> get favoriteWords => _mockWords
+      .where((word) => _mockFavoriteWordIds.contains(word.id.toString()))
+      .toList();
 
   // Test helper methods
   void setLoading(bool loading) {
@@ -340,6 +385,25 @@ class _MockWordProvider extends ChangeNotifier implements WordProvider {
 
   @override
   void filterByPartOfSpeech(String? partOfSpeech) {}
+
+  @override
+  Future<bool> toggleFavorite(String wordId) async {
+    toggleFavoriteCalled = true;
+    lastToggledFavoriteWordId = wordId;
+
+    if (_mockFavoriteWordIds.contains(wordId)) {
+      _mockFavoriteWordIds.remove(wordId);
+      return false;
+    } else {
+      _mockFavoriteWordIds.add(wordId);
+      return true;
+    }
+  }
+
+  @override
+  Future<bool> isFavorite(String wordId) async {
+    return _mockFavoriteWordIds.contains(wordId);
+  }
 
   // Use noSuchMethod to handle undefined members
   @override

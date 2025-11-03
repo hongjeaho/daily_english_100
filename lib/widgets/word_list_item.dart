@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 import 'package:daily_english_100/models/word.dart';
+import 'package:daily_english_100/providers/word_provider.dart';
 
 /// 단어 리스트 아이템 위젯
 ///
@@ -67,7 +70,7 @@ class WordListItem extends StatelessWidget {
               const SizedBox(width: 16.0),
               Expanded(child: _buildWordInfo()),
               const SizedBox(width: 16.0),
-              _buildMemorizedIcon(context),
+              _buildActionIcons(context),
             ],
           ),
         ),
@@ -122,14 +125,97 @@ class WordListItem extends StatelessWidget {
     );
   }
 
-  /// 암기 상태를 나타내는 아이콘을 빌드합니다.
-  Widget _buildMemorizedIcon(BuildContext context) {
-    return Icon(
-      isMemorized ? Icons.check_box : Icons.check_box_outline_blank,
-      color: isMemorized
-          ? Theme.of(context).primaryColor
-          : Colors.grey.shade400,
-      size: 24.0,
+  /// 암기 및 즐겨찾기 상태를 나타내는 아이콘들을 빌드합니다.
+  ///
+  /// 햅틱 피드백, 애니메이션, 그리고 개선된 접근성을 제공합니다.
+  Widget _buildActionIcons(BuildContext context) {
+    return Consumer<WordProvider>(
+      builder: (context, wordProvider, child) {
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // 즐겨찾기 아이콘 - 더 크고 시각적으로 돋보이게
+            FutureBuilder<bool>(
+              future: wordProvider.isFavorite(word.id.toString()),
+              initialData: false,
+              builder: (context, snapshot) {
+                final isFavorite = snapshot.data ?? false;
+
+                return AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  curve: Curves.easeInOut,
+                  child: Tooltip(
+                    message: isFavorite ? '즐겨찾기에서 제거' : '즐겨찾기에 추가',
+                    child: IconButton(
+                      icon: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 300),
+                        transitionBuilder: (child, animation) {
+                          return ScaleTransition(
+                            scale: animation,
+                            child: child,
+                          );
+                        },
+                        child: Icon(
+                          isFavorite ? Icons.favorite : Icons.favorite_border,
+                          key: ValueKey(isFavorite),
+                          color: isFavorite ? Colors.red.shade400 : Colors.grey.shade600,
+                          size: 22,
+                        ),
+                      ),
+                      onPressed: () async {
+                        // 햅틱 피드백
+                        HapticFeedback.lightImpact();
+                        await wordProvider.toggleFavorite(word.id.toString());
+
+                        // 성공적인 토글 시 시각적 피드백
+                        if (context.mounted) {
+                          final newFavoriteState = await wordProvider.isFavorite(word.id.toString());
+                          ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                newFavoriteState
+                                  ? '즐겨찾기에 추가되었습니다'
+                                  : '즐겨찾기에서 제거되었습니다',
+                                style: const TextStyle(fontSize: 14),
+                              ),
+                              duration: const Duration(milliseconds: 1500),
+                              behavior: SnackBarBehavior.floating,
+                              margin: const EdgeInsets.all(8),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              backgroundColor: Colors.grey.shade800,
+                            ),
+                          );
+                        }
+                      },
+                      constraints: const BoxConstraints(
+                        minWidth: 36,
+                        minHeight: 36,
+                      ),
+                      padding: EdgeInsets.zero,
+                      splashRadius: 18,
+                    ),
+                  ),
+                );
+              },
+            ),
+            const SizedBox(width: 6.0),
+            // 암기 상태 아이콘 - 약간 더 작게
+            Tooltip(
+              message: isMemorized ? '암기 완료 취소' : '암기 완료',
+              child: Icon(
+                isMemorized ? Icons.check_circle : Icons.check_circle_outline,
+                color: isMemorized
+                    ? Theme.of(context).primaryColor
+                    : Colors.grey.shade400,
+                size: 22.0,
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

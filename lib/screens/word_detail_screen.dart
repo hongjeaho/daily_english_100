@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:daily_english_100/providers/word_provider.dart';
 import 'package:daily_english_100/models/word.dart';
@@ -25,13 +26,16 @@ class WordDetailScreen extends StatefulWidget {
 }
 
 class _WordDetailScreenState extends State<WordDetailScreen> {
-  bool _isFavorite = false;
   late int _currentWordIndex;
 
   @override
   void initState() {
     super.initState();
     _currentWordIndex = widget.allWords.indexWhere((word) => word.id == widget.word.id);
+    // 초기 즐겨찾기 상태를 WordProvider에서 가져오기
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<WordProvider>().isFavorite(widget.word.id.toString());
+    });
   }
 
   @override
@@ -69,16 +73,60 @@ class _WordDetailScreenState extends State<WordDetailScreen> {
             );
           },
         ),
-        IconButton(
-          icon: Icon(
-            _isFavorite ? Icons.favorite : Icons.favorite_border,
-            color: _isFavorite ? Colors.red : null,
-          ),
-          onPressed: () {
-            setState(() {
-              _isFavorite = !_isFavorite;
-            });
-            // TODO: Implement favorite functionality
+        Consumer<WordProvider>(
+          builder: (context, wordProvider, child) {
+            return FutureBuilder<bool>(
+              future: wordProvider.isFavorite(widget.word.id.toString()),
+              initialData: false,
+              builder: (context, snapshot) {
+                final isFavorite = snapshot.data ?? false;
+
+                return AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  child: IconButton(
+                    icon: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 300),
+                      transitionBuilder: (child, animation) {
+                        return ScaleTransition(
+                          scale: animation,
+                          child: child,
+                        );
+                      },
+                      child: Icon(
+                        isFavorite ? Icons.favorite : Icons.favorite_border,
+                        key: ValueKey(isFavorite),
+                        color: isFavorite ? Colors.red : Colors.grey.shade600,
+                        size: 24,
+                      ),
+                    ),
+                    onPressed: () async {
+                      // 햅틱 피드백 추가
+                      HapticFeedback.lightImpact();
+                      await wordProvider.toggleFavorite(widget.word.id.toString());
+
+                      // 토스트 메시지 표시
+                      if (mounted) {
+                        final newFavoriteState = await wordProvider.isFavorite(widget.word.id.toString());
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              newFavoriteState
+                                ? '즐겨찾기에 추가되었습니다'
+                                : '즐겨찾기에서 제거되었습니다',
+                            ),
+                            duration: const Duration(seconds: 1),
+                            behavior: SnackBarBehavior.floating,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ),
+                        );
+                      }
+                    },
+                  ),
+                );
+              },
+            );
           },
         ),
       ],

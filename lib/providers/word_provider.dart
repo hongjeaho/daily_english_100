@@ -4,6 +4,7 @@ import 'package:daily_english_100/repositories/word_repository.dart';
 import 'package:daily_english_100/services/progress_service.dart';
 import 'package:daily_english_100/services/search_service.dart';
 import 'package:daily_english_100/services/category_service.dart';
+import 'package:daily_english_100/services/favorite_service.dart';
 
 /// 단어 목록과 상태를 관리하는 Provider 클래스
 ///
@@ -17,6 +18,7 @@ class WordProvider extends ChangeNotifier {
   final ProgressService progressService;
   final SearchService searchService;
   final CategoryService categoryService;
+  final FavoriteService favoriteService;
 
   // 상태 변수들
   List<Word> _words = [];
@@ -25,14 +27,20 @@ class WordProvider extends ChangeNotifier {
   String? _searchQuery;
   String? _selectedCategory;
   Set<String> _memorizedIds = {};
+  Set<String> _favoriteWordIds = {};
   double _progressPercentage = 0.0;
   bool _disposed = false;
+
+  // 즐겨찾기 목록 캐시 (성능 최적화)
+  List<Word>? _cachedFavoriteWords;
+  bool _favoriteWordsCacheDirty = true;
 
   WordProvider({
     required this.repository,
     required this.progressService,
     required this.searchService,
     required this.categoryService,
+    required this.favoriteService,
   });
 
   // Getters
@@ -44,6 +52,22 @@ class WordProvider extends ChangeNotifier {
   int get memorizedCount => _memorizedIds.length;
   double get progressPercentage => _progressPercentage;
   Set<String> get memorizedWords => Set.unmodifiable(_memorizedIds);
+  Set<String> get favoriteWordIds => Set.unmodifiable(_favoriteWordIds);
+  int get favoriteCount => _favoriteWordIds.length;
+
+  /// 즐겨찾기한 단어 목록을 반환합니다.
+  ///
+  /// 성능 최적화를 위해 캐싱을 사용합니다. 즐겨찾기 상태가 변경될 때만
+  /// 다시 계산합니다.
+  List<Word> get favoriteWords {
+    if (_favoriteWordsCacheDirty || _cachedFavoriteWords == null) {
+      _cachedFavoriteWords = _words
+          .where((word) => _favoriteWordIds.contains(word.id.toString()))
+          .toList();
+      _favoriteWordsCacheDirty = false;
+    }
+    return List.unmodifiable(_cachedFavoriteWords!);
+  }
 
   /// 단어 목록을 로드합니다.
   ///
@@ -60,6 +84,7 @@ class WordProvider extends ChangeNotifier {
       _words = await repository.loadWords();
       final memorizedList = await progressService.getMemorizedWordIds();
       _memorizedIds = memorizedList.toSet();
+      await _loadFavoriteWords(); // 즐겨찾기 목록 로드
       _progressPercentage = await progressService.calculatePercentage(_words.length);
       await _applyCurrentFilters();
       _setLoading(false);
@@ -254,6 +279,76 @@ class WordProvider extends ChangeNotifier {
   bool isValidCategory(String category) {
     if (_disposed) return false;
     return categoryService.isValidCategory(category);
+  }
+
+  /// 단어를 즐겨찾기에 추가하거나 제거합니다.
+  ///
+  /// [wordId] 즐겨찾기에 추가하거나 제거할 단어의 ID
+  ///
+  /// 반환값: 즐겨찾기에 추가되면 true, 제거되면 false
+  ///
+  /// FavoriteService.toggleFavorite()를 통해 즐겨찾기 상태를 변경하고,
+  /// 내부 캐시를 업데이트한 후 UI에 알립니다.
+  Future<bool> toggleFavorite(String wordId) async {
+    if (_disposed) return false;
+    if (wordId.trim().isEmpty) return false;
+
+    try {
+      final isAdded = await favoriteService.toggleFavorite(wordId);
+
+      if (isAdded) {
+        _favoriteWordIds.add(wordId);
+      } else {
+        _favoriteWordIds.remove(wordId);
+      }
+
+      // 캐시 무효화 (성능 최적화)
+      _favoriteWordsCacheDirty = true;
+
+      notifyListeners();
+      return isAdded;
+    } catch (e) {
+      debugPrint('Error toggling favorite for word $wordId: $e');
+      return false;
+    }
+  }
+
+  /// 단어가 즐겨찾기에 있는지 확인합니다.
+  ///
+  /// [wordId] 확인할 단어의 ID
+  ///
+  /// 반환값: 즐겨찾기에 있으면 true, 없으면 false
+  ///
+  /// FavoriteService.isFavorite()를 통해 즐겨찾기 상태를 확인합니다.
+  Future<bool> isFavorite(String wordId) async {
+    if (_disposed) return false;
+    if (wordId.trim().isEmpty) return false;
+
+    try {
+      return await favoriteService.isFavorite(wordId);
+    } catch (e) {
+      debugPrint('Error checking favorite status for word $wordId: $e');
+      return false;
+    }
+  }
+
+  /// 즐겨찾기 단어 ID 목록을 로드합니다.
+  ///
+  /// FavoriteService.getFavoriteWordIds()를 통해 즐겨찾기 목록을 가져와
+  /// 내부 캐시를 업데이트합니다.
+  Future<void> _loadFavoriteWords() async {
+    if (_disposed) return;
+
+    try {
+      final favoriteIds = await favoriteService.getFavoriteWordIds();
+      _favoriteWordIds = Set.from(favoriteIds);
+      // 캐시 무효화 (새로운 데이터 로드)
+      _favoriteWordsCacheDirty = true;
+    } catch (e) {
+      debugPrint('Error loading favorite words: $e');
+      _favoriteWordIds = {};
+      _favoriteWordsCacheDirty = true;
+    }
   }
 
   @override
