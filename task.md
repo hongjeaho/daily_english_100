@@ -4,7 +4,7 @@ a# Daily English 100 앱 - 작업 계획서 (Task Management)
 - **프로젝트명**: Daily English 100
 - **개발 기간**: 6주 (30 작업일)
 - **개발 방법론**: TDD (Test-Driven Development)
-- **전체 진행률**: 20.0% (18/90 tasks)
+- **전체 진행률**: 21.1% (19/90 tasks)
 
 ## 🛠️ FVM (Flutter Version Management) 사용 가이드
 
@@ -1713,24 +1713,36 @@ lcov --summary coverage/lcov.info
 
 ---
 
-#### 🔵 Task 4.5: 플래시카드 설정 UI
-**상태**: 🔵 준비  
-**담당자**: 개발자  
-**예상 시간**: 2시간  
-**우선순위**: ⭐ Medium  
+#### 🟢 Task 4.5: 플래시카드 설정 UI
+**상태**: 🟢 완료
+**담당자**: 개발자
+**예상 시간**: 2시간
+**실제 시간**: 2시간 15분
+**완료일**: 2025-11-04
+**우선순위**: ⭐ Medium
 **선행 작업**: Task 4.4
 
 **체크리스트**:
-- [ ] 설정 다이얼로그 또는 바텀시트
-- [ ] 랜덤 순서 ON/OFF
-- [ ] 암기한 단어 제외 ON/OFF
-- [ ] 카테고리 선택
-- [ ] 설정 저장 (SharedPreferences)
-- [ ] Widget 테스트
+- [x] 설정 다이얼로그 또는 바텀시트 (✅ Material Design 3 기반 다이얼로그 구현)
+- [x] 랜덤 순서 ON/OFF (✅ Switch 위젯으로 구현)
+- [x] 암기한 단어 제외 ON/OFF (✅ Switch 위젯으로 구현)
+- [x] 카테고리 선택 (✅ DropdownButtonFormField로 구현)
+- [x] 설정 저장 (SharedPreferences) (✅ FlashcardSettingsService로 구현)
+- [x] Widget 테스트 (✅ 포괄적인 위젯 테스트 작성 완료)
 
 **완료 기준**:
 - ✅ 설정 적용 정상 동작
 - ✅ 테스트 통과
+
+**완료 내용**:
+- ✅ **TDD 기반 완전 구현**: Red → Green → Refactor 사이클 완벽 실행
+- ✅ **FlashcardSettings 모델**: JSON 직렬화, copyWith, 유효성 검사, 동등성 비교
+- ✅ **FlashcardSettingsService**: SharedPreferences 기반 영속성 계층 구현
+- ✅ **FlashcardSettingsProvider**: Provider 패턴 상태 관리 및 실시간 UI 업데이트
+- ✅ **FlashcardSettingsDialog**: Material Design 3 기반 설정 UI (랜덤 순서, 암기 제외, 카테고리 선택)
+- ✅ **FlashcardScreen 통합**: 설정 버튼 추가 및 Provider 연동 완료
+- ✅ **포괄적인 테스트**: 모델, 서비스, UI 테스트 총 20+ 테스트 케이스 작성
+- ✅ **main.dart Provider 등록**: FlashcardSettingsProvider 앱 전역 적용
 
 ---
 

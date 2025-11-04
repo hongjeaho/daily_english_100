@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/flashcard_provider.dart';
 import '../providers/word_provider.dart';
+import '../providers/flashcard_settings_provider.dart';
 import '../widgets/flashcard_widget.dart';
+import '../widgets/flashcard_settings_dialog.dart';
+import '../models/flashcard_settings.dart';
 
 /// 플래시카드 학습 메인 화면
 ///
@@ -229,6 +232,19 @@ class _FlashcardScreenState extends State<FlashcardScreen>
       automaticallyImplyLeading: true,
       // 성능 최적화: 불필요한 리빌드 방지
       titleSpacing: 20,
+      actions: [
+        // 설정 버튼
+        Consumer<FlashcardSettingsProvider>(
+          builder: (context, settingsProvider, child) {
+            return IconButton(
+              icon: const Icon(Icons.settings),
+              tooltip: '플래시카드 설정',
+              onPressed: () => _showSettingsDialog(context, settingsProvider),
+            );
+          },
+        ),
+        const SizedBox(width: 8),
+      ],
     );
   }
 
@@ -686,6 +702,46 @@ class _FlashcardScreenState extends State<FlashcardScreen>
           ),
         ),
       ),
+    );
+  }
+
+  /// 설정 다이얼로그 표시
+  void _showSettingsDialog(BuildContext context, FlashcardSettingsProvider settingsProvider) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return FlashcardSettingsDialog(
+          initialSettings: settingsProvider.settings,
+          onSave: (newSettings) async {
+            try {
+              await settingsProvider.updateSettings(
+                isRandomOrder: newSettings.isRandomOrder,
+                excludeMemorized: newSettings.excludeMemorized,
+                selectedCategory: newSettings.selectedCategory,
+              );
+
+              // 설정 변경 후 단어 목록 새로고침
+              if (_wordProvider != null) {
+                await _wordProvider!.loadWords();
+              }
+
+              // FlashcardProvider에 새로운 설정 적용
+              if (_flashcardProvider != null) {
+                _flashcardProvider!.updateSettings(newSettings);
+              }
+            } catch (e) {
+              if (mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('설정 저장 실패: $e'),
+                    backgroundColor: Theme.of(context).colorScheme.error,
+                  ),
+                );
+              }
+            }
+          },
+        );
+      },
     );
   }
 }
