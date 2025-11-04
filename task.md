@@ -1746,23 +1746,31 @@ lcov --summary coverage/lcov.info
 
 ---
 
-#### 🔵 Task 4.6: BottomNavigationBar 추가
-**상태**: 🔵 준비  
-**담당자**: 개발자  
-**예상 시간**: 2시간  
-**우선순위**: ⭐⭐ High  
-**선행 작업**: Task 4.4
+#### 🟢 Task 4.6: BottomNavigationBar 추가
+**상태**: 🟢 완료
+**담당자**: 개발자
+**실제 시간**: 2시간
+**완료일**: 2025-11-04
+**우선순위**: ⭐⭐ High
+**선행 작업**: Task 4.4 ✅
 
 **체크리스트**:
-- [ ] Main.dart에 BottomNavigationBar 추가
-- [ ] 탭 아이템: 홈, 플래시카드, (퀴즈), (통계)
-- [ ] 화면 전환 구현
-- [ ] 선택된 탭 하이라이트
-- [ ] Widget 테스트
+- [x] Main.dart에 BottomNavigationBar 추가
+- [x] 탭 아이템: 홈, 플래시카드, (퀴즈), (통계)
+- [x] 화면 전환 구현
+- [x] 선택된 탭 하이라이트
+- [x] Widget 테스트
 
 **완료 기준**:
 - ✅ 네비게이션 정상 동작
 - ✅ 테스트 통과
+
+**완료 노트**:
+- TabProvider TDD로 구현 (22개 테스트, 75.8% 커버리지)
+- BottomNavigation 위젯 테스트 완료 (8개 테스트)
+- MainNavigation 위젯으로 화면 전환 구현
+- 4개 탭 (홈, 플래시카드, 퀴즈, 통계) 모두 구현
+- Provider 상태 관리로 UI 업데이트 확인
 
 ---
 
@@ -1785,12 +1793,12 @@ lcov --summary coverage/lcov.info
 
 ---
 
-#### 🔵 Task 4.8: Phase 2 버그 수정 및 폴리싱
-**상태**: 🔵 준비  
-**담당자**: 개발자  
-**예상 시간**: 2시간  
-**우선순위**: ⭐⭐ High  
-**선행 작업**: Task 4.7
+#### 🔴 Task 4.8: Phase 2 버그 수정 및 폴리싱
+**상태**: 🔴 블로킹
+**담당자**: 개발자
+**예상 시간**: 2시간
+**우선순위**: ⭐⭐ High
+**선행 작업**: Task 4.7 ⏳
 
 **체크리스트**:
 - [ ] `fvm flutter test`로 전체 테스트 실행
