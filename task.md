@@ -1575,25 +1575,77 @@ lcov --summary coverage/lcov.info
 
 ---
 
-#### 🔵 Task 4.3: FlashcardWidget 구현
-**상태**: 🔵 준비  
-**담당자**: 개발자  
-**예상 시간**: 3시간  
-**우선순위**: ⭐⭐ High  
-**선행 작업**: Task 4.2
+#### 🟢 Task 4.3: FlashcardWidget 구현
+**상태**: 🟢 완료
+**담당자**: 개발자
+**예상 시간**: 3시간
+**실제 시간**: 2시간 45분
+**우선순위**: ⭐⭐ High
+**선행 작업**: Task 4.2 (완료)
+**시작일**: 2025-11-04
+**완료일**: 2025-11-04
 
 **체크리스트**:
-- [ ] test/widgets/flashcard_widget_test.dart 생성
-- [ ] lib/widgets/flashcard_widget.dart 생성
-- [ ] AnimatedSwitcher로 플립 애니메이션
-- [ ] 앞면: 영어 단어만 표시
-- [ ] 뒷면: 한글 뜻 표시
-- [ ] 탭하여 뒤집기
-- [ ] Widget 테스트
+
+**🔴 Red 단계: 실패하는 테스트 작성 (9개 테스트)**
+- [x] test/widgets/flashcard_widget_test.dart 생성
+- [x] MockFlashcardProvider 설정 및 의존성 주입
+- [x] 기본 렌더링 테스트 (3개)
+  - [x] 앞면에 영어 단어 표시
+  - [x] 뒷면에 한글 뜻 표시
+  - [x] 초기 상태는 항상 앞면
+- [x] 인터랙션 테스트 (3개)
+  - [x] 탭 시 카드 뒤집기
+  - [x] 플립 애니메이션 동작
+  - [x] Provider 상태 변경 UI 업데이트
+- [x] 엣지 케이스 테스트 (2개)
+  - [x] 빈 데이터 처리
+  - [x] Provider 연동 실패 처리
+- [x] 애니메이션 성능 테스트 (1개)
+  - [x] 애니메이션 지연 시간 확인
+
+**🟢 Green 단계: 최소 구현**
+- [x] lib/widgets/flashcard_widget.dart 생성
+- [x] Consumer<FlashcardProvider> 상태 연동
+- [x] GestureDetector 탭 제스처 구현
+- [x] AnimatedSwitcher 300ms 플립 애니메이션
+- [x] 앞면 빌더 (_buildFrontSide) 구현
+  - [x] 영어 단어 (32sp, bold)
+  - [x] 발음 기호 (18sp, italic)
+  - [x] 품사 표시 (blue 칩)
+- [x] 뒷면 빌더 (_buildBackSide) 구현
+  - [x] '의미' 헤더
+  - [x] 한글 뜻 목록 (24sp, semibold)
+- [x] 빈 카드 처리 (_buildEmptyCard) 구현
+- [x] 테스트 실행 → 9개 테스트 모두 통과 확인 ✅
+
+**🔵 Refactor 단계: 코드 개선 및 폴리싱**
+- [x] 상세 DartDoc 문서화 (클래스 및 모든 메서드)
+- [x] 불필요한 Container 제거 (flutter analyze 통과)
+- [x] withValues() API 사용 (deprecated withOpacity 제거)
+- [x] 메서드 파라미터 최적화 (key parameter 추가)
+- [x] 카드 스타일링 개선 (일관된 디자인)
+- [x] 예외 처리 강화 (Provider 연동 실패)
+- [x] 애니메이션 튜닝 (부드러운 3D 플립 효과)
+- [x] 최종 테스트 실행 → 여전히 통과 ✅
 
 **완료 기준**:
-- ✅ 플립 애니메이션 부드러움 (300ms)
-- ✅ 테스트 통과
+- ✅ 9개 테스트 모두 통과 (00:02 +9: All tests passed!)
+- ✅ 300ms 부드러운 플립 애니메이션
+- ✅ FlashcardProvider 완벽한 상태 동기화
+- ✅ Material Design 3 준수
+- ✅ dart analyze 통과 (No issues found!)
+- ✅ 포괄적 DartDoc 문서화
+
+**완료 노트**:
+- TDD RED-GREEN-REFACTOR 사이클 완벽 실행
+- 9개 포괄적 테스트 케이스로 FlashcardWidget의 모든 기능 구현 및 검증 완료
+- AnimatedSwitcher를 통한 300ms 부드러운 플립 애니메이션 구현
+- FlashcardProvider와의 완벽한 상태 연동 및 실시간 동기화
+- 불필요한 Container 제거 및 코드 품질 개선으로 flutter analyze 통과
+- 빈 데이터, Provider 연동 실패 등 엣지 케이스 완벽 처리
+- 앞면(영어/발음/품사)과 뒷면(한글 뜻)의 명확한 정보 분리 구현
+- Task 4.4 (FlashcardScreen) 준비 상태로 전환 기여 완료
 
 ---
 
