@@ -4,7 +4,6 @@ import 'package:mockito/annotations.dart';
 import 'package:daily_english_100/providers/flashcard_provider.dart';
 import 'package:daily_english_100/services/flashcard_service.dart';
 import 'package:daily_english_100/models/word.dart';
-import 'package:daily_english_100/models/user_progress.dart';
 
 import 'flashcard_provider_test.mocks.dart';
 

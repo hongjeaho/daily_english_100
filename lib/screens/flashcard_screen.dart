@@ -4,8 +4,7 @@ import '../providers/flashcard_provider.dart';
 import '../providers/word_provider.dart';
 import '../providers/flashcard_settings_provider.dart';
 import '../widgets/flashcard_widget.dart';
-import '../widgets/flashcard_settings_dialog.dart';
-import '../models/flashcard_settings.dart';
+import '../widgets/flashcard_controls.dart';
 
 /// 플래시카드 학습 메인 화면
 ///
@@ -53,6 +52,7 @@ class _FlashcardScreenState extends State<FlashcardScreen>
   late PageController _pageController;
   FlashcardProvider? _flashcardProvider;
   WordProvider? _wordProvider;
+  FlashcardSettingsProvider? _settingsProvider;
   bool _isInitialized = false;
   bool _isDisposed = false;
 
@@ -88,9 +88,10 @@ class _FlashcardScreenState extends State<FlashcardScreen>
     try {
       _flashcardProvider = context.read<FlashcardProvider>();
       _wordProvider = context.read<WordProvider>();
+      _settingsProvider = context.read<FlashcardSettingsProvider>();
 
       // Provider 유효성 검사
-      if (_flashcardProvider == null || _wordProvider == null) {
+      if (_flashcardProvider == null || _wordProvider == null || _settingsProvider == null) {
         debugPrint('$_tag: Provider 연동 실패 - null 값 확인됨');
         return;
       }
@@ -101,12 +102,13 @@ class _FlashcardScreenState extends State<FlashcardScreen>
       debugPrint('$_tag: Stack trace: $stackTrace');
       _flashcardProvider = null;
       _wordProvider = null;
+      _settingsProvider = null;
     }
   }
 
   /// 단어 데이터 로드 - 성능 최적화 및 에러 핸들링
   void _loadWords() {
-    if (_isDisposed || _flashcardProvider == null || _wordProvider == null) {
+    if (_isDisposed || _flashcardProvider == null || _wordProvider == null || _settingsProvider == null) {
       debugPrint('$_tag: 데이터 로드 조건 불충족 - disposed 또는 Provider null');
       return;
     }
@@ -114,9 +116,29 @@ class _FlashcardScreenState extends State<FlashcardScreen>
     try {
       final words = _wordProvider!.words;
 
-      // 성능 최적화: 불필요한 로드 방지
+      // WordProvider가 아직 데이터를 로드하지 않았다면 대기
       if (words.isEmpty) {
-        debugPrint('$_tag: 로드할 단어 없음');
+        debugPrint('$_tag: WordProvider에 데이터가 아직 없음, WordProvider 상태: 로딩중=${_wordProvider!.isLoading}');
+
+        // WordProvider가 데이터를 로드 중이라면 1초 후 재시도
+        if (_wordProvider!.isLoading) {
+          Future.delayed(const Duration(seconds: 1), () {
+            if (!_isDisposed) {
+              debugPrint('$_tag: WordProvider 데이터 로드 재시도');
+              _loadWords();
+            }
+          });
+        } else {
+          // 로딩 중이 아니라면 수동으로 loadWords() 시도
+          debugPrint('$_tag: WordProvider 수동 로드 시도');
+          _wordProvider!.loadWords().then((_) {
+            if (!_isDisposed) {
+              _loadWords(); // 로드 후 다시 시도
+            }
+          }).catchError((e) {
+            debugPrint('$_tag: WordProvider 수동 로드 실패: $e');
+          });
+        }
         return;
       }
 
@@ -387,54 +409,11 @@ class _FlashcardScreenState extends State<FlashcardScreen>
     );
   }
 
-  /// 컨트롤 버튼 영역을 구성하는 메서드 - 향상된 디자인과 액세서빌리티
+  /// 컨트롤 버튼 영역을 구성하는 메서드
   ///
-  /// 이전, 셔플, 다음 버튼을 제공합니다.
-  ///
-  /// [provider] FlashcardProvider 인스턴스
+  /// FlashcardControls 위젯을 사용하여 플래시카드 조작 기능을 제공합니다.
   Widget _buildControls(FlashcardProvider provider) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface,
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(16),
-          topRight: Radius.circular(16),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Theme.of(context).colorScheme.shadow.withValues(alpha: 0.1),
-            blurRadius: 4,
-            offset: const Offset(0, -2),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            _buildControlButton(
-              text: '이전',
-              icon: Icons.arrow_back_ios_new_rounded,
-              onPressed: provider.hasPreviousCard ? () => _safeExecute(provider.previousCard) : null,
-              tooltip: '이전 카드로 이동',
-            ),
-            _buildControlButton(
-              text: '셔플',
-              icon: Icons.shuffle_rounded,
-              onPressed: provider.cardCount > 1 ? () => _safeExecute(provider.shuffleCards) : null,
-              tooltip: '카드 순서 섞기',
-            ),
-            _buildControlButton(
-              text: '다음',
-              icon: Icons.arrow_forward_ios_rounded,
-              onPressed: provider.hasNextCard ? () => _safeExecute(provider.nextCard) : null,
-              tooltip: '다음 카드로 이동',
-            ),
-          ],
-        ),
-      ),
-    );
+    return const FlashcardControls();
   }
 
   /// 안전한 함수 실행 - 에러 핸들링 래퍼
@@ -510,7 +489,7 @@ class _FlashcardScreenState extends State<FlashcardScreen>
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeInOut,
         child: ElevatedButton.icon(
-          onPressed: isEnabled ? () => _safeExecute(onPressed!) : null,
+          onPressed: isEnabled ? () => _safeExecute(onPressed) : null,
           icon: Icon(
             icon,
             size: 20,
@@ -655,9 +634,10 @@ class _FlashcardScreenState extends State<FlashcardScreen>
               ),
             ],
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
               AnimatedContainer(
                 duration: const Duration(milliseconds: 600),
                 child: Icon(
@@ -698,7 +678,8 @@ class _FlashcardScreenState extends State<FlashcardScreen>
                   ),
                 ),
               ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -710,36 +691,44 @@ class _FlashcardScreenState extends State<FlashcardScreen>
     showDialog(
       context: context,
       builder: (context) {
-        return FlashcardSettingsDialog(
-          initialSettings: settingsProvider.settings,
-          onSave: (newSettings) async {
-            try {
-              await settingsProvider.updateSettings(
-                isRandomOrder: newSettings.isRandomOrder,
-                excludeMemorized: newSettings.excludeMemorized,
-                selectedCategory: newSettings.selectedCategory,
-              );
+        return AlertDialog(
+          title: const Text('플래시카드 설정'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SwitchListTile(
+                title: const Text('랜덤 순서'),
+                subtitle: const Text('카드 순서를 무작위로 섞습니다'),
+                value: settingsProvider.settings.isRandomOrder,
+                onChanged: (value) async {
+                  Navigator.of(context).pop();
+                  try {
+                    await settingsProvider.updateSettings(isRandomOrder: value);
 
-              // 설정 변경 후 단어 목록 새로고침
-              if (_wordProvider != null) {
-                await _wordProvider!.loadWords();
-              }
-
-              // FlashcardProvider에 새로운 설정 적용
-              if (_flashcardProvider != null) {
-                _flashcardProvider!.updateSettings(newSettings);
-              }
-            } catch (e) {
-              if (mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('설정 저장 실패: $e'),
-                    backgroundColor: Theme.of(context).colorScheme.error,
-                  ),
-                );
-              }
-            }
-          },
+                    // 설정 변경 후 단어 목록 새로고침
+                    if (_wordProvider != null) {
+                      await _wordProvider!.loadWords();
+                    }
+                  } catch (e) {
+                    if (mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('설정 저장 실패: $e'),
+                          backgroundColor: Theme.of(context).colorScheme.error,
+                        ),
+                      );
+                    }
+                  }
+                },
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('닫기'),
+            ),
+          ],
         );
       },
     );

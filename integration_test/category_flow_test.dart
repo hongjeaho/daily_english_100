@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:provider/provider.dart';
 import 'package:daily_english_100/main.dart' as app;
-import 'package:daily_english_100/providers/word_provider.dart';
 import 'package:daily_english_100/screens/word_list_screen.dart';
 import 'package:daily_english_100/screens/word_detail_screen.dart';
 import 'package:daily_english_100/widgets/word_list_item.dart';

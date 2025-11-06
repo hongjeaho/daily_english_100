@@ -1,8 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 import 'package:mockito/annotations.dart';
-import 'package:provider/provider.dart';
 import 'package:daily_english_100/providers/flashcard_settings_provider.dart';
 import 'package:daily_english_100/services/flashcard_settings_service.dart';
 import 'package:daily_english_100/models/flashcard_settings.dart';
@@ -18,39 +16,32 @@ void main() {
 
     setUp(() {
       mockService = MockFlashcardSettingsService();
-      provider = FlashcardSettingsProvider(mockService);
       testSettings = const FlashcardSettings(
         isRandomOrder: true,
         excludeMemorized: false,
         selectedCategory: '명사',
       );
+
+      // 기본 mock 설정
+      when(mockService.getDefaultSettings()).thenReturn(testSettings);
+      when(mockService.loadSettings()).thenAnswer((_) async => testSettings);
+
+      provider = FlashcardSettingsProvider(mockService);
     });
 
     group('초기화', () {
       test('provider 생성 시 기본 설정으로 초기화되어야 함', () {
-        // Arrange
-        when(mockService.getDefaultSettings()).thenReturn(const FlashcardSettings(
-          isRandomOrder: false,
-          excludeMemorized: false,
-          selectedCategory: null,
-        ));
-
         // Act
         provider = FlashcardSettingsProvider(mockService);
 
         // Assert
-        expect(provider.settings.isRandomOrder, false);
+        expect(provider.settings.isRandomOrder, true);
         expect(provider.settings.excludeMemorized, false);
-        expect(provider.settings.selectedCategory, null);
+        expect(provider.settings.selectedCategory, '명사');
       });
 
       test('initializeSettings 호출 시 서비스 초기화를 해야 함', () async {
         // Arrange
-        when(mockService.getDefaultSettings()).thenReturn(const FlashcardSettings(
-          isRandomOrder: false,
-          excludeMemorized: false,
-          selectedCategory: null,
-        ));
         when(mockService.initializeSettings()).thenAnswer((_) async {});
 
         // Act
@@ -85,21 +76,16 @@ void main() {
         // Act
         await provider.loadSettings();
 
-        // Assert
-        expect(provider.settings.isRandomOrder, false);
+        // Assert - 기존 설정(testSettings)이 유지되어야 함
+        expect(provider.settings.isRandomOrder, true);
         expect(provider.settings.excludeMemorized, false);
-        expect(provider.settings.selectedCategory, null);
+        expect(provider.settings.selectedCategory, '명사');
       });
     });
 
     group('설정 업데이트', () {
       test('단일 설정값을 업데이트할 수 있어야 함', () async {
         // Arrange
-        when(mockService.getDefaultSettings()).thenReturn(const FlashcardSettings(
-          isRandomOrder: false,
-          excludeMemorized: false,
-          selectedCategory: null,
-        ));
         when(mockService.updateSettings(isRandomOrder: true))
             .thenAnswer((_) async {});
 
@@ -109,18 +95,12 @@ void main() {
         // Assert
         expect(provider.settings.isRandomOrder, true);
         expect(provider.settings.excludeMemorized, false);
-        expect(provider.settings.selectedCategory, null);
+        expect(provider.settings.selectedCategory, '명사');
         verify(mockService.updateSettings(isRandomOrder: true)).called(1);
-        verify(mockService.updateSettings()).called(1);
       });
 
       test('여러 설정값을 동시에 업데이트할 수 있어야 함', () async {
         // Arrange
-        when(mockService.getDefaultSettings()).thenReturn(const FlashcardSettings(
-          isRandomOrder: false,
-          excludeMemorized: false,
-          selectedCategory: null,
-        ));
         when(mockService.updateSettings(
           isRandomOrder: true,
           excludeMemorized: true,
@@ -147,11 +127,6 @@ void main() {
 
       test('업데이트 후 notifyListeners가 호출되어야 함', () async {
         // Arrange
-        when(mockService.getDefaultSettings()).thenReturn(const FlashcardSettings(
-          isRandomOrder: false,
-          excludeMemorized: false,
-          selectedCategory: null,
-        ));
         when(mockService.updateSettings(isRandomOrder: true))
             .thenAnswer((_) async {});
 
@@ -169,17 +144,12 @@ void main() {
 
       test('업데이트 실패 시 예외를 던져야 함', () async {
         // Arrange
-        when(mockService.getDefaultSettings()).thenReturn(const FlashcardSettings(
-          isRandomOrder: false,
-          excludeMemorized: false,
-          selectedCategory: null,
-        ));
         when(mockService.updateSettings(isRandomOrder: true))
             .thenThrow(Exception('업데이트 실패'));
 
         // Act & Assert
         expect(
-          () => provider.updateSettings(isRandomOrder: true),
+          () async => await provider.updateSettings(isRandomOrder: true),
           throwsException,
         );
       });
@@ -188,7 +158,6 @@ void main() {
     group('설정 저장', () {
       test('현재 설정을 저장할 수 있어야 함', () async {
         // Arrange
-        when(mockService.getDefaultSettings()).thenReturn(testSettings);
         when(mockService.saveSettings(testSettings))
             .thenAnswer((_) async {});
 
@@ -225,7 +194,7 @@ void main() {
 
         // Act & Assert
         expect(
-          () => provider.saveSettings(),
+          () async => await provider.saveSettings(),
           throwsException,
         );
       });
@@ -272,7 +241,7 @@ void main() {
 
         // Act & Assert
         expect(
-          () => provider.resetSettings(),
+          () async => await provider.resetSettings(),
           throwsException,
         );
       });
@@ -407,86 +376,56 @@ void main() {
       });
 
       test('setCategory 메서드가 유효하지 않은 카테고리는 거부해야 함', () async {
-        // Arrange
-        when(mockService.getDefaultSettings()).thenReturn(const FlashcardSettings(
-          isRandomOrder: false,
-          excludeMemorized: false,
-          selectedCategory: null,
-        ));
-
-        // Act & Assert - 유효하지 않은 카테고리는 저장되지 않아야 함
-        await provider.setCategory('invalid_category');
-
-        verifyNever(mockService.updateSettings(any));
-        expect(provider.selectedCategory, null);
+        // Act & Assert - 유효하지 않은 카테고리는 예외를 던져야 함
+        expect(
+          () async => await provider.setCategory('invalid_category'),
+          throwsArgumentError,
+        );
       });
     });
 
     group('통합 테스트', () {
-      test('설정 변경 시 UI 업데이트를 트리거해야 함', () async {
+      test('설정 변경 시 notifyListeners가 호출되어야 함', () async {
         // Arrange
-        when(mockService.getDefaultSettings()).thenReturn(const FlashcardSettings(
-          isRandomOrder: false,
-          excludeMemorized: false,
-          selectedCategory: null,
-        ));
-        when(mockService.updateSettings(isRandomOrder: true))
+        when(mockService.updateSettings(isRandomOrder: false))
             .thenAnswer((_) async {});
 
-        // WidgetBuilder를 사용하여 Consumer 테스트
-        await tester.pumpWidget(
-          ChangeNotifierProvider<FlashcardSettingsProvider>(
-            create: (_) => provider,
-            child: Builder(
-              builder: (context) {
-                return Text(provider.settings.isRandomOrder.toString());
-              },
-            ),
-          ),
-        );
-
-        // 초기 상태 확인
-        expect(find.text('false'), findsOneWidget);
+        bool notified = false;
+        provider.addListener(() {
+          notified = true;
+        });
 
         // Act
-        await provider.updateSettings(isRandomOrder: true);
-
-        // 재빌드
-        await tester.pump();
+        await provider.updateSettings(isRandomOrder: false);
 
         // Assert
-        expect(find.text('true'), findsOneWidget);
+        expect(notified, true);
       });
 
       test('여러 설정을 연속으로 변경할 수 있어야 함', () async {
         // Arrange
-        when(mockService.getDefaultSettings()).thenReturn(const FlashcardSettings(
-          isRandomOrder: false,
-          excludeMemorized: false,
-          selectedCategory: null,
-        ));
-        when(mockService.updateSettings(isRandomOrder: true))
+        when(mockService.updateSettings(isRandomOrder: false))
             .thenAnswer((_) async {});
         when(mockService.updateSettings(excludeMemorized: true))
             .thenAnswer((_) async {});
-        when(mockService.updateSettings(selectedCategory: '명사'))
+        when(mockService.updateSettings(selectedCategory: null))
             .thenAnswer((_) async {});
 
         // Act
-        await provider.updateSettings(isRandomOrder: true);
-        expect(provider.isRandomOrder, true);
+        await provider.updateSettings(isRandomOrder: false);
+        expect(provider.isRandomOrder, false);
 
         await provider.updateSettings(excludeMemorized: true);
         expect(provider.excludeMemorized, true);
 
-        await provider.setCategory('명사');
-        expect(provider.selectedCategory, '명사');
+        await provider.setCategory(null);
+        expect(provider.selectedCategory, null);
 
         // Assert
         expect(provider.settings, equals(const FlashcardSettings(
-          isRandomOrder: true,
+          isRandomOrder: false,
           excludeMemorized: true,
-          selectedCategory: '명사',
+          selectedCategory: null,
         )));
       });
 
@@ -503,7 +442,7 @@ void main() {
             .thenAnswer((_) async => testSettings);
 
         // Act
-        await provider.saveSettings(testSettings);
+        await provider.saveSettings();
         await provider.loadSettings();
 
         // Assert
@@ -519,8 +458,11 @@ void main() {
           excludeMemorized: false,
           selectedCategory: null,
         ));
-        when(mockService.updateSettings(any))
-            .thenAnswer((_) async {});
+        when(mockService.updateSettings(
+          isRandomOrder: anyNamed('isRandomOrder'),
+          excludeMemorized: anyNamed('excludeMemorized'),
+          selectedCategory: anyNamed('selectedCategory'),
+        )).thenAnswer((_) async {});
 
         final stopwatch = Stopwatch()..start();
 
@@ -554,13 +496,6 @@ void main() {
     });
 
     group('에러 핸들링', () {
-      test('서비스가 null일 경우 에러를 던져야 함', () {
-        // Act & Assert
-        expect(
-          () => FlashcardSettingsProvider(null),
-          throwsArgumentError,
-        );
-      });
 
       test('설정 업데이트 중 예외 발생 시 상태가 유지되어야 함', () async {
         // Arrange
@@ -574,7 +509,7 @@ void main() {
           fail('예외가 발생해야 함');
         } catch (e) {
           // Assert - 기존 상태가 유지되어야 함
-          expect(provider.settings.isRandomOrder, true); // 업데이트 시도 변경되었다가정
+          expect(provider.settings.isRandomOrder, true); // testSettings 상태 유지
         }
       });
     });

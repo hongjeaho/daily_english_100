@@ -33,7 +33,7 @@ import 'progress_service.dart';
 /// ```
 class FlashcardService {
   final WordRepository _repository;
-  final ProgressService _progressService;
+  final ProgressService? _progressService;
   final Random _random;
 
   /// 성능 최적화를 위한 캐시
@@ -43,14 +43,14 @@ class FlashcardService {
 
   /// FlashcardService 생성자
   ///
-  /// [_repository] 단어 데이터 접근을 위한 리포지토리
-  /// [_progressService] 암기 상태 확인을 위한 진도율 서비스
+  /// [repository] 단어 데이터 접근을 위한 리포지토리 (선택적)
+  /// [progressService] 암기 상태 확인을 위한 진도율 서비스 (선택적)
   /// [random] 테스트를 위한 주입 가능한 Random 인스턴스 (선택사항)
   FlashcardService({
-    required WordRepository repository,
-    required ProgressService progressService,
+    WordRepository? repository,
+    ProgressService? progressService,
     Random? random,
-  })  : _repository = repository,
+  })  : _repository = repository ?? WordRepository(),
         _progressService = progressService,
         _random = random ?? Random();
 
@@ -174,8 +174,14 @@ class FlashcardService {
 
       // 각 단어의 암기 상태 확인 및 필터링
       for (final word in words) {
+        if (_progressService == null) {
+          // ProgressService가 없으면 모든 단어를 포함
+          filtered.add(word);
+          continue;
+        }
+
         try {
-          final isMemorized = await _progressService.isMemorized(word.id.toString());
+          final isMemorized = await _progressService!.isMemorized(word.id.toString());
 
           // 필터링 조건 확인
           if (_shouldIncludeWord(isMemorized, excludeMemorized)) {

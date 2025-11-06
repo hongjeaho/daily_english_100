@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:daily_english_100/providers/word_provider.dart';
+import 'package:daily_english_100/providers/flashcard_provider.dart';
 import 'package:daily_english_100/providers/flashcard_settings_provider.dart';
 import 'package:daily_english_100/providers/tab_provider.dart';
 import 'package:daily_english_100/repositories/word_repository.dart';
@@ -9,6 +10,7 @@ import 'package:daily_english_100/services/progress_service.dart';
 import 'package:daily_english_100/services/search_service.dart';
 import 'package:daily_english_100/services/category_service.dart';
 import 'package:daily_english_100/services/favorite_service.dart';
+import 'package:daily_english_100/services/flashcard_service.dart';
 import 'package:daily_english_100/services/flashcard_settings_service.dart';
 import 'package:daily_english_100/widgets/main_navigation.dart';
 import 'package:daily_english_100/app_theme.dart';
@@ -38,6 +40,14 @@ class DailyEnglishApp extends StatelessWidget {
             searchService: SearchService(repository: repository),
             categoryService: CategoryService(repository, ProgressService(prefs)),
             favoriteService: FavoriteService(prefs: prefs),
+          ),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => FlashcardProvider(
+            flashcardService: FlashcardService(
+              repository: repository,
+              progressService: ProgressService(prefs),
+            ),
           ),
         ),
         ChangeNotifierProvider(

@@ -43,12 +43,13 @@ class FlashcardProvider extends ChangeNotifier {
 
   /// FlashcardProvider 생성자
   ///
-  /// [flashcardService] 플래시카드 관련 서비스
+  /// [flashcardService] 플래시카드 관련 서비스 (선택적)
   ///
-  /// 생성자에서는 필수적인 의존성만 주입받아 테스트 용이성을 높입니다.
+  /// 생성자에서는 서비스를 선택적으로 주입받을 수 있도록 하여
+  /// main.dart에서 쉽게 등록할 수 있도록 합니다.
   FlashcardProvider({
-    required FlashcardService flashcardService,
-  }) : _flashcardService = flashcardService;
+    FlashcardService? flashcardService,
+  }) : _flashcardService = flashcardService ?? FlashcardService();
 
   /// 현재 카드 목록 (읽기 전용)
   ///

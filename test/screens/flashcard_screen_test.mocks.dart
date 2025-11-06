@@ -335,6 +335,15 @@ class MockWordProvider extends _i1.Mock implements _i10.WordProvider {
           as bool);
 
   @override
+  _i11.Future<void> waitForInitialization() =>
+      (super.noSuchMethod(
+            Invocation.method(#waitForInitialization, []),
+            returnValue: _i11.Future<void>.value(),
+            returnValueForMissingStub: _i11.Future<void>.value(),
+          )
+          as _i11.Future<void>);
+
+  @override
   _i11.Future<void> loadWords() =>
       (super.noSuchMethod(
             Invocation.method(#loadWords, []),

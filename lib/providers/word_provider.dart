@@ -41,7 +41,10 @@ class WordProvider extends ChangeNotifier {
     required this.searchService,
     required this.categoryService,
     required this.favoriteService,
-  });
+  }) {
+    // 생성 시 자동으로 데이터 로드
+    _initializeData();
+  }
 
   // Getters
   List<Word> get words => List.unmodifiable(_words);
@@ -67,6 +70,28 @@ class WordProvider extends ChangeNotifier {
       _favoriteWordsCacheDirty = false;
     }
     return List.unmodifiable(_cachedFavoriteWords!);
+  }
+
+  /// Provider 초기화 시 데이터를 자동으로 로드합니다.
+  ///
+  /// 생성자에서 호출되며 비동기 작업을 안전하게 처리합니다.
+  Future<void> _initializeData() async {
+    try {
+      await loadWords();
+    } catch (e) {
+      debugPrint('WordProvider initialization failed: $e');
+      // 초기화 실패 시에도 Provider는 계속 동작해야 함
+      // 나중에 수동으로 loadWords()를 호출할 수 있음
+    }
+  }
+
+  /// 초기화가 완료될 때까지 기다립니다.
+  ///
+  /// 테스트에서 데이터 로드가 완료되었는지 확인할 때 사용합니다.
+  Future<void> waitForInitialization() async {
+    while (_words.isEmpty && !_disposed) {
+      await Future.delayed(const Duration(milliseconds: 100));
+    }
   }
 
   /// 단어 목록을 로드합니다.

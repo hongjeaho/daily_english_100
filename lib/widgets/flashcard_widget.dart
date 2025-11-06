@@ -90,12 +90,14 @@ class FlashcardWidget extends StatelessWidget {
           // 영어 단어
           Text(
             word.english,
+            key: ValueKey('english_${word.id}'),
             style: const TextStyle(
               fontSize: 32,
               fontWeight: FontWeight.bold,
               color: Colors.black87,
             ),
             textAlign: TextAlign.center,
+            textDirection: TextDirection.ltr,
           ),
           const SizedBox(height: 16),
           // 발음 기호
@@ -159,6 +161,7 @@ class FlashcardWidget extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Text(
                 meaning,
+                key: ValueKey('meaning_${word.id}_${meaning}'),
                 style: const TextStyle(
                   fontSize: 24,
                   color: Colors.black87,
@@ -266,18 +269,21 @@ class FlashcardWidget extends StatelessWidget {
     return AnimatedBuilder(
       animation: animation,
       builder: (context, child) {
-        // 각도 계산 (0도에서 180도까지)
-        final angle = animation.value * 3.14159; // π 라디안 = 180도
+        // 간단한 스케일 애니메이션으로 플립 효과 구현
+        final scale = animation.value < 0.5
+            ? 1.0 - (animation.value * 0.2) // 앞면: 살짝 작아졌다가
+            : 0.8 + ((animation.value - 0.5) * 0.4); // 뒷면: 다시 커짐
 
-        // 앞면은 0°에서 90°까지, 뒷면은 90°에서 180°까지
-        final rotationAngle = isShowingFront ? angle : angle - 3.14159;
+        final opacity = animation.value < 0.5
+            ? 1.0 - (animation.value * 0.5) // 앞면: 살짝 흐려졌다가
+            : (animation.value - 0.5) * 2.0; // 뒷면: 점점 명확해짐
 
-        return Transform(
-          alignment: Alignment.center,
-          transform: Matrix4.identity()
-            ..setEntry(3, 2, 0.001) // 원근 효과
-            ..rotateY(rotationAngle),
-          child: child,
+        return Transform.scale(
+          scaleX: scale,
+          child: Opacity(
+            opacity: opacity,
+            child: child,
+          ),
         );
       },
       child: child,
