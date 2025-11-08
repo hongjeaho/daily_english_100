@@ -29,6 +29,18 @@ class QuizStats {
     required this.poorQuizzes,
   });
 
+  /// 빈 통계 생성자 (기본값)
+  QuizStats.empty()
+      : totalQuizzes = 0,
+        averageAccuracy = 0.0,
+        averageTimeSpent = 0,
+        bestScore = 0,
+        worstScore = 0,
+        perfectQuizzes = 0,
+        goodQuizzes = 0,
+        averageQuizzes = 0,
+        poorQuizzes = 0;
+
   @override
   String toString() {
     return 'QuizStats('
