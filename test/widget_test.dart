@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:daily_english_100/main.dart';
 import 'package:daily_english_100/screens/word_list_screen.dart';
+import 'package:daily_english_100/services/quiz_database_service.dart';
 
 void main() {
   testWidgets('Daily English App smoke test', (WidgetTester tester) async {
@@ -18,8 +19,14 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
 
+    // Create mock QuizDatabaseService for testing
+    final quizDatabaseService = QuizDatabaseService();
+
     // Build our app and trigger a frame.
-    await tester.pumpWidget(DailyEnglishApp(prefs: prefs));
+    await tester.pumpWidget(DailyEnglishApp(
+      prefs: prefs,
+      quizDatabaseService: quizDatabaseService,
+    ));
 
     // Verify that the app loads with WordListScreen
     expect(find.byType(WordListScreen), findsOneWidget);

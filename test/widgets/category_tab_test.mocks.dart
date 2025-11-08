@@ -162,6 +162,14 @@ class MockProgressService extends _i1.Mock implements _i8.ProgressService {
           as _i6.Future<int>);
 
   @override
+  _i6.Future<int> getMemorizedWordsCount() =>
+      (super.noSuchMethod(
+            Invocation.method(#getMemorizedWordsCount, []),
+            returnValue: _i6.Future<int>.value(0),
+          )
+          as _i6.Future<int>);
+
+  @override
   _i6.Future<void> clearAllProgress() =>
       (super.noSuchMethod(
             Invocation.method(#clearAllProgress, []),
@@ -169,6 +177,22 @@ class MockProgressService extends _i1.Mock implements _i8.ProgressService {
             returnValueForMissingStub: _i6.Future<void>.value(),
           )
           as _i6.Future<void>);
+
+  @override
+  _i6.Future<int> getCurrentStreak() =>
+      (super.noSuchMethod(
+            Invocation.method(#getCurrentStreak, []),
+            returnValue: _i6.Future<int>.value(0),
+          )
+          as _i6.Future<int>);
+
+  @override
+  _i6.Future<Map<String, int>> getWeeklyProgress() =>
+      (super.noSuchMethod(
+            Invocation.method(#getWeeklyProgress, []),
+            returnValue: _i6.Future<Map<String, int>>.value(<String, int>{}),
+          )
+          as _i6.Future<Map<String, int>>);
 }
 
 /// A class which mocks [WordRepository].

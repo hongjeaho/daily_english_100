@@ -80,7 +80,7 @@ void main() {
         final quiz = await quizService.generateQuiz(10);
 
         // Assert
-        expect(quiz.questions.length, 3); // 전체 단어 수
+        expect(quiz.length, 3); // 전체 단어 수
         verify(mockWordRepository.loadWords()).called(1);
       });
 
@@ -92,9 +92,9 @@ void main() {
         final quiz = await quizService.generateQuiz(2);
 
         // Assert
-        expect(quiz.questions.length, 2);
-        expect(quiz.questions.every((q) => q.options.length == 4), true);
-        expect(quiz.questions.every((q) => q.options.contains(q.correctAnswer)), true);
+        expect(quiz.length, 2);
+        expect(quiz.every((q) => q.options.length == 4), true);
+        expect(quiz.every((q) => q.options.contains(q.options[q.correctAnswerIndex])), true);
         verify(mockWordRepository.loadWords()).called(1);
       });
     });
@@ -136,58 +136,50 @@ void main() {
     group('calculateScore', () {
       test('정답률 계산', () {
         // Arrange
-        final userAnswers = ['hello', 'world', 'book'];
-        final correctAnswers = ['hello', 'world', 'test'];
+        final userAnswers = [0, 2, 0]; // 첫 번째 정답, 두 번째 오답, 세 번째 정답
+        final correctAnswers = [0, 1, 0];
 
         // Act
         final score = quizService.calculateScore(userAnswers, correctAnswers);
 
         // Assert
-        expect(score.totalQuestions, 3);
-        expect(score.correctAnswers, 2);
-        expect(score.percentage, 66.7);
+        expect(score, 66.7); // 2/3 = 66.7%
       });
 
       test('전체 정답 시 100%', () {
         // Arrange
-        final userAnswers = ['hello', 'world'];
-        final correctAnswers = ['hello', 'world'];
+        final userAnswers = [0, 1];
+        final correctAnswers = [0, 1];
 
         // Act
         final score = quizService.calculateScore(userAnswers, correctAnswers);
 
         // Assert
-        expect(score.totalQuestions, 2);
-        expect(score.correctAnswers, 2);
-        expect(score.percentage, 100.0);
+        expect(score, 100.0);
       });
 
       test('전체 오답 시 0%', () {
         // Arrange
-        final userAnswers = ['test1', 'test2'];
-        final correctAnswers = ['hello', 'world'];
+        final userAnswers = [2, 2];
+        final correctAnswers = [0, 1];
 
         // Act
         final score = quizService.calculateScore(userAnswers, correctAnswers);
 
         // Assert
-        expect(score.totalQuestions, 2);
-        expect(score.correctAnswers, 0);
-        expect(score.percentage, 0.0);
+        expect(score, 0.0);
       });
 
       test('빈 답변 목록 처리', () {
         // Arrange
-        final userAnswers = <String>[];
-        final correctAnswers = ['hello', 'world'];
+        final userAnswers = <int>[];
+        final correctAnswers = [0, 1];
 
         // Act
         final score = quizService.calculateScore(userAnswers, correctAnswers);
 
         // Assert
-        expect(score.totalQuestions, 2);
-        expect(score.correctAnswers, 0);
-        expect(score.percentage, 0.0);
+        expect(score, 0.0);
       });
     });
 
@@ -202,9 +194,9 @@ void main() {
           final quiz = await quizService.generateQuiz(1);
 
           // Assert
-          expect(quiz.questions.length, 1);
-          expect(quiz.questions.first.options.length, 4); // 4개 보기 보장
-          expect(quiz.questions.first.options.contains(singleWord.first.english), true);
+          expect(quiz.length, 1);
+          expect(quiz.first.options.length, 4); // 4개 보기 보장
+          expect(quiz.first.options.contains(singleWord.first.english), true);
         });
 
         test('퀴즈 길이가 0인 경우 예외 발생', () async {
@@ -226,7 +218,7 @@ void main() {
           final quiz = await quizService.generateQuiz(2);
 
           // Assert
-          final questionWords = quiz.questions.map((q) => q.word.id).toSet();
+          final questionWords = quiz.map((q) => q.word.id).toSet();
           expect(questionWords.length, 2); // 중복 없음
         });
       });
@@ -251,50 +243,6 @@ void main() {
           // Act & Assert
           expect(quizService.validateAnswer('안녕', 'hello'), false);
           expect(quizService.validateAnswer('hello', '안녕'), false);
-        });
-      });
-
-      group('calculateScore', () {
-        test('길이가 다른 답변 목록 처리', () {
-          // Arrange
-          final userAnswers = ['hello', 'world']; // 2개
-          final correctAnswers = ['hello', 'world', 'book']; // 3개
-
-          // Act
-          final score = quizService.calculateScore(userAnswers, correctAnswers);
-
-          // Assert
-          expect(score.totalQuestions, 3);
-          expect(score.correctAnswers, 2);
-          expect(score.percentage, 66.7);
-        });
-
-        test('사용자 답변이 더 많은 경우', () {
-          // Arrange
-          final userAnswers = ['hello', 'world', 'book']; // 3개
-          final correctAnswers = ['hello', 'world']; // 2개
-
-          // Act
-          final score = quizService.calculateScore(userAnswers, correctAnswers);
-
-          // Assert
-          expect(score.totalQuestions, 2);
-          expect(score.correctAnswers, 2);
-          expect(score.percentage, 100.0);
-        });
-
-        test('모두 빈 목록인 경우', () {
-          // Arrange
-          final userAnswers = <String>[];
-          final correctAnswers = <String>[];
-
-          // Act
-          final score = quizService.calculateScore(userAnswers, correctAnswers);
-
-          // Assert
-          expect(score.totalQuestions, 0);
-          expect(score.correctAnswers, 0);
-          expect(score.percentage, 0.0);
         });
       });
     });

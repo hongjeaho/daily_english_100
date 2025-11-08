@@ -3,12 +3,15 @@
 // Do not manually edit this file.
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'dart:async' as _i4;
+import 'dart:async' as _i5;
 
-import 'package:daily_english_100/models/quiz_question.dart' as _i5;
+import 'package:daily_english_100/models/quiz_question.dart' as _i6;
+import 'package:daily_english_100/models/quiz_result.dart' as _i7;
 import 'package:daily_english_100/repositories/word_repository.dart' as _i2;
-import 'package:daily_english_100/services/quiz_service.dart' as _i3;
+import 'package:daily_english_100/services/quiz_database_service.dart' as _i3;
+import 'package:daily_english_100/services/quiz_service.dart' as _i4;
 import 'package:mockito/mockito.dart' as _i1;
+import 'package:mockito/src/dummies.dart' as _i8;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -30,10 +33,15 @@ class _FakeWordRepository_0 extends _i1.SmartFake
     : super(parent, parentInvocation);
 }
 
+class _FakeQuizStats_1 extends _i1.SmartFake implements _i3.QuizStats {
+  _FakeQuizStats_1(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
+}
+
 /// A class which mocks [QuizService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockQuizService extends _i1.Mock implements _i3.QuizService {
+class MockQuizService extends _i1.Mock implements _i4.QuizService {
   MockQuizService() {
     _i1.throwOnMissingStub(this);
   }
@@ -50,14 +58,14 @@ class MockQuizService extends _i1.Mock implements _i3.QuizService {
           as _i2.WordRepository);
 
   @override
-  _i4.Future<List<_i5.QuizQuestion>> generateQuiz(int? quizLength) =>
+  _i5.Future<List<_i6.QuizQuestion>> generateQuiz(int? quizLength) =>
       (super.noSuchMethod(
             Invocation.method(#generateQuiz, [quizLength]),
-            returnValue: _i4.Future<List<_i5.QuizQuestion>>.value(
-              <_i5.QuizQuestion>[],
+            returnValue: _i5.Future<List<_i6.QuizQuestion>>.value(
+              <_i6.QuizQuestion>[],
             ),
           )
-          as _i4.Future<List<_i5.QuizQuestion>>);
+          as _i5.Future<List<_i6.QuizQuestion>>);
 
   @override
   bool validateAnswer(String? userAnswer, String? correctAnswer) =>
@@ -74,4 +82,121 @@ class MockQuizService extends _i1.Mock implements _i3.QuizService {
             returnValue: 0.0,
           )
           as double);
+}
+
+/// A class which mocks [QuizDatabaseService].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockQuizDatabaseService extends _i1.Mock
+    implements _i3.QuizDatabaseService {
+  MockQuizDatabaseService() {
+    _i1.throwOnMissingStub(this);
+  }
+
+  @override
+  bool get isInitialized =>
+      (super.noSuchMethod(Invocation.getter(#isInitialized), returnValue: false)
+          as bool);
+
+  @override
+  _i5.Future<void> init(String? path) =>
+      (super.noSuchMethod(
+            Invocation.method(#init, [path]),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
+          )
+          as _i5.Future<void>);
+
+  @override
+  _i5.Future<String> saveQuizResult(_i7.QuizResult? result) =>
+      (super.noSuchMethod(
+            Invocation.method(#saveQuizResult, [result]),
+            returnValue: _i5.Future<String>.value(
+              _i8.dummyValue<String>(
+                this,
+                Invocation.method(#saveQuizResult, [result]),
+              ),
+            ),
+          )
+          as _i5.Future<String>);
+
+  @override
+  _i5.Future<List<_i7.QuizResult>> getQuizHistory({
+    int? limit,
+    String? category,
+    _i6.QuizDifficulty? difficulty,
+    DateTime? startDate,
+    DateTime? endDate,
+  }) =>
+      (super.noSuchMethod(
+            Invocation.method(#getQuizHistory, [], {
+              #limit: limit,
+              #category: category,
+              #difficulty: difficulty,
+              #startDate: startDate,
+              #endDate: endDate,
+            }),
+            returnValue: _i5.Future<List<_i7.QuizResult>>.value(
+              <_i7.QuizResult>[],
+            ),
+          )
+          as _i5.Future<List<_i7.QuizResult>>);
+
+  @override
+  _i5.Future<void> close() =>
+      (super.noSuchMethod(
+            Invocation.method(#close, []),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
+          )
+          as _i5.Future<void>);
+
+  @override
+  _i5.Future<_i3.QuizStats> getQuizStats({
+    String? category,
+    DateTime? startDate,
+    DateTime? endDate,
+  }) =>
+      (super.noSuchMethod(
+            Invocation.method(#getQuizStats, [], {
+              #category: category,
+              #startDate: startDate,
+              #endDate: endDate,
+            }),
+            returnValue: _i5.Future<_i3.QuizStats>.value(
+              _FakeQuizStats_1(
+                this,
+                Invocation.method(#getQuizStats, [], {
+                  #category: category,
+                  #startDate: startDate,
+                  #endDate: endDate,
+                }),
+              ),
+            ),
+          )
+          as _i5.Future<_i3.QuizStats>);
+
+  @override
+  _i5.Future<int> deleteQuizResult(String? id) =>
+      (super.noSuchMethod(
+            Invocation.method(#deleteQuizResult, [id]),
+            returnValue: _i5.Future<int>.value(0),
+          )
+          as _i5.Future<int>);
+
+  @override
+  _i5.Future<int> clearAllQuizResults() =>
+      (super.noSuchMethod(
+            Invocation.method(#clearAllQuizResults, []),
+            returnValue: _i5.Future<int>.value(0),
+          )
+          as _i5.Future<int>);
+
+  @override
+  _i5.Future<int> getDatabaseSize() =>
+      (super.noSuchMethod(
+            Invocation.method(#getDatabaseSize, []),
+            returnValue: _i5.Future<int>.value(0),
+          )
+          as _i5.Future<int>);
 }

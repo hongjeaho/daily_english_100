@@ -148,6 +148,14 @@ class MockProgressService extends _i1.Mock implements _i6.ProgressService {
           as _i4.Future<int>);
 
   @override
+  _i4.Future<int> getMemorizedWordsCount() =>
+      (super.noSuchMethod(
+            Invocation.method(#getMemorizedWordsCount, []),
+            returnValue: _i4.Future<int>.value(0),
+          )
+          as _i4.Future<int>);
+
+  @override
   _i4.Future<void> clearAllProgress() =>
       (super.noSuchMethod(
             Invocation.method(#clearAllProgress, []),
@@ -155,4 +163,20 @@ class MockProgressService extends _i1.Mock implements _i6.ProgressService {
             returnValueForMissingStub: _i4.Future<void>.value(),
           )
           as _i4.Future<void>);
+
+  @override
+  _i4.Future<int> getCurrentStreak() =>
+      (super.noSuchMethod(
+            Invocation.method(#getCurrentStreak, []),
+            returnValue: _i4.Future<int>.value(0),
+          )
+          as _i4.Future<int>);
+
+  @override
+  _i4.Future<Map<String, int>> getWeeklyProgress() =>
+      (super.noSuchMethod(
+            Invocation.method(#getWeeklyProgress, []),
+            returnValue: _i4.Future<Map<String, int>>.value(<String, int>{}),
+          )
+          as _i4.Future<Map<String, int>>);
 }

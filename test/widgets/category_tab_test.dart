@@ -115,6 +115,11 @@ class TestWordProvider extends ChangeNotifier implements WordProvider {
   Future<bool> isFavorite(String wordId) async {
     return false;
   }
+
+  @override
+  Future<void> waitForInitialization() async {
+    // 테스트용 mock - 즉시 완료
+  }
 }
 
 void main() {

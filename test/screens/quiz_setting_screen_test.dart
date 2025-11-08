@@ -4,23 +4,29 @@ import 'package:provider/provider.dart';
 import 'package:daily_english_100/screens/quiz_setting_screen.dart';
 import 'package:daily_english_100/providers/quiz_provider.dart';
 import 'package:daily_english_100/services/quiz_service.dart';
+import 'package:daily_english_100/services/quiz_database_service.dart';
 import 'package:daily_english_100/models/quiz_question.dart';
 import 'package:daily_english_100/models/word.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 
 // Generate mocks
-@GenerateMocks([QuizService])
+@GenerateMocks([QuizService, QuizDatabaseService])
 import 'quiz_setting_screen_test.mocks.dart';
 
 void main() {
   group('QuizSettingScreen Widget Tests', () {
     late MockQuizService mockQuizService;
+    late MockQuizDatabaseService mockDatabaseService;
     late QuizProvider quizProvider;
 
     setUp(() {
       mockQuizService = MockQuizService();
-      quizProvider = QuizProvider(quizService: mockQuizService);
+      mockDatabaseService = MockQuizDatabaseService();
+      quizProvider = QuizProvider(
+        quizService: mockQuizService,
+        databaseService: mockDatabaseService,
+      );
     });
 
     Widget createWidgetUnderTest() {

@@ -3,22 +3,32 @@ import 'package:mockito/mockito.dart';
 import 'package:mockito/annotations.dart';
 import 'package:daily_english_100/providers/quiz_provider.dart';
 import 'package:daily_english_100/services/quiz_service.dart';
+import 'package:daily_english_100/services/quiz_database_service.dart';
 import 'package:daily_english_100/models/quiz_question.dart';
 import 'package:daily_english_100/models/word.dart';
 
 // Generate mocks
-@GenerateMocks([QuizService])
+@GenerateMocks([QuizService, QuizDatabaseService])
 import 'quiz_provider_test.mocks.dart';
 
 void main() {
   group('QuizProvider', () {
     late MockQuizService mockQuizService;
+    late MockQuizDatabaseService mockDatabaseService;
     late QuizProvider quizProvider;
     late List<QuizQuestion> mockQuestions;
 
     setUp(() {
       mockQuizService = MockQuizService();
-      quizProvider = QuizProvider(quizService: mockQuizService);
+      mockDatabaseService = MockQuizDatabaseService();
+
+      // Mock database save operation
+      when(mockDatabaseService.saveQuizResult(any)).thenAnswer((_) async => '');
+
+      quizProvider = QuizProvider(
+        quizService: mockQuizService,
+        databaseService: mockDatabaseService,
+      );
 
       // Mock questions data for testing
       final mockWord = Word(
@@ -62,6 +72,7 @@ void main() {
       quizProvider.dispose();
     });
 
+  
     group('초기화', () {
       test('기본 생성자 테스트', () {
         // Assert
@@ -74,7 +85,10 @@ void main() {
 
       test('의존성 주입 테스트', () {
         // Arrange
-        final testProvider = QuizProvider(quizService: mockQuizService);
+        final testProvider = QuizProvider(
+          quizService: mockQuizService,
+          databaseService: mockDatabaseService,
+        );
 
         // Assert
         expect(testProvider.status, QuizStatus.ready);
