@@ -44,10 +44,11 @@ class _WordListScreenState extends State<WordListScreen> {
       appBar: _buildAppBar(context),
       body: RefreshIndicator(
         onRefresh: () => _onRefresh(context.read<WordProvider>()),
-        child: Consumer<WordProvider>(
-          builder: (context, wordProvider, child) {
+        child: Selector<WordProvider, bool>(
+          selector: (context, wordProvider) => wordProvider.isLoading,
+          builder: (context, isLoading, child) {
             // 로딩 상태
-            if (wordProvider.isLoading) {
+            if (isLoading) {
               return const Center(
                 child: CircularProgressIndicator(),
               );
@@ -62,13 +63,18 @@ class _WordListScreenState extends State<WordListScreen> {
                 const CategoryTab(),
 
                 // 검색 바
-                _buildSearchBar(context, wordProvider),
+                _buildSearchBar(context),
 
                 // 단어 목록 또는 빈 상태
                 Expanded(
-                  child: wordProvider.filteredWords.isEmpty
-                    ? _buildEmptyState(context)
-                    : _buildWordList(context, wordProvider),
+                  child: Selector<WordProvider, List<Word>>(
+                    selector: (context, wordProvider) => wordProvider.filteredWords,
+                    builder: (context, filteredWords, child) {
+                      return filteredWords.isEmpty
+                        ? _buildEmptyState(context)
+                        : _buildWordList(context, filteredWords);
+                    },
+                  ),
                 ),
               ],
             );
@@ -89,12 +95,12 @@ class _WordListScreenState extends State<WordListScreen> {
   }
 
   /// 검색 바를 생성합니다.
-  Widget _buildSearchBar(BuildContext context, WordProvider wordProvider) {
+  Widget _buildSearchBar(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(16.0),
       child: TextField(
         onChanged: (query) {
-          _onSearchChanged(query, wordProvider);
+          _onSearchChanged(query);
         },
         controller: _textEditingController,
         decoration: InputDecoration(
@@ -105,7 +111,7 @@ class _WordListScreenState extends State<WordListScreen> {
                   icon: const Icon(Icons.clear),
                   onPressed: () {
                     _textEditingController.clear();
-                    _onSearchChanged('', wordProvider);
+                    _onSearchChanged('');
                   },
                 )
               : null,
@@ -121,7 +127,7 @@ class _WordListScreenState extends State<WordListScreen> {
   }
 
   /// 검색 변경 처리 (디바운스 적용)
-  void _onSearchChanged(String query, WordProvider wordProvider) {
+  void _onSearchChanged(String query) {
     _lastSearchQuery = query;
 
     // 기존 타이머 취소
@@ -130,7 +136,7 @@ class _WordListScreenState extends State<WordListScreen> {
     // 새로운 타이머 설정 (300ms 디바운스)
     _debounceTimer = Timer(const Duration(milliseconds: 300), () {
       if (mounted) {
-        wordProvider.searchWords(query);
+        context.read<WordProvider>().searchWords(query);
       }
     });
   }
@@ -138,20 +144,21 @@ class _WordListScreenState extends State<WordListScreen> {
   final TextEditingController _textEditingController = TextEditingController();
 
   /// 단어 목록을 생성합니다.
-  Widget _buildWordList(BuildContext context, WordProvider wordProvider) {
-    final words = wordProvider.filteredWords;
-
+  Widget _buildWordList(BuildContext context, List<Word> words) {
     return ListView.builder(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       itemCount: words.length,
-      // 성능 최적화: itemBuilder 캐싱을 위해 const 함수 사용
-      itemBuilder: (context, index) => _buildWordListItem(context, words[index], index + 1, wordProvider),
+      // 성능 최적화: 고정된 아이템 높이로 스크롤 성능 개선
+      itemExtent: 100.0,
+      // 성능 최적화: 캐시 범위 증가로 부드러운 스크롤
+      cacheExtent: 500.0,
+      itemBuilder: (context, index) => _buildWordListItem(context, words[index], index + 1),
     );
   }
 
   /// 개별 단어 리스트 아이템을 생성합니다.
-  Widget _buildWordListItem(BuildContext context, Word word, int wordNumber, WordProvider wordProvider) {
-    final isMemorized = wordProvider.memorizedWords.contains(word.id.toString());
+  Widget _buildWordListItem(BuildContext context, Word word, int wordNumber) {
+    final isMemorized = context.read<WordProvider>().memorizedWords.contains(word.id.toString());
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
@@ -234,7 +241,7 @@ class _WordListScreenState extends State<WordListScreen> {
           ElevatedButton.icon(
             onPressed: () {
               _textEditingController.clear();
-              _onSearchChanged('', context.read<WordProvider>());
+              _onSearchChanged('');
             },
             icon: const Icon(Icons.refresh),
             label: const Text('검색 초기화'),

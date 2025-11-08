@@ -56,22 +56,24 @@ class WordListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
-      elevation: 2.0,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(12.0),
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Row(
-            children: [
-              _buildWordNumber(context),
-              const SizedBox(width: 16.0),
-              Expanded(child: _buildWordInfo()),
-              const SizedBox(width: 16.0),
-              _buildActionIcons(context),
-            ],
+    return RepaintBoundary(
+      child: Card(
+        margin: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+        elevation: 2.0,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(12.0),
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Row(
+              children: [
+                _buildWordNumber(context),
+                const SizedBox(width: 16.0),
+                Expanded(child: _buildWordInfo()),
+                const SizedBox(width: 16.0),
+                _buildActionIcons(context),
+              ],
+            ),
           ),
         ),
       ),

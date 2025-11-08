@@ -379,6 +379,17 @@ class WordProvider extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+
+    // 캐시 정리로 메모리 누수 방지
+    _cachedFavoriteWords?.clear();
+    _cachedFavoriteWords = null;
+
+    // 데이터 정리
+    _words.clear();
+    _filteredWords.clear();
+    _memorizedIds.clear();
+    _favoriteWordIds.clear();
+
     super.dispose();
   }
 }
