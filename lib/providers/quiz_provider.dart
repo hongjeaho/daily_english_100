@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:daily_english_100/services/quiz_service.dart';
+import 'package:daily_english_100/services/quiz_database_service.dart';
 import 'package:daily_english_100/models/quiz_question.dart';
 import 'package:daily_english_100/models/quiz_result.dart';
 
@@ -25,6 +26,7 @@ enum QuizStatus {
 /// - 결과 생성 및 상태 추적
 class QuizProvider extends ChangeNotifier {
   final QuizService _quizService;
+  final QuizDatabaseService _databaseService;
   Timer? _timer;
 
   // 상태 변수들
@@ -35,7 +37,11 @@ class QuizProvider extends ChangeNotifier {
   int _timeSpentInSeconds = 0;
   QuizResult? _result;
 
-  QuizProvider({required QuizService quizService}) : _quizService = quizService;
+  QuizProvider({
+    required QuizService quizService,
+    required QuizDatabaseService databaseService,
+  })  : _quizService = quizService,
+        _databaseService = databaseService;
 
   // Getters
   QuizStatus get status => _status;
@@ -181,7 +187,7 @@ class QuizProvider extends ChangeNotifier {
   /// - UI 업데이트 통지
   ///
   /// 퀴즈 결과는 [result] getter를 통해 접근할 수 있습니다.
-  void endQuiz() {
+  Future<void> endQuiz() async {
     if (_status != QuizStatus.inProgress) return;
 
     _status = QuizStatus.completed;
@@ -200,6 +206,16 @@ class QuizProvider extends ChangeNotifier {
       category: 'basic',
       difficulty: QuizDifficulty.medium,
     );
+
+    // 데이터베이스에 결과 저장
+    try {
+      await _databaseService.saveQuizResult(_result!);
+      debugPrint('Quiz result saved successfully to database');
+    } catch (e) {
+      // 저장 실패 시 사용자 경험 방해하지 않고 로그만 기록
+      debugPrint('Failed to save quiz result to database: $e');
+      // TODO: 저장 실패 알림을 UI에 표시할 수 있음
+    }
 
     notifyListeners();
   }

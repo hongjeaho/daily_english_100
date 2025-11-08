@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:path/path.dart';
+import 'package:sqflite/sqflite.dart';
 import 'package:daily_english_100/providers/word_provider.dart';
 import 'package:daily_english_100/providers/flashcard_provider.dart';
 import 'package:daily_english_100/providers/flashcard_settings_provider.dart';
 import 'package:daily_english_100/providers/tab_provider.dart';
+import 'package:daily_english_100/providers/quiz_provider.dart';
 import 'package:daily_english_100/repositories/word_repository.dart';
 import 'package:daily_english_100/services/progress_service.dart';
 import 'package:daily_english_100/services/search_service.dart';
@@ -12,6 +15,9 @@ import 'package:daily_english_100/services/category_service.dart';
 import 'package:daily_english_100/services/favorite_service.dart';
 import 'package:daily_english_100/services/flashcard_service.dart';
 import 'package:daily_english_100/services/flashcard_settings_service.dart';
+import 'package:daily_english_100/services/quiz_service.dart';
+import 'package:daily_english_100/services/quiz_database_service.dart';
+import 'package:daily_english_100/services/quiz_history_service.dart';
 import 'package:daily_english_100/widgets/main_navigation.dart';
 import 'package:daily_english_100/app_theme.dart';
 
@@ -19,13 +25,23 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final SharedPreferences prefs = await SharedPreferences.getInstance();
 
-  runApp(DailyEnglishApp(prefs: prefs));
+  // QuizDatabaseService 초기화
+  final quizDatabaseService = QuizDatabaseService();
+  final dbPath = join(await getDatabasesPath(), 'daily_english_quiz.db');
+  await quizDatabaseService.init(dbPath);
+
+  runApp(DailyEnglishApp(prefs: prefs, quizDatabaseService: quizDatabaseService));
 }
 
 class DailyEnglishApp extends StatelessWidget {
   final SharedPreferences prefs;
+  final QuizDatabaseService quizDatabaseService;
 
-  const DailyEnglishApp({super.key, required this.prefs});
+  const DailyEnglishApp({
+    super.key,
+    required this.prefs,
+    required this.quizDatabaseService
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -57,6 +73,12 @@ class DailyEnglishApp extends StatelessWidget {
         ),
         ChangeNotifierProvider(
           create: (context) => TabProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => QuizProvider(
+            quizService: QuizService(repository: repository),
+            databaseService: quizDatabaseService,
+          ),
         ),
       ],
       child: MaterialApp(

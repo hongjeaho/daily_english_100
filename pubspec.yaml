@@ -41,6 +41,10 @@ dependencies:
   json_annotation: ^4.8.1
   google_fonts: ^6.1.0
 
+  # 데이터베이스
+  sqflite: ^2.3.3+2
+  path: ^1.9.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -59,6 +63,9 @@ dev_dependencies:
   build_runner: ^2.4.7
   mockito: ^5.4.4
   test: ^1.24.9
+
+  # 데이터베이스 테스트
+  sqflite_common_ffi: ^2.3.3+2
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

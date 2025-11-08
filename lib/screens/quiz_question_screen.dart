@@ -269,15 +269,17 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                           width: double.infinity,
                           height: 56,
                           child: ElevatedButton(
-                            onPressed: () {
+                            onPressed: () async {
                               if (isLastQuestion) {
                                 // 마지막 문제인 경우 퀴즈 종료하고 결과 화면으로 이동
-                                quizProvider.endQuiz();
-                                Navigator.of(context).pushReplacement(
-                                  MaterialPageRoute(
-                                    builder: (context) => const QuizResultScreen(),
-                                  ),
-                                );
+                                await quizProvider.endQuiz();
+                                if (mounted) {
+                                  Navigator.of(context).pushReplacement(
+                                    MaterialPageRoute(
+                                      builder: (context) => const QuizResultScreen(),
+                                    ),
+                                  );
+                                }
                               } else {
                                 // 다음 문제로 이동
                                 _goToNextQuestion();
