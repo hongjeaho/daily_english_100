@@ -166,6 +166,16 @@ class ProgressService {
     return memorizedIds.length;
   }
 
+  /// 암기된 단어 수 반환 (별칭 메서드)
+  ///
+  /// getMemorizedCount()와 동일한 기능을 수행합니다.
+  /// StatisticsService와의 호환성을 위해 제공됩니다.
+  ///
+  /// 반환값: 현재 암기된 단어의 총 수
+  Future<int> getMemorizedWordsCount() async {
+    return await getMemorizedCount();
+  }
+
   /// 모든 암기 상태 초기화
   ///
   /// 주의: 이 메서드는 모든 암기 기록을 삭제합니다.
@@ -177,6 +187,44 @@ class ProgressService {
   /// ```
   Future<void> clearAllProgress() async {
     await _prefs.remove(_memorizedWordsKey);
+  }
+
+  /// 학습 연속 일수 계산
+  ///
+  /// 반환값: 현재 학습 연속 일수 (일)
+  ///
+  /// 구현: SharedPreferences에 마지막 학습 날짜를 추적하여 계산
+  Future<int> getCurrentStreak() async {
+    // TODO: 실제 구현에서는 날짜 추적 로직 필요
+    // 지금은 단순 구현으로 암기된 단어가 있으면 1일 반환
+    final count = await getMemorizedCount();
+    return count > 0 ? 1 : 0;
+  }
+
+  /// 주간 학습 진도 데이터 반환
+  ///
+  /// 반환값: 요일별 학습 단어 수 Map
+  ///
+  /// 예시: {'Mon': 5, 'Tue': 8, 'Wed': 3, ...}
+  Future<Map<String, int>> getWeeklyProgress() async {
+    // TODO: 실제 구현에서는 일별 학습 기록 추적 필요
+    // 지금은 단순 구현으로 암기된 단어 수를 요일에 분배
+    final count = await getMemorizedCount();
+    final days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    final Map<String, int> weeklyData = {};
+
+    for (final day in days) {
+      weeklyData[day] = (count / 7).floor();
+    }
+
+    // 나머지를 최근 요일들에 분배
+    final remainder = count % 7;
+    for (int i = 0; i < remainder; i++) {
+      final index = (days.length - 1 - i) % days.length;
+      weeklyData[days[index]] = (weeklyData[days[index]] ?? 0) + 1;
+    }
+
+    return weeklyData;
   }
 
   /// 암기된 단어 ID 목록을 SharedPreferences에 저장
