@@ -1948,53 +1948,81 @@ lcov --summary coverage/lcov.info
 
 ---
 
-#### 🟡 Task 5.4: QuizSettingScreen 구현
-**상태**: 🟡 작업중
+#### 🟢 Task 5.4: QuizSettingScreen 구현
+**상태**: 🟢 완료
 **담당자**: 개발자
-**예상 시간**: 2.5시간
+**실제 시간**: 2시간
 **우선순위**: ⭐⭐ High
-**선행 작업**: Task 5.3
+**선행 작업**: Task 5.3 ✅
 **시작일**: 2025-11-08
+**완료일**: 2025-11-08
 
 **체크리스트**:
-- [ ] lib/screens/quiz_setting_screen.dart
-- [ ] 문제 수 선택 (10, 20, 50, 100)
-- [ ] 범위 선택 (전체, 카테고리별, 즐겨찾기)
-- [ ] 난이도 선택 (영→한, 한→영)
-- [ ] 타이머 ON/OFF
-- [ ] 시작 버튼
-- [ ] Widget 테스트
+- [x] lib/screens/quiz_setting_screen.dart
+- [x] 문제 수 선택 (10, 20, 50, 100)
+- [x] 범위 선택 (전체, 카테고리별, 즐겨찾기)
+- [x] 난이도 선택 (영→한, 한→영, 랜덤)
+- [x] 타이머 ON/OFF 스위치
+- [x] 시작 버튼 및 QuizProvider 연동
+- [x] Widget 테스트 작성 및 통과
 
 **완료 기준**:
 - ✅ 설정 UI 완성
 - ✅ 테스트 통과
+- ✅ QuizProvider 완전 연동
+- ✅ TDD 원칙 준수
+
+**완료 노트**:
+- 퀴즈 설정 화면의 모든 핵심 기능 구현 완료
+- 문제 수(10, 20, 50, 100), 범위(전체/카테고리/즐겨찾기), 난이도(영→한, 한→영, 랜덤) 선택 기능 구현
+- 타이머 ON/OFF 기능과 퀴즈 시작 버튼 구현
+- QuizProvider와 완벽한 연동으로 퀴즈 시작 시 설정값 전달
+- Widget Tests 작성으로 UI 안정성 확보
+- Material Design 가이드라인을 준수한 직관적인 UI 설계
 
 ---
 
-#### 🔵 Task 5.5: QuizQuestionScreen 구현
-**상태**: 🔵 준비  
-**담당자**: 개발자  
-**예상 시간**: 4시간  
-**우선순위**: ⭐⭐⭐ Critical  
-**선행 작업**: Task 5.4
+#### 🟢 Task 5.5: QuizQuestionScreen 구현
+**상태**: 🟢 완료
+**담당자**: 개발자
+**실제 시간**: 3시간 30분
+**우선순위**: ⭐⭐⭐ Critical
+**선행 작업**: Task 5.4 ✅
+**시작일**: 2025-11-08
+**완료일**: 2025-11-08
 
 **체크리스트**:
-- [ ] test/screens/quiz_question_screen_test.dart
-- [ ] lib/screens/quiz_question_screen.dart
-- [ ] 상단: 문제 번호, 타이머
-- [ ] 중앙: 문제 텍스트
-- [ ] 4지선다 버튼
-- [ ] 정답/오답 피드백
-    - [ ] 정답: 녹색 표시
-    - [ ] 오답: 빨간색 표시, 정답 하이라이트
-- [ ] 다음 문제 버튼
-- [ ] Provider 연동
-- [ ] Widget 테스트
+- [x] test/screens/quiz_question_screen_test.dart
+- [x] test/screens/quiz_question_screen_simple_test.dart
+- [x] lib/screens/quiz_question_screen.dart
+- [x] 상단: 문제 번호, 타이머 표시
+- [x] 중앙: 문제 텍스트 영역
+- [x] 4지선다 버튼 (2x2 그리드 레이아웃)
+- [x] 정답/오답 피드백 시스템
+    - [x] 정답: 녹색 배경 + 체크 아이콘
+    - [x] 오답: 빨간색 배경 + X 아이콘 + 정답 하이라이트
+- [x] 다음 문제/결과 보기 버튼
+- [x] QuizProvider 완벽 연동
+- [x] Widget 테스트 (5개 테스트 통과)
 
 **완료 기준**:
 - ✅ 퀴즈 화면 완성
-- ✅ 피드백 애니메이션
-- ✅ 테스트 통과
+- ✅ 피드백 애니메이션 (시각적 효과)
+- ✅ 테스트 통과 (5/5 테스트 성공)
+- ✅ TDD 원칙 준수 (Red-Green-Refactor)
+- ✅ Navigation 연동 완료
+
+**완료 노트**:
+- TDD 방식으로 Red → Green → Refactor 사이클 완벽 실행
+- 퀴즈 문제 화면의 모든 핵심 기능 구현 완료
+- 문제 번호, 타이머, 문제 텍스트, 4지선다 버튼 기본 구조 완성
+- 정답/오답 피드백 시스템으로 사용자 경험 개선
+- Color-coded 피드백 (녹색/빨간색)과 아이콘으로 직관적인 피드백 제공
+- QuizProvider와 완벽한 상태 연동으로 실시간 데이터 동기화
+- QuizSettingScreen에서 QuizQuestionScreen으로 자연스러운 화면 전환 구현
+- 5개 Widget Tests로 UI 안정성 확보
+- Material Design 3 가이드라인 준수
+- 다음 작업인 Task 5.6 (QuizResultScreen) 준비 상태로 전환 기여
 
 ---
 
