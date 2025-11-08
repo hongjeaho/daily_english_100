@@ -1,5 +1,7 @@
 import 'dart:math';
 import 'package:daily_english_100/models/word.dart';
+import 'package:daily_english_100/models/quiz_question.dart';
+import 'package:daily_english_100/models/quiz_result.dart';
 import 'package:daily_english_100/repositories/word_repository.dart';
 
 /// 퀴즈 생성, 정답 검증, 결과 계산을 담당하는 서비스
@@ -17,21 +19,21 @@ class QuizService {
   /// [wordRepository] 단어 데이터 제공자 (필수)
   QuizService({required this.wordRepository});
 
-  /// 영어 단어 퀴즈를 생성합니다
+  /// 영어 단어 퀴즈 문제 목록을 생성합니다
   ///
   /// [quizLength] 생성할 퀴즈 문제 수 (기본값: 10)
   ///
-  /// 반환값: 생성된 퀴즈 객체
+  /// 반환값: 생성된 퀴즈 문제 목록
   ///
   /// 예외:
   /// - Exception: 단어 목록이 비어있을 경우
   ///
   /// 예시:
   /// ```dart
-  /// final quiz = await quizService.generateQuiz(5);
-  /// print('퀴즈 문제 수: ${quiz.questions.length}');
+  /// final questions = await quizService.generateQuiz(5);
+  /// print('퀴즈 문제 수: ${questions.length}');
   /// ```
-  Future<Quiz> generateQuiz(int quizLength) async {
+  Future<List<QuizQuestion>> generateQuiz(int quizLength) async {
     final words = await wordRepository.loadWords();
 
     if (words.isEmpty) {
@@ -47,10 +49,7 @@ class QuizService {
     // 퀴즈 문제 생성
     final questions = selectedWords.map((word) => _createQuizQuestion(word, words)).toList();
 
-    return Quiz(
-      questions: questions,
-      createdAt: DateTime.now(),
-    );
+    return questions;
   }
 
   /// 사용자 답변을 검증합니다
@@ -75,12 +74,12 @@ class QuizService {
     return normalizedUserAnswer == normalizedCorrectAnswer;
   }
 
-  /// 퀴즈 결과를 계산합니다
+  /// 퀴즈 정답률을 계산합니다
   ///
-  /// [userAnswers] 사용자 답변 목록
-  /// [correctAnswers] 정답 목록
+  /// [userAnswers] 사용자 답변 목록 (인덱스)
+  /// [correctAnswers] 정답 목록 (인덱스)
   ///
-  /// 반환값: 퀴즈 점수 객체
+  /// 반환값: 정답률 (0.0 ~ 100.0)
   ///
   /// 계산 방식:
   /// - 정답 수 계산
@@ -88,16 +87,12 @@ class QuizService {
   ///
   /// 예시:
   /// ```dart
-  /// final score = quizService.calculateScore(userAnswers, correctAnswers);
-  /// print('정답률: ${score.percentage}%');
+  /// final percentage = quizService.calculateScore([0, 1], [0, 1, 2]);
+  /// print('정답률: ${percentage}%');
   /// ```
-  QuizScore calculateScore(List<String> userAnswers, List<String> correctAnswers) {
+  double calculateScore(List<int> userAnswers, List<int> correctAnswers) {
     if (userAnswers.isEmpty || correctAnswers.isEmpty) {
-      return QuizScore(
-        correctAnswers: 0,
-        totalQuestions: correctAnswers.length,
-        percentage: 0.0,
-      );
+      return 0.0;
     }
 
     int correctCount = 0;
@@ -106,7 +101,7 @@ class QuizService {
         : correctAnswers.length;
 
     for (int i = 0; i < minLength; i++) {
-      if (validateAnswer(userAnswers[i], correctAnswers[i])) {
+      if (userAnswers[i] == correctAnswers[i]) {
         correctCount++;
       }
     }
@@ -118,11 +113,7 @@ class QuizService {
     // 소수점 첫째 자리까지 반올림 (66.666... → 66.7)
     final percentage = double.parse((rawPercentage).toStringAsFixed(1));
 
-    return QuizScore(
-      correctAnswers: correctCount,
-      totalQuestions: correctAnswers.length,
-      percentage: percentage,
-    );
+    return percentage;
   }
 
   /// 단어 목록에서 랜덤으로 지정된 수만큼 단어를 선택합니다
@@ -171,50 +162,20 @@ class QuizService {
 
     options.shuffle(_random);
 
+    // 정답 인덱스 찾기
+    final correctAnswerIndex = options.indexOf(word.english);
+
     return QuizQuestion(
+      id: word.id,
       word: word,
-      question: '다음 영어 단어의 뜻은 무엇일까요?\n\n"${word.english}"',
+      questionText: '다음 영어 단어의 뜻은 무엇일까요?\n\n"${word.english}"',
       options: options,
-      correctAnswer: word.english,
+      correctAnswerIndex: correctAnswerIndex,
+      explanation: '${word.english}은(는) "${word.meanings.join(", ")}"(으)로 의미되는 ${word.partOfSpeech}입니다.',
+      difficulty: QuizDifficulty.medium, // 기본 난이도
+      category: word.partOfSpeech,
     );
   }
 }
 
-/// 퀴즈를 나타내는 데이터 클래스
-class Quiz {
-  final List<QuizQuestion> questions;
-  final DateTime createdAt;
-
-  Quiz({
-    required this.questions,
-    required this.createdAt,
-  });
-}
-
-/// 퀴즈 문제를 나타내는 데이터 클래스
-class QuizQuestion {
-  final Word word;
-  final String question;
-  final List<String> options;
-  final String correctAnswer;
-
-  QuizQuestion({
-    required this.word,
-    required this.question,
-    required this.options,
-    required this.correctAnswer,
-  });
-}
-
-/// 퀴즈 점수를 나타내는 데이터 클래스
-class QuizScore {
-  final int correctAnswers;
-  final int totalQuestions;
-  final double percentage;
-
-  QuizScore({
-    required this.correctAnswers,
-    required this.totalQuestions,
-    required this.percentage,
-  });
-}
+// 내부 모델 클래스들 제거 - Task 5.2의 모델들을 사용
