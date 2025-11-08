@@ -44,6 +44,7 @@ dependencies:
   # 데이터베이스
   sqflite: ^2.3.3+2
   path: ^1.9.0
+  fl_chart: ^0.71.0
 
 dev_dependencies:
   flutter_test:

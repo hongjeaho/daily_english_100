@@ -18,6 +18,7 @@ import 'package:daily_english_100/services/flashcard_settings_service.dart';
 import 'package:daily_english_100/services/quiz_service.dart';
 import 'package:daily_english_100/services/quiz_database_service.dart';
 import 'package:daily_english_100/services/quiz_history_service.dart';
+import 'package:daily_english_100/services/statistics_service.dart';
 import 'package:daily_english_100/widgets/main_navigation.dart';
 import 'package:daily_english_100/app_theme.dart';
 
@@ -76,8 +77,17 @@ class DailyEnglishApp extends StatelessWidget {
         ),
         ChangeNotifierProvider(
           create: (context) => QuizProvider(
-            quizService: QuizService(repository: repository),
+            quizService: QuizService(wordRepository: repository),
             databaseService: quizDatabaseService,
+          ),
+        ),
+        Provider(
+          create: (context) => QuizHistoryService(quizDatabaseService),
+        ),
+        Provider(
+          create: (context) => StatisticsService(
+            progressService: ProgressService(prefs),
+            quizHistoryService: context.read<QuizHistoryService>(),
           ),
         ),
       ],
