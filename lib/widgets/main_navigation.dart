@@ -3,8 +3,8 @@ import 'package:provider/provider.dart';
 import 'package:daily_english_100/providers/tab_provider.dart';
 import 'package:daily_english_100/screens/word_list_screen.dart';
 import 'package:daily_english_100/screens/flashcard_screen.dart';
-import 'package:daily_english_100/screens/quiz_screen.dart';
-import 'package:daily_english_100/screens/stats_screen.dart';
+import 'package:daily_english_100/screens/quiz_setting_screen.dart';
+import 'package:daily_english_100/screens/statistics_screen.dart';
 import 'package:daily_english_100/widgets/bottom_navigation.dart';
 
 /// 애플리케이션의 메인 네비게이션을 관리하는 위젯
@@ -24,8 +24,8 @@ class MainNavigation extends StatelessWidget {
             children: const [
               WordListScreen(),
               FlashcardScreen(),
-              QuizScreen(),
-              StatsScreen(),
+              QuizSettingScreen(),
+              StatisticsScreen(),
             ],
           );
         },
