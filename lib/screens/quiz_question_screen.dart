@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:daily_english_100/providers/quiz_provider.dart';
 import 'package:daily_english_100/models/quiz_question.dart';
+import 'package:daily_english_100/screens/quiz_result_screen.dart';
 
 /// 퀴즈 문제 화면
 ///
@@ -270,9 +271,13 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                           child: ElevatedButton(
                             onPressed: () {
                               if (isLastQuestion) {
-                                // 마지막 문제인 경우 퀴즈 종료
+                                // 마지막 문제인 경우 퀴즈 종료하고 결과 화면으로 이동
                                 quizProvider.endQuiz();
-                                // TODO: 결과 화면으로 이동
+                                Navigator.of(context).pushReplacement(
+                                  MaterialPageRoute(
+                                    builder: (context) => const QuizResultScreen(),
+                                  ),
+                                );
                               } else {
                                 // 다음 문제로 이동
                                 _goToNextQuestion();
