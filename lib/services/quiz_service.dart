@@ -134,36 +134,46 @@ class QuizService {
   ///
   /// 반환값: 생성된 퀴즈 문제
   QuizQuestion _createQuizQuestion(Word word, List<Word> allWords) {
-    // 정답과 3개의 오답 보기 생성
+    // 정답과 3개의 오답 보기 생성 (한국어 의미 사용)
     final otherWords = allWords.where((w) => w.id != word.id).toList();
     final distractorCount = otherWords.length >= 3 ? 3 : otherWords.length;
     final distractors = _selectRandomWords(otherWords, distractorCount);
 
-    final options = <String>[word.english, ...distractors.map((w) => w.english)];
+    // 정답: 현재 단어의 첫 번째 한국어 의미
+    final correctMeaning = word.meanings.isNotEmpty ? word.meanings.first : '알 수 없는 의미';
+
+    // 보기: 정답 한국어 의미 + 다른 단어들의 한국어 의미들
+    final distractorMeanings = distractors
+        .map((w) => w.meanings.isNotEmpty ? w.meanings.first : '알 수 없는 의미')
+        .toList();
+
+    final options = <String>[correctMeaning, ...distractorMeanings];
 
     // 4개 보기가 안될 경우, 남은 보기를 채우기 위해 중복을 허용하되 무한 루프 방지
     while (options.length < 4 && options.length < allWords.length) {
       final randomWord = allWords[_random.nextInt(allWords.length)];
-      if (!options.contains(randomWord.english)) {
-        options.add(randomWord.english);
+      final randomMeaning = randomWord.meanings.isNotEmpty ? randomWord.meanings.first : '알 수 없는 의미';
+      if (!options.contains(randomMeaning)) {
+        options.add(randomMeaning);
       }
     }
 
-    // 그래도 4개가 안되면, 기본 보기 추가
+    // 그래도 4개가 안되면, 기본 한국어 보기 추가
     while (options.length < 4) {
-      if (!options.contains('None')) {
-        options.add('None');
-      } else if (!options.contains('Unknown')) {
-        options.add('Unknown');
+      if (!options.contains('알 수 없음')) {
+        options.add('알 수 없음');
+      } else if (!options.contains('기타 의미')) {
+        options.add('기타 의미');
       } else {
-        options.add('Option ${options.length + 1}');
+        options.add('보기 ${options.length + 1}');
       }
     }
 
-    options.shuffle(_random);
+    // 정답 인덱스 찾기 (셔플 전에 찾아야 함)
+    final correctAnswerIndex = options.indexOf(correctMeaning);
 
-    // 정답 인덱스 찾기
-    final correctAnswerIndex = options.indexOf(word.english);
+    // 셔플하여 보기 순서 랜덤화
+    options.shuffle(_random);
 
     return QuizQuestion(
       id: word.id,

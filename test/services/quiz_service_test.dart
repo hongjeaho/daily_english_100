@@ -196,7 +196,8 @@ void main() {
           // Assert
           expect(quiz.length, 1);
           expect(quiz.first.options.length, 4); // 4개 보기 보장
-          expect(quiz.first.options.contains(singleWord.first.english), true);
+          // 정답은 첫 번째 한국어 의미여야 함
+          expect(quiz.first.options.contains(singleWord.first.meanings.first), true);
         });
 
         test('퀴즈 길이가 0인 경우 예외 발생', () async {
