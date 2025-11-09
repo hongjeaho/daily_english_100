@@ -169,11 +169,11 @@ class QuizService {
       }
     }
 
-    // 정답 인덱스 찾기 (셔플 전에 찾아야 함)
-    final correctAnswerIndex = options.indexOf(correctMeaning);
-
     // 셔플하여 보기 순서 랜덤화
     options.shuffle(_random);
+
+    // 셔플된 목록에서 정답 인덱스 찾기
+    final correctAnswerIndex = options.indexOf(correctMeaning);
 
     return QuizQuestion(
       id: word.id,
