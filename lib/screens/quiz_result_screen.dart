@@ -44,20 +44,23 @@ class QuizResultScreen extends StatelessWidget {
             elevation: 0,
             automaticallyImplyLeading: false,
           ),
-          body: SingleChildScrollView(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 16),
-                _buildScoreCard(context, result),
-                const SizedBox(height: 32),
-                _buildPerformanceLevel(context, result),
-                const SizedBox(height: 32),
-                _buildDetailedStats(result),
-                const SizedBox(height: 48),
-                _buildActionButtons(context),
-              ],
+          body: SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 16),
+                  _buildScoreCard(context, result),
+                  const SizedBox(height: 32),
+                  _buildPerformanceLevel(context, result),
+                  const SizedBox(height: 32),
+                  _buildDetailedStats(result),
+                  const SizedBox(height: 32),
+                  _buildActionButtons(context),
+                  const SizedBox(height: 16), // 하단 여백 추가
+                ],
+              ),
             ),
           ),
         );
