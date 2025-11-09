@@ -110,7 +110,13 @@ class QuizProvider extends ChangeNotifier {
 
     try {
       _questions = await _quizService.generateQuiz(questionCount);
-      _userAnswers = List.filled(_questions.length, 0);
+
+      // 빈 질문 목록 체크
+      if (_questions.isEmpty) {
+        throw Exception('생성된 퀴즈 문제가 없습니다.');
+      }
+
+      _userAnswers = List.filled(_questions.length, -1);
       _currentQuestionIndex = 0;
       _timeSpentInSeconds = 0;
       _status = QuizStatus.inProgress;
@@ -125,14 +131,13 @@ class QuizProvider extends ChangeNotifier {
     }
   }
 
-  /// 특정 답변을 제출하고 다음 질문으로 이동합니다
+  /// 특정 답변을 제출합니다
   ///
   /// [answerIndex] 선택한 답변 인덱스 (0-3)
   ///
   /// 동작:
   /// - 현재 질문에 답변 기록
-  /// - 마지막 질문이면 자동으로 퀴즈 종료
-  /// - 그렇지 않으면 다음 질문으로 이동
+  /// - 다음 질문으로 자동 이동하지 않음 (사용자가 nextQuestion() 호출해야 함)
   ///
   /// 예외:
   /// - StateError: 퀴즈가 진행 중이 아닐 경우
@@ -147,15 +152,15 @@ class QuizProvider extends ChangeNotifier {
     }
 
     _userAnswers[_currentQuestionIndex] = answerIndex;
-
-    // 마지막 질문이면 자동 완료
-    if (_currentQuestionIndex >= _questions.length - 1) {
-      endQuiz();
-    } else {
-      _currentQuestionIndex++;
-    }
-
     notifyListeners();
+  }
+
+  /// 현재 질문에 답변이 제출되었는지 확인합니다
+  bool get isCurrentQuestionAnswered {
+    if (_currentQuestionIndex < 0 || _currentQuestionIndex >= _userAnswers.length) {
+      return false;
+    }
+    return _userAnswers[_currentQuestionIndex] >= 0;
   }
 
   /// 다음 질문으로 이동합니다
@@ -164,8 +169,11 @@ class QuizProvider extends ChangeNotifier {
 
     if (_currentQuestionIndex < _questions.length - 1) {
       _currentQuestionIndex++;
-      notifyListeners();
+    } else {
+      // 마지막 질문이면 퀴즈 종료
+      endQuiz();
     }
+    notifyListeners();
   }
 
   /// 이전 질문으로 이동합니다

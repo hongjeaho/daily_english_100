@@ -139,7 +139,7 @@ void main() {
         await quizProvider.startQuiz(questionCount: 2);
 
         // Assert
-        expect(quizProvider.userAnswers, [0, 0]); // 초기화된 답변 배열
+        expect(quizProvider.userAnswers, [-1, -1]); // 초기화된 답변 배열
         expect(quizProvider.timeSpentInSeconds, 0);
         expect(quizProvider.currentQuestion, isNotNull);
       });
@@ -168,7 +168,8 @@ void main() {
 
         // Assert
         expect(quizProvider.userAnswers[0], 0);
-        expect(quizProvider.currentQuestionIndex, 1); // 다음 질문으로 자동 이동
+        expect(quizProvider.currentQuestionIndex, 0); // 답변만 기록, 이동하지 않음
+        expect(quizProvider.isCurrentQuestionAnswered, true);
       });
 
       test('answerQuestion() 오답 처리', () {
@@ -177,38 +178,41 @@ void main() {
 
         // Assert
         expect(quizProvider.userAnswers[0], 2);
-        expect(quizProvider.currentQuestionIndex, 1); // 다음 질문으로 자동 이동
+        expect(quizProvider.currentQuestionIndex, 0); // 답변만 기록, 이동하지 않음
+        expect(quizProvider.isCurrentQuestionAnswered, true);
       });
 
-      test('자동 다음 질문 이동', () {
+      test('isCurrentQuestionAnswered 상태 확인', () {
+        // Assert - 초기 상태
+        expect(quizProvider.isCurrentQuestionAnswered, false);
+
         // Act
-        quizProvider.answerQuestion(0);
+        quizProvider.answerQuestion(1);
 
-        // Assert
-        expect(quizProvider.currentQuestionIndex, 1);
-        expect(quizProvider.currentQuestion?.id, 2); // 두 번째 질문
+        // Assert - 답변 후 상태
+        expect(quizProvider.isCurrentQuestionAnswered, true);
       });
 
-      test('마지막 질문 처리', () {
-        // Arrange - 마지막 질문으로 이동
-        quizProvider.answerQuestion(0); // 첫 질문 답변
-
-        // Act - 마지막 질문 답변
-        quizProvider.answerQuestion(1); // 두 번째 질문 정답
+      test('nextQuestion() 동작 확인', () {
+        // Act - 첫 질문 답변 후 다음 질문으로 이동
+        quizProvider.answerQuestion(0);
+        quizProvider.nextQuestion();
 
         // Assert
-        expect(quizProvider.userAnswers[1], 1);
-        expect(quizProvider.currentQuestionIndex, 1); // 마지막 질문에 머름
-        expect(quizProvider.status, QuizStatus.completed); // 자동 완료
+        expect(quizProvider.userAnswers[0], 0);
+        expect(quizProvider.currentQuestionIndex, 1); // 다음 질문으로 이동
+        expect(quizProvider.isCurrentQuestionAnswered, false); // 새 질문은 답변되지 않음
       });
 
       test('답변 목록 업데이트', () {
         // Act
         quizProvider.answerQuestion(2);
+        quizProvider.nextQuestion(); // 다음 질문으로 이동
         quizProvider.answerQuestion(1);
 
         // Assert
         expect(quizProvider.userAnswers, [2, 1]);
+        expect(quizProvider.currentQuestionIndex, 1);
       });
     });
 
@@ -325,6 +329,11 @@ void main() {
       });
 
       test('QuizResult 생성 확인', () {
+        // Arrange - 답변 기록
+        quizProvider.answerQuestion(0); // 첫 질문 정답
+        quizProvider.nextQuestion(); // 다음 질문으로 이동
+        quizProvider.answerQuestion(1); // 두 번째 질문 정답
+
         // Act
         quizProvider.endQuiz();
         final result = quizProvider.result;
