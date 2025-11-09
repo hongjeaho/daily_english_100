@@ -270,7 +270,7 @@ class WordProvider extends ChangeNotifier {
     if (_disposed) return <String>[];
 
     try {
-      return await categoryService.getCategories();
+      return categoryService.getCategories();
     } catch (e) {
       debugPrint('Error getting available categories: $e');
       return <String>[];

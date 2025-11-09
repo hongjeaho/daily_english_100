@@ -78,7 +78,7 @@ class QuizResultScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 0,
             blurRadius: 10,
             offset: const Offset(0, 4),
@@ -137,7 +137,7 @@ class QuizResultScreen extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: levelData['color'].withOpacity(0.1),
+        color: levelData['color'].withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: levelData['color']),
       ),

@@ -158,7 +158,7 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                                   borderRadius: BorderRadius.circular(12),
                                   side: BorderSide(
                                     color: isSelected && !_showFeedback
-                                        ? Theme.of(context).primaryColor.withOpacity(0.5)
+                                        ? Theme.of(context).primaryColor.withValues(alpha: 0.5)
                                         : Colors.transparent,
                                     width: 2,
                                   ),

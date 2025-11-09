@@ -1,7 +1,6 @@
 import 'dart:math';
 import 'package:daily_english_100/models/word.dart';
 import 'package:daily_english_100/models/quiz_question.dart';
-import 'package:daily_english_100/models/quiz_result.dart';
 import 'package:daily_english_100/repositories/word_repository.dart';
 
 /// 퀴즈 생성, 정답 검증, 결과 계산을 담당하는 서비스

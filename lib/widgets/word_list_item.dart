@@ -181,24 +181,26 @@ class WordListItem extends StatelessWidget {
                         // 성공적인 토글 시 시각적 피드백
                         if (context.mounted) {
                           final newFavoriteState = await wordProvider.isFavorite(word.id.toString());
-                          ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                newFavoriteState
-                                  ? '즐겨찾기에 추가되었습니다'
-                                  : '즐겨찾기에서 제거되었습니다',
-                                style: const TextStyle(fontSize: 14),
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  newFavoriteState
+                                    ? '즐겨찾기에 추가되었습니다'
+                                    : '즐겨찾기에서 제거되었습니다',
+                                  style: const TextStyle(fontSize: 14),
+                                ),
+                                duration: const Duration(milliseconds: 1500),
+                                behavior: SnackBarBehavior.floating,
+                                margin: const EdgeInsets.all(8),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                backgroundColor: Colors.grey.shade800,
                               ),
-                              duration: const Duration(milliseconds: 1500),
-                              behavior: SnackBarBehavior.floating,
-                              margin: const EdgeInsets.all(8),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              backgroundColor: Colors.grey.shade800,
-                            ),
-                          );
+                            );
+                          }
                         }
                       },
                       constraints: const BoxConstraints(

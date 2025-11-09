@@ -187,7 +187,7 @@ class AppTheme {
       // 칩 애니메이션
       chipTheme: ChipThemeData(
         backgroundColor: Colors.grey.shade200,
-        selectedColor: primaryColor.withOpacity(0.2),
+        selectedColor: primaryColor.withValues(alpha: 0.2),
         disabledColor: Colors.grey.shade100,
         labelStyle: const TextStyle(fontSize: 13),
         side: BorderSide.none,
