@@ -50,15 +50,15 @@ class QuizResultScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 8), // 상단 공백 16 → 8로 감소
                   _buildScoreCard(context, result),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 16), // 점수카드-평가 간격 32 → 16로 감소
                   _buildPerformanceLevel(context, result),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 16), // 평가-상세통계 간격 32 → 16로 감소
                   _buildDetailedStats(result),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 24), // 상세통계-버튼 간격 32 → 24로 감소
                   _buildActionButtons(context),
-                  const SizedBox(height: 16), // 하단 여백 추가
+                  const SizedBox(height: 8), // 하단 여백 16 → 8로 감소
                 ],
               ),
             ),
