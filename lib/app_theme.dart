@@ -20,11 +20,83 @@ class AppTheme {
         secondary: secondaryColor,
         surface: surfaceColor,
         error: errorColor,
+      ).copyWith(
+        // 대비율 개선
+        surface: Colors.white,
+        onSurface: Colors.black87,
+        onSurfaceVariant: Colors.black54,
       ),
 
       // Google Fonts 설정
       textTheme: GoogleFonts.notoSansKrTextTheme(
         ThemeData.light().textTheme,
+      ).apply(
+        bodyColor: Colors.black87,
+        displayColor: Colors.black87,
+      ).copyWith(
+        // 텍스트 크기 및 간격 개선
+        headlineLarge: GoogleFonts.notoSansKr(
+          fontSize: 32,
+          fontWeight: FontWeight.bold,
+          letterSpacing: -0.5,
+          color: Colors.black87,
+        ),
+        headlineMedium: GoogleFonts.notoSansKr(
+          fontSize: 28,
+          fontWeight: FontWeight.bold,
+          letterSpacing: -0.25,
+          color: Colors.black87,
+        ),
+        headlineSmall: GoogleFonts.notoSansKr(
+          fontSize: 24,
+          fontWeight: FontWeight.w600,
+          color: Colors.black87,
+        ),
+        titleLarge: GoogleFonts.notoSansKr(
+          fontSize: 22,
+          fontWeight: FontWeight.w600,
+          color: Colors.black87,
+        ),
+        titleMedium: GoogleFonts.notoSansKr(
+          fontSize: 16,
+          fontWeight: FontWeight.w500,
+          color: Colors.black87,
+        ),
+        titleSmall: GoogleFonts.notoSansKr(
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+          color: Colors.black87,
+        ),
+        bodyLarge: GoogleFonts.notoSansKr(
+          fontSize: 16,
+          fontWeight: FontWeight.w400,
+          color: Colors.black87,
+          height: 1.5,
+        ),
+        bodyMedium: GoogleFonts.notoSansKr(
+          fontSize: 14,
+          fontWeight: FontWeight.w400,
+          color: Colors.black54,
+          height: 1.4,
+        ),
+        bodySmall: GoogleFonts.notoSansKr(
+          fontSize: 12,
+          fontWeight: FontWeight.w400,
+          color: Colors.black54,
+          height: 1.3,
+        ),
+        labelLarge: GoogleFonts.notoSansKr(
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+          letterSpacing: 0.1,
+          color: Colors.black87,
+        ),
+        labelMedium: GoogleFonts.notoSansKr(
+          fontSize: 12,
+          fontWeight: FontWeight.w500,
+          letterSpacing: 0.5,
+          color: Colors.black54,
+        ),
       ),
 
       // 앱바 테마
@@ -91,6 +163,37 @@ class AppTheme {
         unselectedItemColor: Colors.grey,
         type: BottomNavigationBarType.fixed,
         elevation: 8,
+      ),
+
+      // 애니메이션 커브 테마
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: FadeUpwardsPageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.linux: FadeUpwardsPageTransitionsBuilder(),
+          TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.windows: FadeUpwardsPageTransitionsBuilder(),
+        },
+      ),
+
+      // 리스트 타일 애니메이션
+      listTileTheme: const ListTileThemeData(
+        contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(8)),
+        ),
+      ),
+
+      // 칩 애니메이션
+      chipTheme: ChipThemeData(
+        backgroundColor: Colors.grey.shade200,
+        selectedColor: primaryColor.withOpacity(0.2),
+        disabledColor: Colors.grey.shade100,
+        labelStyle: const TextStyle(fontSize: 13),
+        side: BorderSide.none,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
       ),
     );
   }

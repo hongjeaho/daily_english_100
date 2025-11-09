@@ -96,6 +96,8 @@ class DailyEnglishApp extends StatelessWidget {
         theme: AppTheme.lightTheme,
         home: const MainNavigation(),
         debugShowCheckedModeBanner: false,
+        // 테마 레벨 애니메이션 설정
+        themeAnimationDuration: const Duration(milliseconds: 300),
       ),
     );
   }

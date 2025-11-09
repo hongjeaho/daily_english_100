@@ -106,21 +106,30 @@ class WordListItem extends StatelessWidget {
   Widget _buildWordInfo() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          word.english,
-          style: const TextStyle(
-            fontSize: 18.0,
-            fontWeight: FontWeight.bold,
-            color: Colors.black87,
+        Flexible(
+          child: Text(
+            word.english,
+            style: const TextStyle(
+              fontSize: 16.0,
+              fontWeight: FontWeight.bold,
+              color: Colors.black87,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
         ),
-        const SizedBox(height: 4.0),
-        Text(
-          word.meanings.join(', '),
-          style: const TextStyle(
-            fontSize: 14.0,
-            color: Colors.black54,
+        const SizedBox(height: 2.0),
+        Flexible(
+          child: Text(
+            word.meanings.join(', '),
+            style: const TextStyle(
+              fontSize: 13.0,
+              color: Colors.black54,
+            ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
         ),
       ],

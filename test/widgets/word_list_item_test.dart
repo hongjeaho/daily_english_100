@@ -163,7 +163,7 @@ void main() {
       // Assert
       final textFinder = find.text('hello');
       final textWidget = tester.widget<Text>(textFinder);
-      expect(textWidget.style?.fontSize, equals(18.0));
+      expect(textWidget.style?.fontSize, equals(16.0));
       expect(textWidget.style?.fontWeight, equals(FontWeight.bold));
     });
 
@@ -191,7 +191,7 @@ void main() {
       // Assert
       final textFinder = find.text('안녕, 여보세요');
       final textWidget = tester.widget<Text>(textFinder);
-      expect(textWidget.style?.fontSize, equals(14.0));
+      expect(textWidget.style?.fontSize, equals(13.0));
     });
 
     testWidgets('should have correct Card styling', (WidgetTester tester) async {
